@@ -1,0 +1,184 @@
+%\chapter*{Lecture 14 -- 16 novembre 2026}
+
+\section{MGF of Absolutely Continuous Distributions}
+
+\begin{expack} $X\sim\Unif(a,b)$
+    \[
+        f_X(x)=\begin{cases}\dfrac{1}{b-a}&x\in[a,b]\\0&\text{otherwise}\end{cases}
+    \]
+    \[
+        m_X(t)=\E[e^{tX}]=\int_\R e^{tx}f_X(x)\,dx=\int_a^b e^{tx}\frac{1}{b-a}\,dx
+        =\frac{1}{b-a}\left[\frac{e^{tx}}{t}\right]_{x=a}^{x=b}
+    \]
+    \[
+        \boxed{m_X(t)=\frac{e^{tb}-e^{ta}}{t(b-a)}}
+    \]
+    Is $m_X$ continuous in $t=0$?
+    \[
+        \lim_{t\to0}\frac{e^{tb}-e^{ta}}{t(b-a)}\overset{\text{L'H}}{=}\lim_{t\to0}\frac{be^{tb}-ae^{ta}}{b-a}=\frac{b-a}{b-a}=1=m_X(0). \quad\checkmark
+    \]
+
+    Compute $\E[X]=\dfrac{d}{dt}m_X(t)\big|_{t=0}$.
+    For $t\neq0$:
+    \[
+        \frac{d}{dt}m_X(t)=\frac{(be^{tb}-ae^{ta})t(b-a)-(e^{tb}-e^{ta})(b-a)}{t^2(b-a)^2}=\cdots
+    \]
+    \textit{Exercise:} compute $\lim_{t\to0}m_X'(t)$ directly by definition:
+    \begin{align*}
+        m_X'(0)&=\lim_{h\to0}\frac{m_X(h)-m_X(0)}{h}=\lim_{h\to0}\frac{\dfrac{e^{hb}-e^{ha}}{h(b-a)}-1}{h}
+        =\lim_{h\to0}\frac{e^{hb}-e^{ha}-h(b-a)}{h^2(b-a)}=\frac{0}{0}\\
+        &\overset{\text{L'H}}{=}\lim_{h\to0}\frac{be^{hb}-ae^{ha}-(b-a)}{2h(b-a)}=\frac{0}{0}
+        \overset{\text{L'H}}{=}\lim_{h\to0}\frac{b^2e^{hb}-a^2e^{ha}}{2(b-a)}=\frac{b^2-a^2}{2(b-a)}=\frac{a+b}{2}.
+    \end{align*}
+    \[
+        \E[X]=\frac{a+b}{2}.\quad\checkmark
+    \]
+\end{expack}
+
+\begin{expack} Normal distribution: $X\sim\cN(\mu,\sigma^2)$, $Z\sim\cN(0,1)$
+    \[
+        f_Z(z)=\frac{1}{\sqrt{2\pi}}e^{-z^2/2},\qquad z\in\R.
+    \]
+    \begin{align*}
+        m_Z(t)&=\E[e^{tZ}]=\int_{-\infty}^{+\infty}e^{tz}\frac{1}{\sqrt{2\pi}}e^{-z^2/2}\,dz.
+    \end{align*}
+    Complete the square: $tz-\dfrac{z^2}{2}=-\dfrac{z^2}{2}+tz-\dfrac{t^2}{2}+\dfrac{t^2}{2}=-\dfrac{(z-t)^2}{2}+\dfrac{t^2}{2}$.
+    \[
+        m_Z(t)=\int_{-\infty}^{+\infty}e^{t^2/2}\frac{1}{\sqrt{2\pi}}e^{-(z-t)^2/2}\,dz
+        =e^{t^2/2}\underbrace{\int_{-\infty}^{+\infty}\frac{1}{\sqrt{2\pi}}e^{-(z-t)^2/2}\,dz}_{=1\;(\text{density of }\cN(t,1))}=e^{t^2/2}.
+    \]
+    \[
+        \boxed{m_Z(t)=e^{t^2/2}}
+    \]
+    Similarly:
+    \[
+        \boxed{\varphi_Z(u)=e^{-u^2/2}}
+    \]
+    (Note: $\varphi_Z(u)=\E[e^{iuZ}]=m_Z(iu)=e^{(iu)^2/2}=e^{-u^2/2}$; $\varphi_Z\in\R$, no imaginary part.)
+
+    This is a property of symmetric distributions:
+\end{expack}
+
+\begin{lemma}\label{lem:sym-real}
+    If $X$ is symmetric (i.e.\ $X$ and $-X$ have the same distribution), then $\varphi_X(u)\in\R$ for all $u\in\R$.
+    In general, $\varphi_{-X}(u)=\overline{\varphi_X(u)}$.
+\end{lemma}
+
+\begin{dempack}{lem:sym-real}
+    \begin{align*}
+        \varphi_{-X}(u)&=\E[e^{iu(-X)}]=\E[e^{i(-u)X}]=\varphi_X(-u)\\
+        &=\E[\cos(-uX)+i\sin(-uX)]=\E[\cos(uX)-i\sin(uX)]\\
+        &=\overline{\E[\cos(uX)+i\sin(uX)]}=\overline{\varphi_X(u)}.
+    \end{align*}
+    If $X\sim-X$, then $\varphi_X(u)=\varphi_{-X}(u)=\overline{\varphi_X(u)}$, so $\varphi_X(u)\in\R$.
+\end{dempack}
+
+\textbf{MGF and CF of $\cN(\mu,\sigma^2)$.} $X=\sigma Z+\mu$, $Z\sim\cN(0,1)$.
+\begin{align*}
+    m_X(t)&=\E[e^{tX}]=\E[e^{t(\mu+\sigma Z)}]=e^{t\mu}\E[e^{t\sigma Z}]=e^{t\mu}m_Z(t\sigma)=e^{t\mu}e^{(t\sigma)^2/2}.
+\end{align*}
+\[
+    m_X(t)=\exp\!\left(t\mu+\frac{t^2\sigma^2}{2}\right).
+\]
+\[
+    \varphi_X(u)=e^{iu\mu}\varphi_Z(u\sigma)=e^{iu\mu}e^{-u^2\sigma^2/2}=\exp\!\left(iu\mu-\frac{u^2\sigma^2}{2}\right).
+\]
+
+\begin{proposition}\label{prop:normal-sum}
+    If $X\sim\cN(\mu_1,\sigma_1^2)$, $Y\sim\cN(\mu_2,\sigma_2^2)$, $X\indep Y$, then
+    \[
+        X+Y\sim\cN(\mu_1+\mu_2,\;\sigma_1^2+\sigma_2^2).
+    \]
+\end{proposition}
+
+\begin{dempack}{prop:normal-sum}
+    \begin{align*}
+        \varphi_{X+Y}(u)&=\varphi_X(u)\cdot\varphi_Y(u)\;(\text{as }X\indep Y)\\
+        &=\exp\!\left(iu\mu_1-\frac{u^2\sigma_1^2}{2}\right)\exp\!\left(iu\mu_2-\frac{u^2\sigma_2^2}{2}\right)\\
+        &=\exp\!\left(iu(\mu_1+\mu_2)-\frac{u^2}{2}(\sigma_1^2+\sigma_2^2)\right).
+    \end{align*}
+    This is the CF of $\cN(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)$.
+\end{dempack}
+
+\section{Linear Transformation of Random Vectors}
+
+$X$: $d$-dimensional random vector, $A\in\R^{n\times d}$ matrix, $b\in\R^n$, $Y=AX+b\in\R^n$.
+
+\[
+    m_Y(t)=\E\!\left[e^{\langle t,Y\rangle}\right]=\E\!\left[e^{\langle t,AX+b\rangle}\right]=\E\!\left[e^{\langle t,b\rangle}e^{\langle t,AX\rangle}\right]=e^{\langle t,b\rangle}\E\!\left[e^{\langle A^T t,X\rangle}\right]=e^{\langle t,b\rangle}m_X(A^T t).
+\]
+\[
+    \boxed{\varphi_Y(u)=e^{i\langle u,b\rangle}\varphi_X(A^T u),\qquad u\in\R^n.}
+\]
+
+\subsection{Transformation of densities}
+
+$X\sim f_X$ abs.\ cont.\ random vector in $\R^d$, $\varphi:\R^d\to\R^n$, $Y=\varphi(X)\in\R^n$, $\varphi$ $C^1$ with inverse $\varphi^{-1}$ $C^1$:
+\[
+    \boxed{f_Y(y)=\bigl|\det\bigl(D\varphi^{-1}(y)\bigr)\bigr|\,f_X\bigl(\varphi^{-1}(y)\bigr)}
+\]
+where $D\varphi$ is the Jacobian matrix, $(D\varphi)_{ij}=\dfrac{\partial\varphi_i}{\partial x_j}$.
+
+In particular, for $\varphi(x)=Ax+b$ (invertible $A$): $\varphi^{-1}(y)=A^{-1}(y-b)$, $D\varphi^{-1}=A^{-1}$:
+\[
+    f_Y(y)=\frac{1}{|\det A|}\,f_X(A^{-1}(y-b)).
+\]
+
+\section{Multivariate Normal Distribution}
+
+Let $Z_1,\ldots,Z_d\sim\cN(0,1)$ independent. Consider $Z=(Z_1,\ldots,Z_d)\in\R^d$, $u\in\R^d$, \\
+$|u|=\sqrt{\sum_{i=1}^d u_i^2}=\sqrt{\langle u,u\rangle}$.
+
+Characteristic function of $Z$:
+\[
+    \varphi_Z(u)=\prod_{i=1}^d\varphi_{Z_i}(u_i)=\prod_{i=1}^d e^{-u_i^2/2}=\exp\!\left(-\frac{u_1^2+\cdots+u_d^2}{2}\right)=e^{-|u|^2/2}.
+\]
+
+Let $A\in\R^{n\times d}$, $\mu\in\R^n$. Define
+\[
+    \boxed{X=AZ+\mu} \quad\text{random vector in }\R^n.
+\]
+\[
+    \varphi_X(v)=e^{i\langle v,\mu\rangle}\varphi_Z(A^T v)=e^{i\langle v,\mu\rangle}e^{-|A^T v|^2/2}.
+\]
+Now $|A^T v|^2=\langle A^T v,A^T v\rangle=(A^T v)^T(A^T v)=v^T A A^T v=\langle v,AA^T v\rangle=\langle v,\Sigma v\rangle$,
+where we denote $\Sigma=AA^T\in\R^{n\times n}$.
+\[
+    \varphi_X(v)=e^{i\langle v,\mu\rangle}e^{-\frac{1}{2}\langle v,\Sigma v\rangle}.
+\]
+
+\textbf{Properties of $\Sigma=AA^T$:}
+\begin{itemize}
+    \item $\Sigma$ is \emph{symmetric}: $\Sigma^T=(AA^T)^T=(A^T)^T A^T=AA^T=\Sigma$.
+    \item $\Sigma$ is \emph{positive semidefinite}: $\langle v,\Sigma v\rangle=|A^T v|^2\ge0$ for all $v$.
+\end{itemize}
+
+\textbf{Expectation of $X$:}
+\[
+    \E[X_i]=\E\!\left[\sum_{j=1}^d a_{ij}Z_j+\mu_i\right]=\sum_{j=1}^d a_{ij}\underbrace{\E[Z_j]}_{=0}+\mu_i=\mu_i,\qquad\Rightarrow\quad\E[X]=\mu.
+\]
+
+\textbf{Covariance matrix:}
+\begin{align*}
+    \operatorname{Cov}(X_i,X_j)&=\E\!\left[(X_i-\E[X_i])(X_j-\E[X_j])\right]
+    =\E\!\left[\left(\sum_{k=1}^d a_{ik}Z_k\right)\!\left(\sum_{\ell=1}^d a_{j\ell}Z_\ell\right)\right]\\
+    &=\sum_{k=1}^d\sum_{\ell=1}^d a_{ik}a_{j\ell}\E[Z_k Z_\ell].
+\end{align*}
+Since $Z_k\indep Z_\ell$ for $k\neq\ell$: $\E[Z_kZ_\ell]=\E[Z_k]\E[Z_\ell]=0$; $\E[Z_k^2]=1$.
+\[
+    \operatorname{Cov}(X_i,X_j)=\sum_{k=1}^d a_{ik}a_{jk}=(AA^T)_{ij}=\Sigma_{ij}.
+\]
+\[
+    \boxed{\operatorname{Cov}(X_i,X_j)=\Sigma_{ij}.}
+\]
+$\Sigma$ is called the \textbf{covariance matrix}.
+
+\begin{definition}[Multivariate Normal]
+    A random vector $X\in\R^n$ is called \textbf{normal} with mean $\mu\in\R^n$ and covariance matrix $\Sigma$ ($\Sigma$ symmetric and positive semidefinite) if its characteristic function is
+    \[
+        \varphi_X(v)=e^{i\langle v,\mu\rangle}e^{-\frac{1}{2}\langle\Sigma v,v\rangle},
+    \]
+    and we write $X\sim\cN(\mu,\Sigma)$.
+
+    $Z$ is \textbf{standard normal} if $Z\sim\cN(0,I_n)$, where $I_n$ is the $n\times n$ identity matrix.
+\end{definition}

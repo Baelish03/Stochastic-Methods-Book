@@ -1,0 +1,233 @@
+\section{Recurrence and transience of states of a MC}
+
+Let
+\[
+	f_i = \P\left[ X_n = i \text{ for some } n \geq 1 \mid X_0 = i \right].
+\]
+
+\begin{definition}
+	A state $i \in S$ is \textbf{recurrent} if $f_i = 1$, and \textbf{transient} if $f_i < 1$.
+\end{definition}
+
+Let $N_i(\omega) = \left| \{ n \geq 1 : X_n(\omega) = i \} \right|$.
+\begin{itemize}
+	\item If $i$ is recurrent, then $\P(N_i = +\infty \mid X_0 = i) = 1$.
+	\item If $i$ is transient, then $\P(N_i = +\infty \mid X_0 = i) = 0$. In this case, $N_i \mid X_0 = i \sim \mathrm{Geo}(1 - f_i)$.
+\end{itemize}
+
+\begin{proposition}\label{prop:rec-class-property}
+	If $i \in S$ is recurrent (or transient) and $i$ communicates with $j$, then $j$ is recurrent (or transient). \\
+	Hence being recurrent (or transient) is a property of the communication class.
+\end{proposition}
+
+\begin{definition}
+	A communication class $C$ is \textbf{closed} if, for every $i \in C$ and $j$ accessible from $i$ ($i \to j$), we have $j \in C$.
+\end{definition}
+
+\begin{expack}
+	\textbf{Gambler's ruin model.} There are $3$ classes: $\{0\}$, $\{m\}$, $\{1, 2, \dots, m-1\}$.
+	$\{0\}$ and $\{m\}$ are closed classes. $C = \{1, 2, \dots, m-1\}$ is \emph{not} closed because $0$ and $m$ are accessible from any state in $C$ ($i \to m$, $i \to 0$), but $0$ and $m$ do not belong to $C$. Indeed $i \to m$ but $m \not\to i$.
+\end{expack}
+
+\textbf{Property 1.} Every recurrent class is closed.
+
+\textbf{Property 2.} Every finite closed class is recurrent.
+
+\textbf{Consequence of 2.} For an irreducible MC with $S$ finite, every state is recurrent (irreducible $\implies$ one class, closed $\implies$ recurrent).
+
+\textbf{Gambler's ruin:} the states $0$ and $m$ are recurrent (as $\{0\}$ and $\{m\}$ are closed classes); the other states are transient (by Property 1).
+
+\subsection{Positive and null recurrence}
+
+Let the state space $S$ be countable. Let
+\[
+	T_i = \inf\{ n \geq 1 : X_n = i \} \quad \text{(first return time)}
+	\qquad \text{and} \qquad
+	m_i = \E[T_i \mid X_0 = i].
+\]
+$m_i$ is the expected time to return to state $i$, when starting from $i$.
+
+\begin{definition}
+	A state $i \in S$ is \textbf{positive recurrent} if $m_i < \infty$. A state $i \in S$ is \textbf{null recurrent} if $m_i = +\infty$.
+\end{definition}
+
+\begin{center}
+	\begin{tikzpicture}
+		\draw (0,0) ellipse (1.8cm and 1.1cm);
+		\draw (-0.2,-1.1) -- (-0.2,1.1);
+		\draw (-1.8,0) -- (-0.2,0);
+		\node[font=\scriptsize, align=center] at (-1,0.55) {positive\\recurrent};
+		\node[font=\scriptsize, align=center] at (-1,-0.55) {null\\recurrent};
+		\node[font=\scriptsize] at (0.8,0) {transient};
+		\node at (2.2,0.9) {$S$};
+	\end{tikzpicture}
+\end{center}
+
+If $S$ is finite then there cannot be null recurrent states.
+
+\begin{theorem}[Ergodic Theorem III]\label{thm:ergodic3}
+	If $S$ is countable, $P$ is irreducible, aperiodic and positive recurrent, then there exists a unique invariant distribution $\pi$ such that
+	\[
+		\pi_j = \lim_{n \to \infty} p^n_{ij} \qquad \forall j \in S.
+	\]
+	In particular, for any initial distribution $\nu^{(0)}$, we have
+	\[
+		\lim_{n \to \infty} \nu^{(n)} = \lim_{n \to \infty} \nu^{(0)} P^n = \pi.
+	\]
+	Moreover, the following properties hold:
+	\begin{enumerate}
+		\renewcommand{\labelenumi}{\roman{enumi})}
+		\item $\pi = (\pi_0, \pi_1, \dots, \pi_n, \dots)$ is the unique solution to
+		\[
+			\begin{cases}
+				\pi = \pi P \\
+				\sum_{i \in S} \pi_i = 1
+			\end{cases}
+		\]
+		\item $\pi_j = \dfrac{1}{m_j}$ for all $j \in S$; in particular $\pi_j > 0$ for all $j$.
+		\item $\pi_j = \displaystyle\lim_{n \to \infty} \frac{\#\text{ visits to state } j \text{ by time } n}{n}$, i.e.\ the long run proportion of time the MC spends in state $j$.
+		\item If the MC is irreducible and there exists an invariant distribution, then any state is positive recurrent.
+		\item If the MC is irreducible, aperiodic and there exists an invariant distribution, then $\lim_n p^n_{ij} = \pi_j$.
+		\item If $S$ is countable and the MC is irreducible and recurrent, then there exists a solution to $\pi = \pi P$, but $\pi$ might not be a distribution (possibly $\pi_i < 0$). Hence we have to require positive recurrence.
+	\end{enumerate}
+\end{theorem}
+
+\begin{note}
+	If $S$ is finite and the MC is irreducible, then any state is positive recurrent and there exists a unique invariant distribution $\pi$. If in addition the MC is aperiodic, then
+	\[
+		m_j = \frac{1}{\pi_j} = \text{expected return time to state } j.
+	\]
+\end{note}
+
+\section{Examples of MC}
+\subsection{Random walk}
+
+Let $S = \mathbb{Z}$ and $p \in (0,1)$, with transition probabilities
+\[
+	p_{i,i+1} = p, \qquad p_{i,i-1} = 1 - p.
+\]
+
+\begin{center}
+	\begin{tikzpicture}[>=stealth]
+		\draw[->] (-4.5,0) -- (4.5,0);
+		\foreach \x/\l in {-2/-1,-0.5/0,1/1,2.5/2} {
+			\fill (\x,0) circle (1.2pt);
+			\node[below, font=\small] at (\x,-0.1) {$\l$};
+		}
+		\draw[->, blue] (-0.5,0.1) to[bend left=50] node[above, font=\scriptsize] {$p$} (1,0.1);
+		\draw[->, blue] (1,0.1) to[bend left=50] node[above, font=\scriptsize] {$p$} (2.5,0.1);
+		\draw[->, blue] (-0.5,-0.1) to[bend left=-50] (-2,-0.1);
+		\node[blue, font=\scriptsize] at (-1.25,-0.75) {$1-p$};
+	\end{tikzpicture}
+\end{center}
+
+\[
+	P = \begin{pmatrix}
+		\ddots & \ddots & & & \\
+		& 1-p & 0 & p & \\
+		& & 1-p & 0 & p \\
+		& & & \ddots & \ddots
+	\end{pmatrix}
+\]
+
+$(S_n)_n$ is a MC (the random walk):
+\[
+	\begin{cases}
+		S_0 = 0 \\
+		S_1 = S_0 + X_1 \\
+		S_2 = S_1 + X_2 = S_0 + X_1 + X_2 \\
+		\quad\vdots \\
+		S_{n+1} = S_n + X_{n+1} = X_1 + \dots + X_n + X_{n+1}
+	\end{cases}
+\]
+where $(X_n)_{n \geq 1}$ are independent identically distributed r.v.\ with $X_n \in \{-1, 1\}$,\\
+ $\P(X_n = 1) = p$, $\P(X_n = -1) = 1 - p$. The chain $(S_n)_n$ is irreducible.
+
+Is state $0$ recurrent? That is, is $\P(S_n = 0 \text{ for some } n \mid S_0 = 0) = 1$?
+
+The $(X_n)_{n \geq 1}$ are i.i.d.\ with $\E[X_1] = 1 \cdot p + (-1)(1-p) = 2p - 1$. By the \textbf{strong law of large numbers}, with $S_n = X_1 + \dots + X_n$,
+\[
+	\frac{S_n}{n} \xrightarrow[n \to \infty]{\text{a.s.}} \E[X_1] = 2p - 1,
+	\qquad \text{i.e.} \qquad
+	\P\left( \omega : \lim_{n \to \infty} \frac{S_n(\omega)}{n} = 2p - 1 \right) = 1.
+\]
+
+\begin{itemize}
+	\item If $p > \frac12$, then $2p - 1 > 0$ and $\frac{S_n(\omega)}{n} \to 2p - 1 > 0$, hence $\lim_{n \to \infty} S_n(\omega) = +\infty$ for almost every $\omega$. So $0$ is \textbf{transient} if $p > \frac12$.
+	\item If $p < \frac12$, then $2p - 1 < 0$ and $\lim_{n \to \infty} S_n(\omega) = -\infty$ for almost every $\omega$. So $0$ is \textbf{transient} if $p < \frac12$.
+	\item If $p = \frac12$, then $2p - 1 = 0$ and $\frac{S_n(\omega)}{n} \to 0$, which does \emph{not} tell us what $\lim_n S_n(\omega)$ is (if it exists at all).
+\end{itemize}
+
+\subsection{Symmetric random walk}
+
+Consider $S_0 = 0$ and let $N_0 = \left| \{ n \geq 0 : S_n = 0 \} \right|$.
+\begin{itemize}
+	\item $0$ is recurrent if $\P(N_0 = +\infty) = 1$.
+	\item $0$ is transient if $\P(N_0 < +\infty) = 1$.
+\end{itemize}
+$N_0$ is a r.v.\ with $N_0 \in \{0, 1, \dots\}$ and $N_0 \sim \mathrm{Geo}(1 - f_0)$, so
+\[
+	\E[N_0] = \begin{cases}
+		+\infty & \implies 0 \text{ is recurrent} \\
+		\dfrac{1}{1 - f_0} & \implies 0 \text{ is transient.}
+	\end{cases}
+\]
+Write
+\[
+	N_0 = \sum_{n=0}^{+\infty} I_n, \qquad I_n = \mathbf{1}_{\{S_n = 0\}} = \begin{cases} 1 & \text{if } S_n = 0 \\ 0 & \text{if } S_n \neq 0. \end{cases}
+\]
+Then, since $\E[I_n] = \P(S_n = 0)$,
+\[
+	\E[N_0] = \E\left[ \sum_{n=0}^{+\infty} I_n \right] = \sum_{n=0}^{+\infty} \E[I_n]
+	= \sum_{n=0}^{\infty} \P(S_n = 0 \mid S_0 = 0) = \sum_{n=0}^{\infty} p^n_{00}.
+\]
+
+\begin{proposition}
+	A state $i$ is
+	\begin{itemize}
+		\item \textbf{recurrent} if $\displaystyle\sum_{n=0}^{\infty} p^n_{ii} = +\infty$,
+		\item \textbf{transient} if $\displaystyle\sum_{n=0}^{\infty} p^n_{ii} < +\infty$.
+	\end{itemize}
+\end{proposition}
+
+We have $\P(S_n = 0 \mid S_0 = 0) = 0$ if $n$ is odd, since $(S_n)$ is periodic with period $2$. Let $n = 2k$, $k \in \N$. Then $p^{2k}_{00} = \P(S_{2k} = 0 \mid S_0 = 0)$ is a binomial probability (the walk must return to the middle point $0$):
+\[
+	p^{2k}_{00} = \binom{2k}{k} p^k (1-p)^k.
+\]
+For $p = \frac12$:
+\[
+	p^{2k}_{00} = \binom{2k}{k} \frac{1}{2^{2k}} = \frac{(2k)!}{k!\,k!} \frac{1}{2^{2k}}.
+\]
+Is $\sum_{k=0}^{\infty} p^{2k}_{00}$ finite? Use \textbf{Stirling's formula}: $n! \sim \left( \frac{n}{e} \right)^n \sqrt{2\pi n}$. Then
+\[
+	p^{2k}_{00} \sim \frac{\dfrac{(2k)^{2k}}{e^{2k}} \sqrt{2\pi \cdot 2k}}{\dfrac{k^k}{e^k} \dfrac{k^k}{e^k} \sqrt{2\pi k}\sqrt{2\pi k}} \cdot \frac{1}{2^{2k}}
+	= \frac{2^{2k} k^{2k}}{k^{2k}} \cdot \frac{1}{\sqrt{\pi k}} \cdot \frac{1}{2^{2k}} = \frac{1}{\sqrt{\pi k}}.
+\]
+Hence
+\[
+	\sum_{k=1}^{\infty} p^{2k}_{00} = +\infty \iff \sum_{k=1}^{\infty} \frac{1}{\sqrt{\pi k}} = \infty.
+\]
+
+\begin{recpack}
+	$\displaystyle\sum_{n=1}^{\infty} \frac{1}{n^\alpha} < \infty \iff \alpha > 1$.
+\end{recpack}
+
+Since $\sum_{k=1}^{+\infty} \frac{1}{\sqrt{k}} \frac{1}{\sqrt{\pi}} = +\infty$, we get $\sum_{k=1}^{+\infty} p^{2k}_{00} = +\infty$, so $0$ is a \textbf{recurrent state}. Then any state is recurrent, as the MC is irreducible. \\
+\emph{But} one can show that any state is \emph{null} recurrent and an invariant distribution does not exist.
+
+\subsection{Symmetric random walk on the plane or in space}
+
+\begin{itemize}
+	\item \textbf{Plane}, $S = \mathbb{Z} \times \mathbb{Z}$: at each step the walk moves to one of the $4$ neighbours. The random walk is \textbf{recurrent} in $d = 2$ as
+	\[
+		\sum_{k=0}^{+\infty} p^{2k}_{00} \sim \sum_{k=0}^{+\infty} \frac{1}{k} = +\infty.
+	\]
+	\item The random walk is \textbf{transient} in $d = 3$ as
+	\[
+		\sum_{k=0}^{\infty} p^{2k}_{00} \sim \sum_{k=0}^{\infty} \frac{1}{k^{3/2}} < \infty.
+	\]
+	\item In dimension $d$:
+	\[
+		\sum_{k=0}^{\infty} p^{2k}_{00} \sim \sum_{k=0}^{\infty} \frac{1}{k^{d/2}}.
+	\]
+\end{itemize}

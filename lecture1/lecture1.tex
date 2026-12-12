@@ -1,0 +1,193 @@
+\graphicspath{{lecture1/}}
+
+\chapter{Probability spaces}
+\section{Probabilistic model}
+
+An experiment produces a result, which is a \emph{random outcome} (not deterministic).
+
+There are 3 steps to describe the outcome of a random experiment (this is what we call a \textbf{probabilistic model}).
+
+\subsection{Step 1: sample space}
+
+The \textbf{sample space} $\Omega$ is a \emph{set} and contains all the \emph{possible outcomes} of a random experiment.
+
+\begin{expack}\label{ex:coin}
+	\textbf{Flip a coin.}
+	\[
+		\Omega = \{\text{Head}, \text{Tail}\} = \{H, T\}.
+	\]
+	$\Omega$ is just a set, hence a pure mathematical object. The operations permitted on a set are $\cup$, $\cap$, $\setminus$, ${}^c$, $\Delta$.
+\end{expack}
+
+\begin{expack}\label{ex:2coins}
+	\textbf{Flip 2 coins.}
+	\[
+		\Omega = \{H,T\} \times \{H,T\} = \{(H,H), (H,T), (T,H), (T,T)\}.
+	\]
+\end{expack}
+
+\begin{expack}\label{ex:die}
+	\textbf{Toss a die.}
+	\[
+		\Omega = \{1,2,3,4,5,6\}.
+	\]
+
+	\image[0.1]{die.pdf}
+
+	\textbf{Toss 2 dice.}
+	\[
+		\Omega = \{(1,1), (1,2), (1,3), \dots, (2,1), (2,2), (2,3), \dots\},
+	\]
+	which has $6 \cdot 6 = 36$ elements.
+\end{expack}
+
+These are examples of \textbf{finite} $\Omega$, which give rise to a \textbf{finite probabilistic model}.
+
+\begin{expack}\label{ex:stock}
+	\textbf{Price of a stock in the market.}
+	\[
+		\Omega = \R^+ \quad \text{(positive real numbers)}.
+	\]
+\end{expack}
+
+We want to associate to each outcome a number, the \textbf{probability}.
+
+\subsection{Step 2: events}
+
+It is not satisfactory to associate a number (the probability) just to an outcome, i.e.\ to an element of the sample space. Instead, we want to associate a number to \emph{subsets} of the sample space.
+
+If $\Omega$ is \textbf{finite}, the set of \textbf{events} is
+\[
+	2^\Omega = \mathcal{P}(\Omega) = \{\text{set of all subsets of } \Omega\},
+\]
+called the \textbf{power set} of $\Omega$.
+
+\begin{expack}
+	Coin (\cref{ex:coin}): $\Omega = \{H,T\}$ and
+	\[
+		2^\Omega = \bigl\{\emptyset, \{H\}, \{T\}, \{H,T\}\bigr\}.
+	\]
+\end{expack}
+
+\begin{expack}
+	Die (\cref{ex:die}): $\Omega = \{1,2,3,4,5,6\}$ and
+	\[
+		2^\Omega = \bigl\{\emptyset, \{1\}, \{2\}, \dots, \{1,2\}, \{1,3\}, \dots, \{1,2,3\}, \{1,2,4\}, \dots, \{1,2,3,4\}, \dots \bigr\}.
+	\]
+	An example of event is $\{2,4,6\}$, the even numbers.
+\end{expack}
+
+\textbf{Aim:} assign a number (the probability) to each event. The larger the event, the higher the probability should be.
+
+The \textbf{cardinality} of $\Omega$, denoted $|\Omega|$, is the number of elements of $\Omega$ (when $\Omega$ is finite). For the die, $|\Omega| = 6$. In general
+\[
+	\boxed{|2^\Omega| = 2^{|\Omega|}}.
+\]
+
+\begin{expack}
+	Toss 2 dice (\cref{ex:die}): $|\Omega| = 6 \cdot 6 = 36$, so
+	\[
+		|2^\Omega| = 2^{|\Omega|} = 2^{36} = 68\,719\,476\,736.
+	\]
+\end{expack}
+
+\begin{attpack}
+	Finite $\neq$ simple.
+\end{attpack}
+
+\begin{itemize}
+	\item If $\Omega$ is finite, the set of events is $2^\Omega$.
+	\item When $\Omega$ is not countable, e.g.\ $\Omega = \R^+$, it is not possible to consider all subsets of $\Omega$: we need to consider a subset $\mathcal{A} \subset 2^\Omega$ called a \textbf{$\sigma$-algebra}. For $\Omega = \R$, it will be enough to consider intervals.
+\end{itemize}
+
+\textbf{Today we focus on $\Omega$ finite.}
+
+\subsection{Step 3: probability}
+
+We assign a probability to events:
+\[
+	A \subseteq \Omega \longrightarrow \P(A) \in [0,1],
+\]
+the \textbf{probability of the event} $A$.
+
+\begin{expack}
+	Fair coin (\cref{ex:coin}): $\Omega = \{H,T\}$. The probability is a \emph{function}
+	\[
+		\P : 2^\Omega \to [0,1].
+	\]
+	Since $2^\Omega = \bigl\{\emptyset, \{H\}, \{T\}, \{H,T\}\bigr\}$, we set
+	\[
+		\P(\emptyset) = 0, \qquad \P(\{H\}) = \tfrac{1}{2}, \qquad \P(\{T\}) = \tfrac{1}{2}, \qquad \P(\{H,T\}) = 1.
+	\]
+\end{expack}
+
+\textbf{Which properties must $\P$ satisfy?} Let $A, B \in 2^\Omega$; the operations allowed in $2^\Omega$ are:
+\begin{itemize}
+	\item $A \cup B$: at least one of the events $A$ or $B$ occurs;
+	\item $A \cap B$: both $A$ and $B$ occur;
+	\item $A^c$: $A$ does not occur.
+\end{itemize}
+
+\begin{expack}
+	Toss a die, with
+	\[
+		A = \{2,4,6\} \ \text{(even numbers)}, \qquad B = \{1,2\}.
+	\]
+	Then
+	\[
+		A \cup B = \{1,2,4,6\}, \qquad A \cap B = \{2\}, \qquad A^c = \{1,3,5\} \ \text{(odd numbers)}.
+	\]
+\end{expack}
+
+\begin{definition}[Finite probabilistic model]
+	A \textbf{finite probabilistic model} is given by:
+	\begin{enumerate}
+		\item $\Omega$, the sample space (the possible outcomes), which is finite;
+		\item $2^\Omega$, the set of events;
+		\item a function $\P$ called \textbf{probability},
+		\[
+			\P : 2^\Omega \to [0,1], \qquad A \mapsto \P(A),
+		\]
+		with the following properties:
+		\begin{enumerate}
+			\item[i)] $\P(\Omega) = 1$;
+			\item[ii)] if $A$ and $B$ are disjoint, then
+			\[
+				\P(A \cup B) = \P(A) + \P(B).
+			\]
+		\end{enumerate}
+	\end{enumerate}
+\end{definition}
+
+\image[0.4]{venn_AB.pdf}
+
+\begin{definition}
+	The triple $(\Omega, 2^\Omega, \P)$ is called a \textbf{finite probability space}.
+\end{definition}
+
+\begin{expack}
+	\textbf{Toss a fair coin.}
+	\begin{enumerate}
+		\item $\Omega = \{H,T\}$;
+		\item $2^\Omega$;
+		\item $\P : 2^\Omega \to [0,1]$ as above.
+	\end{enumerate}
+	Check the properties:
+	\begin{enumerate}
+		\item[i)] $\P(\{H,T\}) = 1$;
+		\item[ii)] $\P(\{H\} \cup \{T\}) = \P(\{H\}) + \P(\{T\})$, that is
+		\[
+			\underbrace{\P(\{H,T\})}_{=\,1} = \tfrac{1}{2} + \tfrac{1}{2}.
+		\]
+	\end{enumerate}
+
+	\textbf{Unfair coin.} Let $\P(\{H\}) = p \in [0,1]$. As a consequence,
+	\[
+		\P(\{T\}) = 1 - \P(\{T\}^c) = 1 - \P(\{H\}) = 1 - p.
+	\]
+	Indeed, use property ii) with $A = \{H\}$ and $B = \{T\}$: we have $A = B^c$ and $A \cap B = \emptyset$, so $A$ and $B$ are disjoint and
+	\[
+		\P(A \cup B) = \P(A) + \P(B), \qquad \text{i.e.} \qquad \underbrace{\P(\{H,T\})}_{=\,1} = \P(\{H\}) + \P(\{T\}) = p + \P(\{T\}),
+	\]
+	hence $\P(\{T\}) = 1 - p$.
+\end{expack}

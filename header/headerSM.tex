@@ -1,0 +1,228 @@
+\titleformat*{\section}{\LARGE\bfseries\boldmath}
+\titleformat*{\subsection}{\Large\bfseries\boldmath}
+\titleformat*{\subsubsection}{\large\bfseries\boldmath}
+
+\newcommand{\mail}[3][blue]{\href{#2}{\color{#1}{#3}}}%
+
+
+\newcommand\vertarrowbox[3][2ex]{%
+	\begin{array}[t]{@{}c@{}} #2 \\
+		\left\downarrow\vcenter{\hrule height #1}\right.\kern-\nulldelimiterspace\\
+		\makebox[0pt]{\scriptsize#3}
+	\end{array}%
+}
+
+
+\newmdenv[
+topline=false,
+bottomline=false,
+rightline=false,
+leftline=true,
+linecolor=gray,
+linewidth=2pt,
+innerrightmargin=0pt,
+skipabove=\baselineskip,
+skipbelow=\baselineskip
+]{exbar}
+
+\newmdenv[
+topline=false,
+bottomline=false,
+rightline=false,
+leftline=true,
+linecolor=black,
+linewidth=2pt,
+innerrightmargin=0pt,
+skipabove=\baselineskip,
+skipbelow=\baselineskip
+]{dembar}
+
+\newmdenv[
+topline=true,
+bottomline=true,
+rightline=true,
+leftline=true,
+linecolor=red,
+linewidth=2pt,
+innerrightmargin=0pt,
+skipabove=\baselineskip,
+skipbelow=\baselineskip
+]{attbar}
+
+\newmdenv[
+topline=false,
+bottomline=false,
+rightline=false,
+leftline=true,
+linecolor=green,
+linewidth=2pt,
+innerrightmargin=0pt,
+skipabove=\baselineskip,
+skipbelow=\baselineskip
+]{rembar}
+
+\newmdenv[
+topline=false,
+bottomline=false,
+rightline=false,
+leftline=true,
+linecolor=blue,
+linewidth=2pt,
+innerrightmargin=0pt,
+skipabove=\baselineskip,
+skipbelow=\baselineskip
+]{recbar}
+
+\everymath{\displaystyle}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{proposition}{Proposition}[chapter]
+\newtheorem{example}{Example}[chapter]
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{corollary}{Corollary}[theorem]
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{note}{Note}
+\newtheorem*{recall}{Recall}
+
+\numberwithin{equation}{section}
+
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{corollary}{Corollary}{Corollaries}
+
+\newenvironment{proofs}[1]{%
+	\begin{proof}[Proof of \Cref{#1}]%
+	}{%
+	\end{proof}%
+}
+
+
+\newcommand\distr{ \overbracket[0pt][0pt]{
+		\leq}^{\mathclap{\color{blue}{\genfrac{}{}{0pt}{}{\text{disuguaglianza}}{\text{triangolare}}}}}
+}
+
+\newcommand\PdS{ \overbracket[0pt][0pt]
+	{=}^{\mathclap{\color{blue}PdS}}
+}
+
+\newcommand\dom{\mathrm{dom}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Unif}{\operatorname{Unif}}
+\newcommand{\cN}{\mathcal{N}}
+
+\newcommand{\myarrow}[1][-45]{%
+	\mathrel{%
+		\text{$
+			\begin{tikzpicture}[baseline = -0.5ex]
+				\node[inner sep=0pt,outer sep=0pt,rotate = #1] (a) at (0,0)  {$\rightarrow{}$};
+			\end{tikzpicture}
+			$}%
+	}%
+}%
+
+\makeatletter
+\newcommand\mathcircled[1]{%
+	\mathpalette\@mathcircled{#1}%
+}
+\newcommand\@mathcircled[2]{%
+	\tikz[baseline=(math.base)] \node[draw,ellipse,inner sep=1pt] (math) {$\m@th#1#2$};%
+}
+
+\newcommand\inflim{\lim_{n \rightarrow +\infty}}
+
+
+\newcommand\undercomment[3]{
+	\vertarrowbox{\mathcircled{#1}} {\color{blue}{$\genfrac{}{}{0pt}{}{#2}{#3}$}}
+}
+
+
+\newcommand\lowercomment[3]{ \underbracket[0pt][0pt]{
+	\mathcircled{#1}}_{\mathclap{\color{blue}{\genfrac{}{}{0pt}{}{#2}{#3}}}}
+}
+
+\newcommand\uppercomment[3]{ \overbracket[0pt][0pt]{
+	\mathcircled{#1}}^{\mathclap{\color{blue}{\genfrac{}{}{0pt}{}{#2}{#3}}}}
+}
+
+\newcommand{\indep}{\perp\!\!\!\perp}
+
+\let\oldemptyset\emptyset
+\let\emptyset\varnothing
+
+%prevent mathmode breaking
+\binoppenalty=10000 
+\relpenalty=10000 
+
+% cool math symbols
+\renewcommand{\epsilon}{\varepsilon}
+\renewcommand{\phi}{\varphi}
+\renewcommand{\theta}{\vartheta}
+\newcommand\nrightrightarrows{\cancel{\rightrightarrows}}
+
+% main log
+\newcommand\Ln{\mathrm{Ln}}
+
+% sgn func
+\newcommand\sgn{\mathrm{sgn}}
+
+
+\newcommand\segnaposto{		\begin{center}
+		\includegraphics[width=0.4\linewidth]{header/UniPdlogo.png}
+\end{center}}
+
+\newcommand\image[2][0.4]{		\begin{center}
+		\includegraphics[width=#1\linewidth]{#2}
+\end{center}}
+
+\newcommand\fig[2][0.4]{		\begin{center}
+		\includegraphics[width=#1\linewidth]{#2}
+\end{center}}
+
+
+\newenvironment{expack}
+{ \begin{example} %
+	\begin{exbar} }
+{    \end{exbar}%
+\end{example} }
+
+\newenvironment{dempack}[1]
+{ \begin{proofs}{#1} %
+		\begin{dembar} }
+		{    \end{dembar}%
+\end{proofs} }
+
+\newenvironment{rempack}
+{ \begin{remark} %
+		\begin{rembar} }
+		{    \end{rembar}%
+\end{remark} }
+
+\newenvironment{attpack}
+{ \begin{note} %
+		\begin{attbar} }
+		{    \end{attbar}%
+\end{note} }
+
+\newenvironment{recpack}
+{ \begin{recall} %
+		\begin{recbar} }
+		{    \end{recbar}%
+\end{recall} }
+
+\makeatother
+

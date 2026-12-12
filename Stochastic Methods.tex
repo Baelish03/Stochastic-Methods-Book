@@ -1,0 +1,149 @@
+\documentclass[a4paper, 10pt]{book}	
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{epstopdf}
+\usepackage{inputenc}
+\usepackage{geometry} 
+\usepackage[pdfusetitle, colorlinks]{hyperref}
+\usepackage{subcaption}
+\usepackage[english]{babel}
+\usepackage{framed}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{blindtext}
+\usepackage{mathtools}
+\usepackage{titlesec}
+\usepackage{color,soul}
+\usepackage{cancel}
+\usepackage{tikz}
+\usepackage{stmaryrd}
+\usepackage{amsthm}
+\usepackage{circledsteps}
+\usepackage{pstricks}
+\usepackage{comment}
+\usepackage{fancyhdr}
+
+
+\usepackage{stmaryrd}
+\SetSymbolFont{stmry}{bold}{U}{stmry}{m}{n} 
+%%% these 2 lines remove a stupid warning about math in titles 
+
+\usepackage{mdframed} %pacchetto per leftbar non sfalzate fra di loro
+
+\usepackage{makecell} %testo accanto immagini float
+
+\usepackage{ esint } %integral (anti-)clockwise
+
+\usepackage{wrapfig, graphicx} % wrapped images
+
+\usepackage{cleveref}   % va caricato DOPO amsthm e hyperref, controlla in automatico se è un teorema, corrolario o lemma
+
+\usepackage{svg}
+
+\usetikzlibrary{shapes}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\nouppercase{\leftmark}} % Titolo del capitolo a sinistra nelle pagine pari
+\fancyhead[RO]{\nouppercase{\rightmark}} % Titolo della sezione a destra nelle pagine dispari
+\fancyfoot[LE,RO]{\thepage}
+
+\setlength\parindent{0pt}
+
+\begin{document}	
+	\include{header/headerSM.tex}
+	
+	\begin{titlepage}
+		\vspace*{20mm}
+		\begin{center}
+			{\Huge \bfseries Stochastic Methods}
+			\vspace{5em}
+			
+			{\Large Emanuele Urso}
+			
+			\small{\href{mailto:emanuele.urso@studenti.unipd.it}{\color{black}{emanuele.urso@studenti.unipd.it} }}
+		\end{center}
+
+		\begin{center}
+		This book is based on the lectures of\\
+		Stochastic Methods held on 2026\\
+		at University of Padua\\
+		in Data Science course.
+		\end{center}
+		
+		\vspace{5em}
+		\begin{center}
+			\begin{tikzpicture}[scale=2]
+				\draw[thick] (0,0) ellipse (2.5cm and 1.4cm);
+				\node at (1.6,0.9) {$L^0(\Omega)$};
+				\node[right] at (0, -1.7) {\footnotesize space of r.v.};
+				\draw[green!60!black, thick] (0,0) ellipse (1.6cm and 0.9cm);
+				\node[green!60!black] at (0.6,0.55) {$L^1(\Omega)$};
+				\draw[red!70!black, thick] (0,0) ellipse (0.8cm and 0.45cm);
+				\node[red!70!black] at (0,0) {$L^2(\Omega)$};
+			\end{tikzpicture}
+		\end{center}
+		%\image[.55]{spazi_metrici_e_normati/pag248.pdf} %pag 248
+		\vfill
+	\end{titlepage}
+	
+	\thispagestyle{empty}
+	
+	\hypersetup{linkcolor=black}
+	\tableofcontents   
+	
+	\newpage\thispagestyle{empty}
+		
+	\input{lecture1/lecture1.tex}
+
+	\input{lecture2/lecture2.tex}
+	
+	\input{lecture3/lecture3.tex}
+	
+	\input{lecture4/lecture4.tex}
+	
+	\input{lecture5/lecture5.tex}
+	
+	\input{lecture6/lecture6.tex}
+	
+	\input{lecture7/lecture7.tex}
+	
+	\input{lecture8/lecture8.tex}
+
+	\input{lecture9/lecture9.tex}
+	
+	\input{lecture10/lecture10.tex}	
+	
+	\input{lecture11/lecture11.tex}	
+	
+	\input{lecture12/lecture12.tex}	
+
+	\input{lecture13/lecture13.tex}	
+	
+	\input{lecture14/lecture14.tex}	
+	
+	\input{lecture15/lecture15.tex}	
+	
+	\input{lecture16/lecture16.tex}	
+	
+	\input{lecture17/lecture17.tex}	
+
+	\input{lecture18/lecture18.tex}	
+	
+	\input{lecture19/lecture19.tex}	
+	
+	\input{lecture20/lecture20.tex}	
+
+	\input{lecture21/lecture21.tex}	
+	
+	\input{lecture22/lecture22-1urn.tex}	
+	\input{lecture22/lecture22-2umbrellas.tex}	
+	\input{lecture22/lecture22-martingales.tex}	
+	
+	\input{lecture23/lecture23.tex}	
+	
+	\input{lecture24/lecture24.tex}	
+	
+\end{document}

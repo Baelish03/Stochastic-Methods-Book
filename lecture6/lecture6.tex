@@ -1,0 +1,350 @@
+% Lecture 6 — venerdì 23 ottobre 2026
+
+\section{Absolutely continuous function}
+\begin{theorem}
+The distribution function $F_X$ characterises the law $\mu_X$, i.e.\ if $X$ and $Y$ are two random variables with $F_X = F_Y$, then $\mu_X = \mu_Y$.
+\end{theorem}
+
+\begin{recpack}
+$\mu_X : \mathcal{B}(\R) \to [0,1]$, \quad $F_X : \R \to [0,1]$.
+
+The sets $\{[a,+\infty) : a \in \R\}$ generate the $\sigma$-algebra $\mathcal{B}(\R)$.
+\end{recpack}
+
+\begin{attpack}
+\[
+  \mu_X\bigl(]a,b]\bigr)
+  = P(a < X \le b)
+  = P\bigl(\{X \le b\} \setminus \{X \le a\}\bigr)
+  = P(X \le b) - P(X \le a)
+  = F_X(b) - F_X(a).
+\]
+\end{attpack}
+
+\begin{theorem}
+A function $F:\R\to[0,1]$ is the distribution function of a (unique) random variable if and only if the properties 1--2--3 are satisfied.
+
+(Given $F$ with the 3 properties, it is possible to construct, in a unique way, a random variable $X$ such that $F = F_X$; $F$ is the distribution function of $X$.)
+\end{theorem}
+
+\begin{expack}
+\textbf{Distribution function of $X \sim \mathrm{Ber}(p) = \mathrm{Bin}(1,p)$.}
+
+Discrete r.v., $N = \{0,1\}$:
+\[
+  P(X=0) = 1-p, \quad P(X=1) = p, \quad p \in [0,1],
+  \qquad P(X=x) = 0 \; \forall x \in \R\setminus\{0,1\}.
+\]
+We compute $F_X(x) = P(X \le x)$ case by case.
+
+\medskip
+\textit{If $x < 0$:} $\{X \le x\} = \emptyset$, so $F_X(x)=0$.
+
+\textit{If $0 \le x < 1$:} $\{\omega: X(\omega) \le x\} = \{\omega: X(\omega)=0\}$,
+so $F_X(x) = P(X=0) = 1-p$.
+
+\textit{If $x \ge 1$:} $\{\omega: X(\omega) \le x\} = \{X=0\}\cup\{X=1\} = \Omega$,
+so $F_X(x) = P(\Omega) = 1$.
+
+\[
+  F_X(x) =
+  \begin{cases}
+    0   & \text{if } x < 0, \\
+    1-p & \text{if } 0 \le x < 1, \\
+    1   & \text{if } x \ge 1.
+  \end{cases}
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=1.2]
+  \draw[->] (-1.2,0) -- (2.2,0) node[right] {$x$};
+  \draw[->] (0,-0.2) -- (0,1.5) node[above] {$F_X$};
+  % axis labels
+  \node[below] at (1,0) {$1$};
+  \node[left]  at (0,1) {$1$};
+  \node[left]  at (0,0.6) {$1-p$};
+  % segments
+  \draw[blue, thick] (-1.2,0) -- (0,0);
+  \draw[blue, thick] (0,0.6) -- (1,0.6);
+  \draw[blue, thick] (1,1) -- (2.2,1);
+  % jumps
+  \filldraw[blue] (0,0.6) circle (1.5pt);
+  \draw[blue, fill=white] (0,0) circle (1.5pt);
+  \filldraw[blue] (1,1) circle (1.5pt);
+  \draw[blue, fill=white] (1,0.6) circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+
+$F_X$ is: (1) increasing, (2) right-continuous, (3) $\lim_{x\to+\infty}F_X(x)=1$,
+$\lim_{x\to-\infty}F_X(x)=0$. $F_X$ is \textbf{piecewise constant} and \textbf{NOT continuous} (has jumps).
+\end{expack}
+
+\begin{proposition}[Fact]
+The distribution function of any discrete r.v.\ is piecewise constant.
+\end{proposition}
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=1.1]
+  \draw[->] (-0.5,0) -- (3.5,0) node[right] {$x$};
+  \draw[->] (0,-0.2) -- (0,1.5) node[above] {};
+  \node[left] at (0,1) {$1$};
+  \draw[blue, thick] (-0.5,0.15) -- (0.7,0.15);
+  \draw[blue, fill=white] (0.7,0.15) circle (1.5pt);
+  \filldraw[blue] (0.7,0.4) circle (1.5pt);
+  \draw[blue, thick] (0.7,0.4) -- (1.5,0.4);
+  \draw[blue, fill=white] (1.5,0.4) circle (1.5pt);
+  \filldraw[blue] (1.5,0.7) circle (1.5pt);
+  \draw[blue, thick] (1.5,0.7) -- (2.4,0.7);
+  \draw[blue, fill=white] (2.4,0.7) circle (1.5pt);
+  \filldraw[blue] (2.4,1.0) circle (1.5pt);
+  \draw[blue, thick] (2.4,1.0) -- (3.5,1.0);
+\end{tikzpicture}
+\end{center}
+
+\[
+  \boxed{F_X(x) = P(X \le x) = \sum_{\substack{y \in N \\ y \le x}} P(X=y)
+  = \sum_{\substack{y \in N \\ y \le x}} \mu_X(y)}
+\]
+
+\subsection{Left limit}
+
+In general, we have:
+
+\begin{proposition}\label{prop:pag26}
+\[
+  P(X < x) = \lim_{y \nearrow x} F(y) =: F(x^-) \quad \text{(left limit)}.
+\]
+Thus
+\[
+  P(X = x) = P(X \le x) - P(X < x) = F_X(x) - F_X(x^-) = \text{jump of } F_X \text{ at } x.
+\]
+\end{proposition}
+
+\begin{dempack}{prop:pag26}
+Take $x_n \nearrow x$ from the left, increasing: $x_n < x_{n+1}$.
+
+Let $A_n = \{X \le x_n\}$. The sequence $(A_n)_n$ is increasing ($A_n \subseteq A_{n+1}$), so by continuity of $P$:
+\[
+  P\!\left(\lim_n A_n\right) = P\!\left(\bigcup_n A_n\right) = \lim_n P(A_n).
+\]
+Moreover,
+\[
+  \bigcup_n A_n = \bigcup_n \{X \le x_n\} = \{\omega : X(\omega) \le x_n \text{ for some } n\} = \{X < x\}
+\]
+since $\lim x_n = x$. Therefore
+\[
+  P(X < x) = \lim_n P(X \le x_n) = \lim_n F_X(x_n).
+\]
+\end{dempack}
+
+\begin{rempack}
+As a consequence, $F_X$ is continuous if and only if $P(X=x)=0$ for all $x \in \R$.
+(Instead, $X$ discrete $\Rightarrow$ $F_X$ is piecewise constant with jumps.)
+\end{rempack}
+
+\begin{definition}
+We say that $X:\Omega\to\R$ is a \textbf{continuous} r.v.\ if $F_X:\R\to[0,1]$ is continuous.
+\end{definition}
+
+\begin{definition}
+$X:\Omega\to\R$ r.v.\ We say that $X$ is \textbf{absolutely continuous} if there exists a function $f_X:\R\to[0,+\infty)$ such that
+\[
+  F_X(x) = P(X \le x) = \int_{-\infty}^x f_X(t)\,dt \qquad \forall x \in \R.
+\]
+$f_X$ is called the \textbf{density} of the r.v.\ $X$.
+\end{definition}
+
+\begin{attpack}
+\begin{itemize}
+  \item $X$ absolutely continuous $\Rightarrow$ $X$ continuous.
+  \item In general, $f_X$ is \textbf{NOT} continuous, just integrable.
+\end{itemize}
+\end{attpack}
+
+\subsection{Properties of the density}
+
+\begin{enumerate}
+  \item $\displaystyle\int_{-\infty}^{+\infty} f_X(t)\,dt = 1$,
+  since $P(X \le +\infty) = P(X \in \R) = P(\Omega) = 1 = \mu_X(\R)$.
+
+  \item $P(a < X \le b) = F_X(b) - F_X(a) = \int_a^b f_X(t)\,dt$ for any $a < b$
+  (for any r.v.\ $X$; if $X$ is absolutely continuous, $P(a \le X \le b) = \int_a^b f_X(t)\,dt = \mu_X([a,b])$).
+
+  \item For a general set $B \in \mathcal{B}(\R)$:
+  \[
+    P(X \in B) = \mu_X(B) = \int_B f_X(t)\,dt.
+  \]
+
+  \item $P(X = a) = 0$ for all $a \in \R$, so $F_X$ is continuous.
+\end{enumerate}
+
+\begin{attpack}
+Note: $\sigma$-additivity $P\!\left(\bigcup_{n\in\N} A_n\right) = \sum_{n\in\N} P(A_n)$ holds \textbf{only for countable unions}; it is FALSE for uncountable unions.
+
+Indeed: $1 = P(X \in \R) = P\!\left(\bigcup_{x\in\R}\{X=x\}\right) \ne \sum_{x\in\R} P(X=x) = \sum_{x\in\R} 0 = 0$.
+\end{attpack}
+
+\begin{rempack}
+\begin{itemize}
+  \item There exist \textbf{continuous} r.v.\ which are \textbf{not} absolutely continuous.
+  \item There exist r.v.\ which are neither discrete nor continuous.
+  
+  \begin{center}
+  	\begin{tikzpicture}[>=stealth, scale=1.0]
+  		% outer: random variables
+  		\draw[thick] (0,0) ellipse (3.5cm and 1.8cm);
+  		\node at (4.2,1.1) {\footnotesize Random Variables};
+  		% middle: continuous
+  		\draw[blue, thick] (1.5,0) ellipse (2cm and 1.3cm);
+  		\node[blue] at (1.8,0.8) {\footnotesize Continuous};
+  		% inner: absolutely continuous
+  		\draw[red, thick] (0.8,0) ellipse (1.1cm and 0.7cm);
+  		\node[red] at (0.8,0) {\scriptsize \begin{tabular}{c}Absolutely\\Continuous\end{tabular}};
+  		% discrete label
+  		\draw[brown, thick] (-2,0) ellipse (1.2cm and 0.6cm);
+  		\node[brown] at (-2.2,0) {\footnotesize Discrete};
+  	\end{tikzpicture}
+  \end{center}
+  \item When $X$ is absolutely continuous, it means $F_X:\R\to[0,1]$ is an \textbf{absolutely continuous function} (definition from measure theory), and
+  \[
+    \frac{d}{dx} F_X(x) = f_X(x) \quad \text{for almost every } x \in \R.
+  \]
+  When $f_X$ is piecewise continuous, then $F_X$ is piecewise $C^1$.
+  \item $\mu_X$ is a measure absolutely continuous with respect to Lebesgue measure on $\R$, with $\frac{d\mu_X}{dx} = f_X$.
+\end{itemize}
+\end{rempack}
+
+\begin{expack}
+\textbf{Example of absolutely continuous r.v.}
+
+Let $\lambda > 0$. $X$ is an \textbf{exponential} r.v.\ with parameter $\lambda$ if
+\[
+  f_X(x) =
+  \begin{cases}
+    0 & \text{if } x < 0, \\
+    \lambda e^{-\lambda x} & \text{if } x \ge 0.
+  \end{cases}
+  \qquad X \sim \mathrm{Exp}(\lambda).
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=1.1]
+  \draw[->] (-0.5,0) -- (3.0,0) node[right] {$x$};
+  \draw[->] (0,-0.2) -- (0,1.6) node[above] {$f_X$};
+  \node[left] at (0,1.4) {$\lambda$};
+  \draw[blue, thick, domain=0:2.8, samples=60] plot (\x, {1.4*exp(-1.4*\x)});
+  \draw[blue, thick] (-0.5,0) -- (-.1,0);
+  \draw[blue, fill=white] (0,0) circle (1.5pt);
+  \node[below] at (0,-.2) {$0$};
+\end{tikzpicture}
+\end{center}
+
+\textit{Verification that $\int_{-\infty}^{+\infty} f_X(t)\,dt = 1$:}
+\[
+  \int_{-\infty}^{+\infty} f_X(t)\,dt
+  = \int_{-\infty}^0 0\,dt + \int_0^{+\infty} \lambda e^{-\lambda t}\,dt
+  = \lambda \left[-\frac{1}{\lambda}e^{-\lambda t}\right]_{t=0}^{t\to+\infty}
+  = -e^{-\infty} + 1 e^0 = 1.
+\]
+
+\textit{Distribution function:}
+\begin{itemize}
+  \item If $x \le 0$: $F_X(x) = \int_{-\infty}^x 0\,dt = 0$.
+  \item If $x > 0$: $F_X(x) = \int_0^x \lambda e^{-\lambda t}\,dt
+    = \left[-\frac{1}{\lambda}\cdot\lambda\, e^{-\lambda t}\right]_0^x
+    = -e^{-\lambda x} + 1$.
+\end{itemize}
+\[
+  F_X(x) =
+  \begin{cases}
+    0 & \text{if } x \le 0, \\
+    1 - e^{-\lambda x} & \text{if } x > 0.
+  \end{cases}
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=1.1]
+  \draw[->] (-0.5,0) -- (3.0,0) node[right] {$x$};
+  \draw[->] (0,-0.2) -- (0,1.4) node[above] {};
+  \node[left] at (0,1.1) {$1$};
+  \draw[blue, dashed] (-0.5,1.1) -- (3.0,1.1);
+  \draw[blue, thick] (-0.5,0) -- (0,0);
+  \draw[blue, thick, domain=0:2.8, samples=60] plot (\x, {1.1*(1-exp(-1.6*\x))});
+  \filldraw[blue] (0,0) circle (1.5pt);
+  \node[below] at (0,0) {$0$};
+\end{tikzpicture}
+\end{center}
+
+$F_X$ is continuous; $F_X$ is $C^1$ on $\R\setminus\{0\}$ as $f_X$ is continuous on $\R\setminus\{0\}$.
+\end{expack}
+
+\begin{expack}
+\textbf{Example of a distribution function that is neither discrete nor continuous.}
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=1.1]
+  \draw[->] (-0.8,0) -- (2.5,0) node[right] {$x$};
+  \draw[->] (0,-0.2) -- (0,1.4) node[above] {$F$};
+  \node[left] at (0,1.1) {$1$};
+  \draw[blue, thick] (-0.8,0) -- (0,0);
+  \draw[blue, thick, domain=0:2, samples=50] plot (\x, {0.55*(1-exp(-2*\x)) + .55});
+  %\draw[blue, thick] (1.5, {0.55*(1-exp(-3))}) -- (2.5, {0.55*(1-exp(-3))});
+  \filldraw[blue] (0,0.55) circle (1.5pt);
+  \draw[blue, fill=white] (0,0) circle (1.5pt);
+  \node[right] at (2.3,1.05) {$F$};
+  \draw[blue, dashed] (-0.5,1.1) -- (2.5,1.1);
+\end{tikzpicture}
+\end{center}
+$F$ has a jump $\Rightarrow$ NOT continuous; $F$ not piecewise constant $\Rightarrow$ NOT discrete.
+\end{expack}
+
+\section{Expectation (Mean) of a Random Variable}
+
+Consider $X:\Omega\to\R$ with $X\sim\mathrm{Ber}(p)$, $X(\omega)\in\{0,1\}$:
+\[
+  P(X=0)=1-p, \quad P(X=1)=p.
+\]
+Intuitively, the value of $X$ is $1$ with probability $p$ and $0$ with probability $1-p$, so the ``expected value'' is $0\cdot(1-p)+1\cdot p = p$:
+\[
+  \E[X] = 1\cdot P(X=1) + 0\cdot P(X=0) = p.
+\]
+
+More generally, for $P(X=a)=p$, $P(X=b)=1-p$ with $a,b\in\R$, $a\ne b$:
+\[
+  \E[X] = a\,P(X=a) + b\,P(X=b) = ap + b(1-p).
+\]
+If $p=\tfrac{1}{2}$: $\E[X]=\frac{a+b}{2}$.
+
+\begin{definition}
+Let $X$ be a \textbf{finite} r.v.\ with density $\mu_X$ ($\exists N\subseteq\R$, $N$ finite, $P(X\in N)=1$). For all $k\in N$, $P(X=k)=\mu_X(k)$:
+\[
+  \E[X] = \sum_{k\in N} k\,P(X=k) = \sum_{k\in N} \mu_X(k).
+\]
+\end{definition}
+
+\begin{expack}
+\textbf{$X\sim\mathrm{Bin}(n,p)$, Binomial r.v.}
+
+$k\in\{0,1,\ldots,n\}$, $\mu_X(k)=\binom{n}{k}p^k(1-p)^{n-k}$.
+
+\[
+  \E[X] = \sum_{k=0}^n k\,\mu_X(k) = \sum_{k=0}^n k\binom{n}{k}p^k(1-p)^{n-k}.
+\]
+
+Using $k\binom{n}{k} = \frac{k\,n!}{k!(n-k)!} = \frac{n(n-1)!}{(k-1)!(n-k)!} = n\binom{n-1}{k-1}$:
+
+\[
+  \E[X]
+  = n\sum_{k=1}^n \binom{n-1}{k-1} p^k(1-p)^{n-k}
+  = np\sum_{k=1}^n \binom{n-1}{k-1} p^{k-1}(1-p)^{(n-1)-(k-1)}.
+\]
+Setting $h = k-1$:
+\[
+  = np\sum_{h=0}^{n-1}\binom{n-1}{h}p^h(1-p)^{n-1-h}
+  = np \cdot \underbrace{\sum_{h=0}^{n-1}\mu_Y(h)}_{=1,\ Y\sim\mathrm{Bin}(n-1,p)}
+  = np.
+\]
+\[
+  \E[X] = np.
+\]
+\end{expack}

@@ -1,0 +1,140 @@
+%\chapter*{Lecture 11 -- 9 novembre 2026}
+
+
+\section{Minimum and Maximum of random variables}
+
+Consider $X,Y:\Omega\to\R$ r.v.\ with $X\perp\!\!\!\perp Y$. Let
+\[
+  Z=\max(X,Y), \qquad W=\min(X,Y).
+\]
+
+\textbf{Distribution of $Z$:}
+\[
+  \{\max\{X,Y\}\le z\} = \{X\le z\}\cap\{Y\le z\},
+\]
+hence
+\[
+  F_Z(z)=\P(Z\le z)=\P(X\le z,Y\le z)\stackrel{\perp\!\!\!\perp}{=}\P(X\le z)\P(Y\le z),
+\]
+\[
+  \boxed{F_Z(z)=F_X(z)\cdot F_Y(z)} \quad \forall z\in\R.
+\]
+If $X,Y$ absolutely continuous, the density of $Z$ is
+\[
+  f_Z(z)=\frac{d}{dz}F_Z(z)=f_X(z)F_Y(z)+F_X(z)f_Y(z).
+\]
+
+\textbf{Distribution of $W$:}
+\[
+  \P(W>w)=\P(\min(X,Y)>w)=\P(X>w,Y>w)\stackrel{\perp\!\!\!\perp}{=}\P(X>w)\P(Y>w),
+\]
+\[
+  F_W(w)=1-(1-F_X(w))(1-F_Y(w)).
+\]
+
+\begin{expack}
+Let $X\sim\operatorname{Exp}(\lambda)$, $Y\sim\operatorname{Exp}(\mu)$, $X\perp\!\!\!\perp Y$. Find the distribution of $\min(X,Y)$.
+
+Recall $\P(X>x)=e^{-\lambda x}$ for $x\ge 0$. Then for $z>0$:
+\[
+  \P(\min(X,Y)>z)=\P(X>z)\P(Y>z)=e^{-\lambda z}\cdot e^{-\mu z}=e^{-(\lambda+\mu)z}.
+\]
+This is the survival function of $\operatorname{Exp}(\lambda+\mu)$, hence
+\[
+  \min(X,Y)\sim\operatorname{Exp}(\lambda+\mu).
+\]
+\end{expack}
+
+\begin{theorem}[Memoryless property]\label{thm:memoryless}
+A random variable $T:\Omega\to[0,+\infty)$ has exponential distribution if and only if it has the \textbf{memoryless property}:
+\[
+  \P(T>s+t\mid T>s)=\P(T>t) \quad \forall\, s,t\ge 0,
+\]
+and in that case $\P(T>t)=e^{-\lambda t}$.
+\end{theorem}
+
+\begin{dempack}{thm:memoryless}% label to be set when inserting in main
+$(\Rightarrow)$ Let $T\sim\operatorname{Exp}(\lambda)$. Then $\P(T>t)=e^{-\lambda t}$ and
+\[
+  \P(T>s+t\mid T>s)=\frac{\P(T>s+t)}{\P(T>s)}=\frac{e^{-\lambda(s+t)}}{e^{-\lambda s}}=e^{-\lambda t}=\P(T>t).
+\]
+
+$(\Leftarrow)$ Let $g(t)=\P(T>t)$. The memoryless property gives $g(s+t)=g(s)\cdot g(t)$ (Cauchy functional equation). If $g$ is continuous, the unique solution is $g(t)=e^{-\lambda t}$ for some $\lambda>0$, i.e.\ $T\sim\operatorname{Exp}(\lambda)$.
+\end{dempack}
+
+\section{Absolutely Continuous Random Variables}
+
+\subsection{Uniform distribution \texorpdfstring{$\mathcal{U}(a,b)$}{}}
+
+Pick a point randomly in $[a,b]$, $-\infty<a<b<+\infty$. $U\sim\mathcal{U}(a,b)$ means that $\P(U\in[x-\varepsilon,x+\varepsilon])$ does not depend on $x\in[a,b]$.
+
+Density:
+\[
+  f_U(x)=\frac{1}{b-a}\,\mathbf{1}_{[a,b]}(x).
+\]
+
+Distribution function:
+\[
+  F_U(x)=\begin{cases}0 & x\le a \\ \dfrac{x-a}{b-a} & a\le x\le b \\ 1 & x>b\end{cases}.
+\]
+
+For $a<c<d<b$: $\P(c\le U\le d)=\dfrac{d-c}{b-a}$.
+
+Expectation and variance:
+\[
+  \E[U]=\frac{a+b}{2} \quad (\text{midpoint}),
+\]
+\[
+  \E[U^2]=\frac{a^2+b^2+ab}{3}, \qquad
+  \Var(U)=\E[U^2]-(\E[U])^2=\frac{(b-a)^2}{12}.
+\]
+
+\subsection{Normal (Gaussian) distribution}
+
+\begin{definition}
+A real-valued r.v.\ $Z$ is \textbf{standard normal} if it is absolutely continuous with density
+\[
+  f_Z(z)=\frac{1}{\sqrt{2\pi}}\,e^{-\frac{z^2}{2}}.
+\]
+We write $Z\sim\mathcal{N}(0,1)$.
+\end{definition}
+
+\begin{itemize}
+  \item $\int_\R f_Z(z)\,dz=1$, equivalently $\sqrt{2\pi}=\int_{-\infty}^{+\infty}e^{-z^2/2}\,dz$.
+  \item $Z\in L^p(\Omega)$ for all $p\ge 1$ (since $|z|^p/e^{z^2/2}$ is integrable).
+  \item $\E[Z]=\dfrac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}ze^{-z^2/2}\,dz=0$ (odd function, symmetric interval).
+  \item $\Var(Z)=\E[Z^2]=\dfrac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}z^2 e^{-z^2/2}\,dz$. By integration by parts ($u=z$, $dv=ze^{-z^2/2}dz$):
+  \[
+    \E[Z^2]=\left[-\frac{z}{\sqrt{2\pi}}e^{-z^2/2}\right]_{-\infty}^{+\infty}+\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}e^{-z^2/2}\,dz=0+1=1.
+  \]
+  \item $Z\sim\mathcal{N}(0,1)$: $\E[Z]=0$, $\Var(Z)=1$.
+\end{itemize}
+
+\subsection{General normal distribution \texorpdfstring{$\mathcal{N}(\mu,\sigma^2)$}{}}
+
+Let $\mu\in\R$, $\sigma>0$, $Z\sim\mathcal{N}(0,1)$. Set $X=\mu+\sigma Z$.
+
+Let $\Phi(z)=\P(Z\le z)=\int_{-\infty}^z\frac{1}{\sqrt{2\pi}}e^{-\xi^2/2}\,d\xi$ be the distribution function of $Z$; then $f_Z(z)=\Phi'(z)$.
+
+\[
+  F_X(x)=\P(X\le x)=\P\!\left(Z\le\frac{x-\mu}{\sigma}\right)=\Phi\!\left(\frac{x-\mu}{\sigma}\right).
+\]
+\[
+  f_X(x)=\frac{d}{dx}F_X(x)=\Phi'\!\left(\frac{x-\mu}{\sigma}\right)\cdot\frac{1}{\sigma}
+  =\frac{1}{\sigma\sqrt{2\pi}}\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right).
+\]
+
+We write $X\sim\mathcal{N}(\mu,\sigma^2)$.
+
+\textbf{Expectation and variance:}
+\[
+  \E[X]=\E[\mu+\sigma Z]=\mu+\sigma\E[Z]=\mu,
+\]
+\[
+  \Var(X)=\Var(\mu+\sigma Z)=\sigma^2\Var(Z)=\sigma^2.
+\]
+
+\begin{itemize}
+  \item $X\sim\mathcal{N}(\mu,\sigma^2)\Rightarrow Z=\dfrac{X-\mu}{\sigma}\sim\mathcal{N}(0,1)$.
+  \item If $X\sim\mathcal{N}(\mu,\sigma^2)$ and $a,b\in\R$ with $b\neq 0$, then $a+bX\sim\mathcal{N}(a+b\mu,\,b^2\sigma^2)$.
+\end{itemize}

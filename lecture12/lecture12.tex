@@ -1,0 +1,224 @@
+%\chapter*{Lecture 12 -- 12 novembre 2026}
+
+\section{Moment Generating Function}
+
+\subsection{Scalar case: \texorpdfstring{$X:\Omega\to\R$}{X: Omega -> R}}
+
+\begin{definition}[Moment Generating Function]
+    Define $m_X:\R\to[0,+\infty]=[0,+\infty)\cup\{+\infty\}$:
+    \[
+        m_X(t) = \E\!\left[e^{tX}\right].
+    \]
+    If $X$ is absolutely continuous, recall $\E[g(X)]=\int_{-\infty}^{+\infty}g(x)f_X(x)\,dx$.
+    $m_X$ is called the \textbf{Moment Generating Function} (MGF).
+\end{definition}
+
+\textbf{Why the name?} Fix $\omega$: $\dfrac{d}{dt}e^{tX(\omega)}=X^n(\omega)e^{tX(\omega)}$.
+\[
+    \frac{d^n}{dt^n}m_X(t)=\frac{d^n}{dt^n}\E\!\left[e^{tX}\right]=\E\!\left[\frac{d^n}{dt^n}e^{tX}\right]=\E\!\left[X^n e^{tX}\right]
+\]
+\[
+    \boxed{\frac{d^n}{dt^n}m_X(t)\Big|_{t=0}=\E[X^n]}
+\]
+
+This identity holds whenever $\exists\,\varepsilon>0$ such that $m_X(t)<\infty$ for all $|t|<\varepsilon$.
+
+\begin{recpack}
+    $L^n(\Omega)=\{X:\E[|X|^n]<\infty\}$. If $m_X(t)<\infty$ then $X\in L^n(\Omega)$ for all $n\in\N$.
+\end{recpack}
+
+$X$ admits MGF $\Leftrightarrow$ $\E[e^{tX}]<\infty$ for $|t|<\varepsilon$, $\exists\,\varepsilon$; in this case $\E[|X|^n]<\infty$ for all $n\in\N$.
+
+\begin{expack}
+    $X\sim\operatorname{Exp}(\lambda)$, $f_X(x)=\lambda e^{-\lambda x}\mathbf{1}_{x\ge0}$.
+    \begin{align*}
+        m_X(t)&=\E[e^{tX}]=\int_{-\infty}^{+\infty}e^{tx}f_X(x)\,dx=\int_0^{+\infty}e^{tx}\lambda e^{-\lambda x}\,dx
+        =\lambda\int_0^{+\infty}e^{-(\lambda-t)x}\,dx\\
+        &=\left[-\frac{\lambda}{\lambda-t}e^{-(\lambda-t)x}\right]_{x=0}^{x\to+\infty}
+        \quad\left(=+\infty\text{ if }\lambda-t=0\right)\\
+        &=\frac{\lambda}{\lambda-t}-\lim_{x\to+\infty}\frac{\lambda}{\lambda-t}e^{-(\lambda-t)x}
+        =\frac{\lambda}{\lambda-t}-\begin{cases}0&\text{if }\lambda-t>0\\+\infty&\text{if }\lambda-t<0\end{cases}
+    \end{align*}
+    \[
+        m_X(t)=\begin{cases}\dfrac{\lambda}{\lambda-t}&\text{if }t<\lambda\\+\infty&\text{if }t\ge\lambda\end{cases}
+    \]
+    $m_X(t)<+\infty$ for $t<\lambda$ $\Rightarrow$ $X$ admits MGF (defined around zero).
+
+    Compute moments:
+    \[
+        \E[X]=\frac{d}{dt}m_X(t)\Big|_{t=0}=\frac{\lambda}{(\lambda-t)^2}\Big|_{t=0}=\frac{1}{\lambda},
+        \qquad
+        \E[X^2]=\frac{d^2}{dt^2}m_X(t)\Big|_{t=0}=\frac{2\lambda}{(\lambda-t)^3}\Big|_{t=0}=\frac{2}{\lambda^2}.
+    \]
+\end{expack}
+
+\begin{expack}
+    $X\sim\operatorname{Ber}(p)$.
+    \[
+        m_X(t)=\E[e^{tX}]=e^{t\cdot0}P(X=0)+e^{t\cdot1}P(X=1)=1-p+e^t p=e^t p+1-p.
+    \]
+\end{expack}
+
+\begin{expack} (Log-normal distribution)
+    $Y\sim\cN(\mu,\sigma^2)$, $X=e^Y$. In this case $\E[|X|^n]<\infty$ for all $n$, but $m_X(t)=+\infty$ for all $t>0$.
+
+    \textit{Exercise.} Compute $\E[X^n]$ and $m_X(t)=\E[e^{tX}]=\E[e^{te^Y}]$:
+    \[
+        \E[X^n]=\E[e^{nY}]=\int_{-\infty}^{+\infty}e^{ny}\frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(y-\mu)^2}{2\sigma^2}}\,dy=\cdots
+    \]
+\end{expack}
+
+\section{Characteristic Function}
+
+\begin{definition}[Characteristic Function]
+    For $X:\Omega\to\R$, define $\varphi_X:\R\to\C$ (complex numbers, $\C=\{a+ib:a,b\in\R\}$, $i^2=-1$):
+    \[
+        \boxed{\varphi_X(u)=\E\!\left[e^{iuX}\right]}
+    \]
+    \begin{recpack}  $e^{i\vartheta}=\cos\vartheta+i\sin\vartheta\in\C$, $|e^{i\vartheta}|=1$, $|a+ib|=\sqrt{a^2+b^2}$.
+    \end{recpack}
+\end{definition}
+
+$\varphi_X(u)$ is \emph{always} defined and $|\varphi_X(u)|\le 1$, since
+$\E[e^{iuX}]=\E[\cos(uX)]+i\,\E[\sin(uX)]$ is always finite.
+
+\begin{proposition}
+    If $\E[|X|^n]<\infty$ (i.e.\ $X$ admits moment of order $n$), then
+    \[
+        \frac{d^n}{du^n}\varphi_X(u)\Big|_{u=0}=i^n\,\E[X^n].
+    \]
+\end{proposition}
+
+\begin{expack}
+    $X\sim\operatorname{Ber}(p)$:
+    \[
+        \varphi_X(u)=\E[e^{iuX}]=e^{iu\cdot0}P(X=0)+e^{iu\cdot1}P(X=1)=(1-p)+e^{iu}p.
+    \]
+    \[
+        \frac{d}{du}\varphi_X(u)\Big|_{u=0}=pie^{iu}\Big|_{u=0}=pi=i\,\E[X]=pi \;\Rightarrow\; \E[X]=p.
+    \]
+\end{expack}
+
+\subsection{Extension to random vectors}
+
+For scalar $X$: $m_X(t)=\E[e^{tX}]$, $t\in\R$.
+
+For $X:\Omega\to\R^n$, $X=(X_1,\ldots,X_n)$, $t=(t_1,\ldots,t_n)\in\R^n$, scalar product $\langle x,y\rangle=x\cdot y=\sum_{i=1}^n x_i y_i$:
+\[
+    m_X:\R^n\to[0,+\infty],\qquad m_X(t)=\E\!\left[e^{\langle t,X\rangle}\right]=\E\!\left[e^{t_1X_1+\cdots+t_nX_n}\right],
+\]
+\[
+    \varphi_X:\R^n\to\C,\qquad \varphi_X(u)=\E\!\left[e^{i\langle u,X\rangle}\right].
+\]
+
+\begin{theorem}\label{thm:char-identifies-dist}
+    The characteristic function $\varphi_X$ characterises the distribution of the random vector $X$:
+    \[
+        \varphi_X=\varphi_Y \;\Leftrightarrow\; \mu_X=\mu_Y.
+    \]
+\end{theorem}
+
+\begin{theorem}\label{thm:char-indep}
+    Let $(X,Y)\in\R^2$ be a 2-dimensional random vector with $X\indep Y$. Then
+    \[
+        \varphi_{(X,Y)}(u,v)=\varphi_X(u)\cdot\varphi_Y(v),\qquad
+        m_{(X,Y)}(s,t)=m_X(s)\cdot m_Y(t).
+    \]
+\end{theorem}
+
+\begin{dempack}{thm:char-indep}
+    \[
+        \varphi_{(X,Y)}(u,v)=\E\!\left[e^{i\langle(u,v),(X,Y)\rangle}\right]=\E\!\left[e^{iuX+ivY}\right]=\E\!\left[e^{iuX}\cdot e^{ivY}\right]
+        \overset{\text{indep}}{=}\E[e^{iuX}]\cdot\E[e^{ivY}]=\varphi_X(u)\cdot\varphi_Y(v).
+    \]
+\end{dempack}
+
+\begin{recpack}
+    $X\indep Y\Rightarrow g_1(X)\indep g_2(Y)$ for any $g_1,g_2:\R\to\R$.
+\end{recpack}
+
+\begin{proposition}[Characterisation of independence]
+    $X,Y:\Omega\to\R$ r.v. Then
+    \[
+        X\indep Y \;\Leftrightarrow\; \varphi_{(X,Y)}(u,v)=\varphi_X(u)\cdot\varphi_Y(v).
+    \]
+\end{proposition}
+
+\subsection{Sum of Independent Random Variables}
+
+\begin{proposition}\label{prop:char-sum}
+    Let $X,Y:\Omega\to\R$ r.v.\ with $X\indep Y$. Then
+    \[
+        \varphi_{X+Y}(u)=\varphi_X(u)\cdot\varphi_Y(u),\qquad m_{X+Y}(t)=m_X(t)\cdot m_Y(t).
+    \]
+\end{proposition}
+
+\begin{dempack}{prop:char-sum}
+    \[
+        \varphi_{X+Y}(u)=\E[e^{iu(X+Y)}]=\E[e^{iuX}e^{iuY}]\overset{\text{indep}}{=}\E[e^{iuX}]\cdot\E[e^{iuY}]=\varphi_X(u)\cdot\varphi_Y(u).
+    \]
+\end{dempack}
+
+\begin{expack}
+    $X\sim\operatorname{Poi}(\lambda)$, $\lambda>0$, $p_X(n)=e^{-\lambda}\dfrac{\lambda^n}{n!}$.
+
+    Compute $\varphi_X(u)$:
+    \begin{align*}
+        \varphi_X(u)&=\E[e^{iuX}]=\sum_{n=0}^\infty e^{iun}p_X(n)=\sum_{n=0}^\infty e^{iun}e^{-\lambda}\frac{\lambda^n}{n!}
+        =e^{-\lambda}\sum_{n=0}^\infty\frac{(\lambda e^{iu})^n}{n!}\\
+        &=e^{-\lambda}\exp(\lambda e^{iu})=\exp(\lambda e^{iu}-\lambda)=e^{\lambda(e^{iu}-1)}.
+    \end{align*}
+    \[
+        \varphi_X(u)=e^{\lambda(e^{iu}-1)}.
+    \]
+    (By \cref{thm:char-identifies-dist}, any r.v.\ with this characteristic function has distribution $\operatorname{Poi}(\lambda)$.)
+
+    \textbf{Stability of Poisson.} $X\sim\operatorname{Poi}(\lambda)$, $Y\sim\operatorname{Poi}(\mu)$, $\lambda,\mu>0$, $X\indep Y$.
+    \begin{align*}
+        \varphi_{X+Y}(u)&=\varphi_X(u)\cdot\varphi_Y(u)=e^{\lambda(e^{iu}-1)}e^{\mu(e^{iu}-1)}=\exp\!\bigl((\lambda+\mu)(e^{iu}-1)\bigr).
+    \end{align*}
+    \[
+        \Rightarrow\quad X+Y\sim\operatorname{Poi}(\lambda+\mu).
+    \]
+\end{expack}
+
+\subsection{Density of a sum: convolution}
+
+\textbf{Discrete case.} $X,Y$ discrete r.v.\ with values in $\N$, $X\indep Y$:
+\begin{align*}
+    P(X+Y=n)&=P\!\left(\bigcup_{k\in\N}\{X=k,Y=n-k\}\right)\overset{\text{disj}}{=}\sum_{k=0}^\infty P(X=k,Y=n-k)\\
+    &\overset{\text{indep}}{=}\sum_{k=0}^\infty P(X=k)P(Y=n-k).
+\end{align*}
+\[
+    \boxed{p_{X+Y}(n)=\sum_{k=0}^\infty p_X(k)\,p_Y(n-k)} \qquad \text{(discrete convolution)}
+\]
+
+\textbf{Absolutely continuous case.} $X,Y$ abs.\ cont.\ r.v.\ with densities $f_X,f_Y$, $X\indep Y$; then $X+Y$ is abs.\ cont.\ with density
+\[
+    \boxed{f_{X+Y}(z)=\int_\R f_X(x)\,f_Y(z-x)\,dx = f_X * f_Y(z)} \qquad \text{(convolution of }f_X\text{ and }f_Y\text{)}.
+\]
+
+\begin{expack}
+    $X\sim\operatorname{Geo}(p)$, $p\in(0,1)$, $p_X(n)=(1-p)^{n-1}p$, $n\in\{1,2,\ldots\}$.
+
+    Compute $m_X$:
+    \begin{align*}
+        m_X(t)&=\E[e^{tX}]=\sum_{n=1}^\infty e^{tn}p_X(n)=\sum_{n=1}^\infty e^{tn}p(1-p)^{n-1}
+        =\frac{p}{1-p}\sum_{n=1}^\infty (e^t(1-p))^n\\
+        &=\frac{p}{1-p}\cdot\frac{e^t(1-p)}{1-e^t(1-p)}=\frac{pe^t}{1-e^t(1-p)},
+    \end{align*}
+    valid if $|e^t(1-p)|<1$, i.e.\ $t<-\log(1-p)>0$ for $p\neq0$.
+    \[
+        m_X(t)=\begin{cases}\dfrac{pe^t}{1-e^t(1-p)}&\text{if }t<-\log(1-p)\\+\infty&\text{if }t\ge-\log(1-p)\end{cases}
+    \]
+    $m_X$ is finite around $0$ $\Rightarrow$ $X$ admits MGF $\Rightarrow$ $\E[X^n]<\infty$ for all $n$, $\E[X^n]=\dfrac{d^n}{dt^n}m_X(t)\big|_{t=0}$.
+
+    Compute $\E[X]$:
+    \[
+        \frac{d}{dt}m_X(t)=\frac{pe^t(1-e^t(1-p))-pe^t(-e^t(1-p))}{(1-e^t(1-p))^2}
+    \]
+    At $t=0$:
+    \[
+        \E[X]=\frac{p(1-(1-p))+p(1-p)}{(1-(1-p))^2}=\frac{p^2+p(1-p)}{p^2}=\frac{p}{p^2}=\frac{1}{p}.
+    \]
+\end{expack}

@@ -1,0 +1,189 @@
+\section{Chernoff Bounds}
+
+\subsection{Setup and Upper Tail Estimate}
+
+By the Weak LLN, $\overline{X}_n \xrightarrow{\P} \mu$. Drawing $n$ independent samples $(X_1,\ldots,X_n)$ we approximate the expectation $\mu=\E[X_1]$. How good is the approximation? How many samples $n$ do we need to get a desired error?
+
+From Chebyshev: $\P\!\left(|\overline{X}_n-\mu|>\epsilon\right)\leq \dfrac{\sigma^2}{\epsilon^2 n}$ (rate $\sim 1/n$).
+
+Assuming more on the distributions of $X_i$, we can obtain a \emph{better} (exponential) convergence rate:
+\[
+    \P\!\left(|\overline{X}_n-\mu|>\epsilon\right) \leq e^{-n g(\epsilon)}.
+\]
+
+\textbf{Setting.} Let $X_1,\ldots,X_n$ be IID r.v.\ and set
+\[
+    m(t) = \E\!\left[e^{tX_1}\right] \qquad \text{(moment generating function of } X_1\text{, and of }X_2,\ldots,X_n\text{)}.
+\]
+We assume $m(t)<\infty$ $\forall\, t\in(-\delta,\delta)$ for a suitable $\delta>0$ small.
+
+We split:
+\[
+    \P\!\left(|\overline{X}_n-\mu|\geq\epsilon\right) = \P\!\left(\overline{X}_n-\mu\geq\epsilon\right) + \P\!\left(\overline{X}_n-\mu\leq-\epsilon\right),
+\]
+the \emph{upper tail} and the \emph{lower tail}.
+
+\textbf{Upper tail estimate.} Let $t>0$:
+\begin{align*}
+    \P\!\left(\overline{X}_n\geq\mu+\epsilon\right)
+    &= \P\!\left(e^{t(X_1+\cdots+X_n)} \geq e^{tn(\mu+\epsilon)}\right) \\
+    &\leq \frac{\E\!\left[e^{t(X_1+\cdots+X_n)}\right]}{e^{tn(\mu+\epsilon)}}
+    \quad\text{(Markov)}\\
+    &= \frac{\E\!\left[e^{tX_1}\right]\cdots\E\!\left[e^{tX_n}\right]}{e^{tn(\mu+\epsilon)}}
+    \quad\text{(independence)}\\
+    &= \frac{(m(t))^n}{e^{tn(\mu+\epsilon)}}
+    = \exp\!\left(n\log m(t) - tn(\mu+\epsilon)\right).
+\end{align*}
+
+Thus, for all $t>0$ (small):
+\[
+    \P\!\left(\overline{X}_n\geq\mu+\epsilon\right) \leq \exp\!\left(-n\, g(t)\right),
+    \quad \text{where } g(t) = t(\mu+\epsilon) - \log(m(t)).
+\]
+
+Since $t$ is arbitrary (small), we look for $\bar{t}$ such that $g(\bar{t})>0$ to get the best bound.
+
+\begin{proposition}\label{prop:pag58}[Existence of optimal $\bar{t}$]
+$\exists\, \bar{t}>0$ n.c.\ $g(\bar{t})>0$.
+\end{proposition}
+\begin{dempack}{prop:pag58}
+$g(0) = -\log(m(0)) = -\log(1) = 0$. We compute
+\[
+    g'(t) = \mu+\epsilon - \frac{m'(t)}{m(t)}, \qquad g'(0) = \mu+\epsilon - \frac{m'(0)}{1} = \mu+\epsilon-\mu = \epsilon > 0.
+\]
+(Recall $m'(0)=\E[X_1]=\mu$.) So $g'(0)>0$ implies $\exists\,\bar{t}>0$ n.c.\ $g(\bar{t})>0$.
+\end{dempack}
+
+\subsection{Chernoff Bounds: Summary}
+
+\begin{theorem}[Chernoff Bounds]\label{thm:chernoff}
+Let $X_1,\ldots,X_n$ i.i.d.\ r.v., $\overline{X}_n = \tfrac{1}{n}\sum_{i=1}^n X_i$, $\E[X_1]=\mu$. Assume $m(t)=\E[e^{tX_1}]<\infty$ for $t\in(-\delta,\delta)$.
+\begin{itemize}
+    \item \textbf{Upper tail} ($\epsilon>0$):
+    \[
+        \P\!\left(\overline{X}_n\geq\mu+\epsilon\right) \leq e^{-n g(\bar{t})},
+    \]
+    where $\exists\,\bar{t}>0$ n.c.\ $g(t)=t(\mu+\epsilon)-\log(m(t))>0$ at $\bar{t}$.
+    \item \textbf{Lower tail} ($\epsilon>0$):
+    \[
+        \P\!\left(\overline{X}_n\leq\mu-\epsilon\right) \leq e^{-n h(\bar{t})},
+    \]
+    where $\exists\,\bar{t}>0$ n.c.\ $h(t)=-t(\mu-\epsilon)-\log(m(-t))>0$ at $\bar{t}$.
+\end{itemize}
+One finds $\bar{t}$ which maximizes $g$ (resp.\ $h$) to get the best estimate.
+\end{theorem}
+
+\subsection{Examples}
+
+\begin{expack}(Normal r.v.)\label{ex:normal}
+$X_1,\ldots,X_n\sim\mathcal{N}(0,1)$ independent, $\mu=\E[X_1]=0$, $m(t)=e^{t^2/2}$ $\forall\, t\in\R$.
+
+Upper tail estimate:
+\[
+    g(t) = t\epsilon - \frac{t^2}{2}.
+\]
+$g$ is a concave parabola with maximum: $g'(t)=\epsilon - t = 0 \;\Rightarrow\; \bar{t}=\epsilon$, so
+\[
+    g(\bar{t}) = \epsilon^2 - \frac{\epsilon^2}{2} = \frac{\epsilon^2}{2}.
+\]
+Thus:
+\[
+    \P\!\left(\overline{X}_n\geq\epsilon\right) \leq e^{-n\frac{\epsilon^2}{2}}, \qquad
+    \P\!\left(\overline{X}_n\leq-\epsilon\right) \leq e^{-n\frac{\epsilon^2}{2}}.
+\]
+\end{expack}
+
+\begin{rempack}
+Note $\log m(t) = \log(\E[e^{tX}]) \neq \E[tX]$ in general; but $\log\E[e^{tX}]\geq\E[tX]$. This is a consequence of \textbf{Jensen's inequality}:
+\[
+    \E[\varphi(X)] \geq \varphi(\E[X]) \qquad \forall\,\varphi:\R\to\R \text{ convex}.
+\]
+Applied to $\varphi(x)=\exp(tx)$: $\log\E[e^{tX}]\geq t\E[X]$.
+\end{rempack}
+
+\begin{expack}(Chi-square r.v.)\label{ex:chi}
+$Z_1,\ldots,Z_n$ independent $\mathcal{N}(0,1)$, $X_i=Z_i^2$ (chi-square with one degree of freedom), $X_i\sim\Gamma\!\left(\tfrac{1}{2},1\right)$, $\E[X_i]=\E[Z_i^2]=1$.
+
+\[
+    m(t)=\E\!\left[e^{tZ^2}\right]
+    = \int_{-\infty}^{+\infty} e^{tz^2}\frac{1}{\sqrt{2\pi}}e^{-z^2/2}\,dz
+    = \int_{-\infty}^{+\infty}\frac{1}{\sqrt{2\pi}}e^{-\frac{z^2}{2}(1-2t)}\,dz.
+\]
+Change of variable $s=z\sqrt{1-2t}$ (well-defined if $1-2t>0$, i.e.\ $t<\tfrac{1}{2}$):
+\[
+    m(t) = \frac{1}{\sqrt{1-2t}}\int_{-\infty}^{+\infty}\frac{1}{\sqrt{2\pi}}e^{-s^2/2}\,ds = \frac{1}{\sqrt{1-2t}}.
+\]
+So $m(t)=\begin{cases}\dfrac{1}{\sqrt{1-2t}} & t<\tfrac{1}{2}\\ +\infty & t\geq\tfrac{1}{2}.\end{cases}$
+
+Upper tail ($\mu=1$, $\P(\overline{X}_n\geq 1+\epsilon)\leq e^{-ng(\bar{t})}$):
+\begin{align*}
+    g(t) &= t(1+\epsilon)-\log\!\left(\tfrac{1}{\sqrt{1-2t}}\right)
+         = t(1+\epsilon)+\tfrac{1}{2}\log(1-2t).
+\end{align*}
+Optimize: $g'(\bar{t})=0$, $1+\epsilon+\dfrac{-2}{2(1-2t)}=0 \;\Rightarrow\; 1-2t=\dfrac{1}{1+\epsilon}$, so
+\[
+    \bar{t} = \frac{\epsilon}{2(1+\epsilon)}.
+\]
+Then $g(\bar{t}) = \tfrac{1}{2}(\epsilon-\log(1+\epsilon))$.
+
+Using the inequality $\log(1+x)\leq x - \dfrac{x^2}{2(1+x)}$ $\forall\, x>0$:
+\[
+    g(\bar{t}) \geq \frac{1}{2}\cdot\frac{\epsilon^2}{2(1+\epsilon)} = \frac{\epsilon^2}{4(1+\epsilon)}.
+\]
+Thus:
+\[
+    \P\!\left(\overline{X}_n\geq 1+\epsilon\right) \leq \exp\!\left(-n\frac{\epsilon^2}{4(1+\epsilon)}\right).
+\]
+Similarly, $\P\!\left(\overline{X}_n\leq 1-\epsilon\right)\leq e^{-n\epsilon^2/4}$.
+
+\textit{Proof of the inequality $\log(1+x)\leq x-\dfrac{x^2}{2(1+x)}$:} set $f(x)=\log(1+x)$, $g(x)=x-\dfrac{x^2}{2(1+x)}$; $f(0)=g(0)=0$ and $f(x)=\int_0^x f'(t)\,dt$, $g(x)=\int_0^x g'(t)\,dt$. It suffices to show $g'(t)\leq f'(t)$ $\forall\, t>0$, i.e.\ $\dfrac{1}{1+t}\leq 1-\dfrac{4t+2t^2}{4(1+t)^2}$, which is left as an exercise.
+\end{expack}
+
+\subsection{Bound on the Tail of \texorpdfstring{$\mathcal{N}(0,1)$}{Standard Gaussian}}
+
+From Example~\ref{ex:normal} with $n=1$, $Z\sim\mathcal{N}(0,1)$:
+\[
+    \P(Z\geq\epsilon)\leq e^{-\epsilon^2/2}.
+\]
+A sharper bound can be obtained directly. Recall the density $f(z)=\dfrac{1}{\sqrt{2\pi}}e^{-z^2/2}$, so $f'(z)=-zf(z)$.
+\begin{align*}
+    \P(Z>x) &= \int_x^{+\infty}f(z)\,dz = \int_x^{+\infty}\frac{1}{z}\cdot z\,f(z)\,dz \\
+    &\leq \int_x^{+\infty}\frac{1}{x}\left[-f'(z)\right]dz
+    \quad\bigl(z>x\Rightarrow\tfrac{1}{z}<\tfrac{1}{x};\; zf(z)=-f'(z)\bigr)\\
+    &= \frac{1}{x}\left[-f(z)\right]_{z=x}^{z\to+\infty} = \frac{1}{x}\cdot\frac{1}{\sqrt{2\pi}}e^{-x^2/2}.
+\end{align*}
+Thus:
+\[
+    \boxed{\P(Z>x) \leq \frac{1}{x}\,\frac{1}{\sqrt{2\pi}}\,e^{-x^2/2}.}
+\]
+
+\begin{expack}(Bernoulli r.v.)\label{ex:bern}
+$X_1,\ldots,X_n$ IID, $X_1\sim\operatorname{Ber}(p)$, $\E[X_1]=p$, $m(t)=1-p+pe^t$.
+
+Upper tail:
+\[
+    g(t)=t(p+\epsilon)-\log(1-p+pe^t).
+\]
+Using $e^x\geq 1+x$:
+\[
+    \log(1-p+pe^t)\leq pe^t - p \;\Rightarrow\; g(t)\geq t(p+\epsilon)-pe^t+p=:\tilde{g}(t).
+\]
+Maximize $\tilde{g}$: $\tilde{g}'(t)=p+\epsilon-pe^t=0 \;\Rightarrow\; e^t=\dfrac{p+\epsilon}{p}$.
+
+Set $\delta=\dfrac{\epsilon}{p}$, so $\bar{t}=\log\!\left(1+\dfrac{\epsilon}{p}\right)=\log(1+\delta)$:
+\begin{align*}
+    \tilde{g}(\bar{t}) &= \log(1+\delta)\cdot p(1+\delta)-p(1+\delta)+p = p(1+\delta)\log(1+\delta)-p\delta.
+\end{align*}
+Using the inequality $\log(1+x)\geq\dfrac{2x}{2+x}$ $\forall\, x>0$:
+\[
+    \tilde{g}(\bar{t})\geq p\cdot 2\delta\frac{1+\delta}{2+\delta}-p\delta = \frac{p\delta^2}{2+\delta}.
+\]
+Thus:
+\[
+    \P\!\left(\overline{X}_n\geq p(1+\delta)\right)\leq\exp\!\left(-n\frac{p\delta^2}{2+\delta}\right).
+\]
+For the lower tail:
+\[
+    \P\!\left(\overline{X}_n\leq p(1-\delta)\right)\leq\exp\!\left(-np\frac{\delta^2}{2}\right).
+\]
+\end{expack}

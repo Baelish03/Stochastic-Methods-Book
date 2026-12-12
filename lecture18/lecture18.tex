@@ -1,0 +1,155 @@
+%\chapter*{Lecture 18 -- 27 November 2026}
+
+\section{Transition Matrix}
+
+\begin{expack}
+  Let $S=\{1,2,3\}$.  The transition matrix is $P=(p_{xy})_{x,y\in S}$:
+  \[
+    P = \begin{pmatrix} p_{11} & p_{12} & p_{13} \\ p_{21} & p_{22} & p_{23} \\
+        p_{31} & p_{32} & p_{33} \end{pmatrix}
+      = \begin{pmatrix} \tfrac{1}{2} & \tfrac{1}{2} & 0 \\[4pt]
+                        0 & \tfrac{1}{3} & \tfrac{2}{3} \\[4pt]
+                        \tfrac{1}{3} & \tfrac{1}{2} & \tfrac{1}{6}
+        \end{pmatrix},
+  \]
+  where the circled entry $\frac{1}{2}=p_{3,2}=\P(X_{n+1}=2\mid X_n=3)$.
+  The rows sum to 1 (e.g.\ $p_{11}+p_{12}+p_{13}=1$).
+\end{expack}
+
+\begin{definition}[Stochastic matrix]
+  A matrix $P=(p_{xy})_{x,y\in S}$ is a \emph{stochastic matrix} if
+  \[
+    p_{xy}\ge 0 \;\forall x,y, \qquad
+    \sum_{y\in S} p_{xy}=1 \;\forall x.
+  \]
+\end{definition}
+
+\subsection{Example: Gambler's Ruin (Random Walk)}
+
+Let $S=\{0,1,\ldots,n\}$.  Consider i.i.d.\ r.v.\ $U_1,\ldots,U_n$ with
+\[
+  U_i = \begin{cases} 1 & \text{with probability }p, \\ -1 & \text{with probability }1-p. \end{cases}
+\]
+$(X_n)_n$ is the wealth of a player starting at $X_0=k$:
+\[
+  X_{n+1} = X_n + U_{n+1}.
+\]
+The player gains 1 with prob.\ $p$ and loses 1 with prob.\ $1-p$.
+$(X_n)_n$ is a Markov chain with transition probabilities
+$ \P(X_{n+1}=k+1\mid X_n=k)=p$,
+$  \P(X_{n+1}=k-1\mid X_n=k)=1-p$,
+$  \P(X_{n+1}=m\mid X_n=k)=0$ if $m\neq k\pm 1$.
+
+The boundary conditions are absorbing:
+$\P(X_{n+1}=1\mid X_n=0)=1$,\; $\P(X_{n+1}=n-1\mid X_n=n)=1$.
+
+The transition matrix is tridiagonal:
+\[
+  P = \begin{pmatrix}
+    0 & 1 & 0 & \cdots & 0 \\
+    1-p & 0 & p & \cdots & 0 \\
+    0 & 1-p & 0 & \ddots & \vdots \\
+    & & \ddots & \ddots & p \\
+    0 & \cdots & & 1 & 0
+  \end{pmatrix}.
+\]
+
+\section{Distribution of a Markov Chain}
+
+Let $(X_n)_{n\ge 0}$ be a discrete-time MC on $S$ with stochastic
+matrix $P=(p_{xy})_{x,y\in S}$.
+
+\begin{itemize}
+  \item $\nu^{(0)}$: \emph{initial distribution}, $\nu^{(0)}_x=\P(X_0=x)$.
+  \item $\nu^{(n)}$: \emph{distribution at time $n$}, $\nu^{(n)}_x=\P(X_n=x)$.
+\end{itemize}
+
+$\nu^{(n)}=\mu_{X_n}\in\R^{|S|}$ (if $S$ finite) or $\R^\infty$. It satisfies $\nu_x^{(n)}\ge 0$ and $\sum_{x\in S}\nu_x^{(n)}=1$.
+
+\paragraph{Evolution of the distribution.}
+By total probability:
+\[
+  \nu_x^{(1)} = \P(X_1=x) = \sum_{y\in S}\P(X_1=x\mid X_0=y)\,\P(X_0=y)
+  = \sum_{y\in S} p_{yx}\,\nu_y^{(0)}.
+\]
+Representing distributions as \emph{row vectors}:
+\[
+  \boxed{\nu^{(1)} = \nu^{(0)}\,P.}
+\]
+Iterating: $\nu^{(n+1)}=\nu^{(n)}\,P$ for all $n$, hence
+\[
+  \nu^{(n)} = \nu^{(0)}\,P^n.
+\]
+
+\paragraph{$n$-step transition probabilities.}
+Denote $p^n_{xy}=\P(X_n=y\mid X_0=x)$.  Then
+\[
+  \boxed{p^n_{xy} = (P^n)_{xy}.}
+\]
+\begin{attpack}
+  $p^n_{xy}\neq (p_{xy})^n$ in general.
+\end{attpack}
+
+If $|S|<\infty$ this follows from matrix multiplication. Otherwise one
+uses the Markov property to show $\nu^{(n+2)}=\nu^{(n)}\,P^2$ with
+$(P^2)_{yx}=\sum_{z\in S}p_{yz}\,p_{zx}$, i.e.:
+\begin{align*}
+  \P(X_{n+1}=x\mid X_n=y)
+  &\overset{\text{tot.}}{=} \sum_{z\in S}\P(X_{n+2}=x,\,X_{n+1}=z\mid X_n=y) \\
+  &\overset{\text{Markov}}{=} \sum_{z\in S}\P(X_{n+2}=x\mid X_{n+1}=z)\,\P(X_{n+1}=z\mid X_n=y) \\
+  &= \sum_{z\in S} p_{zx}\,p_{yz},
+\end{align*}
+so $p^2_{yx}=(P^2)_{yx}$.
+
+Since the MC is \emph{time-homogeneous}:
+\[
+  p^n_{yx} = \P(X_{m+n}=x\mid X_m=y) = (P^n)_{yx} \qquad \forall\, n,m.
+\]
+Hence $\nu^{(m+n)}=\nu^{(m)}\,P^n$ for all $n,m$, which gives the
+\textbf{Chapman--Kolmogorov equation}:
+\[
+  P^{n+m} = P^n\,P^m, \qquad (P^n)_{xy}=p^n_{xy}.
+\]
+
+\begin{expack}(Sentinel)
+  $S=\{1,2,3,4\}$ (towers of a castle). A sentinel moves to the
+  \emph{next} tower (clockwise) with probability $p$, or to the
+  \emph{previous} tower with probability $1-p$. So
+  $p_{12}=p$, $p_{14}=1-p$, $p_{13}=0$, $p_{11}=0$ and
+  \[
+    P = \begin{pmatrix}
+      0 & p & 0 & 1-p \\
+      1-p & 0 & p & 0 \\
+      0 & 1-p & 0 & p \\
+      p & 0 & 1-p & 0
+    \end{pmatrix}.
+  \]
+
+  \textbf{Question.} What is the probability that the sentinel is in
+  tower~1 after 2 steps, starting from tower~1?
+  \[
+    \P(X_2=1\mid X_0=1) = p^2_{11} = (P^2)_{11}.
+  \]
+  Via the graph: paths of length 2 from 1 back to 1 are $1\to 2\to 1$
+  (prob.\ $p_{12}\cdot p_{21}=p(1-p)$) and $1\to 4\to 1$
+  (prob.\ $p_{14}\cdot p_{41}=(1-p)p$), so
+  \[
+    p^2_{11} = 2p(1-p).
+  \]
+
+  \textbf{Question.} $\P(X_3=2\mid X_0=1)=p^3_{12}=?$
+
+  Paths of length 3 from 1 to 2 (with positive probability):
+  \begin{align*}
+    1\to 2\to 1\to 2 &\quad p_{12}\cdot p_{21}\cdot p_{12} = p^2(1-p), \\
+    1\to 2\to 3\to 2 &\quad p_{12}\cdot p_{23}\cdot p_{32} = p^2(1-p), \\
+    1\to 4\to 1\to 2 &\quad p_{14}\cdot p_{41}\cdot p_{12} = p^2(1-p).
+  \end{align*}
+  Hence $p^3_{12} = 3p^2(1-p)$.
+
+  \begin{note}
+    2 steps are needed to return to the same state (with positive
+    probability). Even numbers have the property that 2 steps are needed
+    to go to any other even number.
+  \end{note}
+\end{expack}

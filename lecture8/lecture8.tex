@@ -1,0 +1,299 @@
+% Lecture 8 — venerdì 30 ottobre 2026
+
+\section{Space of Square-Integrable Random Variables}
+
+Let $X:\Omega\to\R$ on $(\Omega,\mathcal{A},P)$. Consider $X^2\ge 0$.
+\[
+  \boxed{L^2(\Omega) = \{X:\Omega\to\R \mid \E[X^2] < \infty\}.}
+\]
+\begin{itemize}
+  \item $X$ discrete $\Rightarrow \E[X^2] = \sum_{x\in\R} x^2\,\mu_X(x)$.
+  \item $X$ absolutely continuous $\Rightarrow \E[X^2] = \int_\R x^2\,f_X(x)\,dx$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[thick] (0,0) ellipse (2.5cm and 1.4cm);
+  \node at (1.6,0.9) {$L^0(\Omega)$};
+  \node[right] at (2.0,0) {\footnotesize space of r.v.};
+  \draw[green!60!black, thick] (0,0) ellipse (1.6cm and 0.9cm);
+  \node[green!60!black] at (0.6,0.55) {$L^1(\Omega)$};
+  \draw[red!70!black, thick] (0,0) ellipse (0.8cm and 0.45cm);
+  \node[red!70!black] at (0,0) {$L^2(\Omega)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{lemma}\label{lem:pag33}
+$L^2(\Omega) \subseteq L^1(\Omega)$ and $\E|X| \le \sqrt{\E[X^2]}$, i.e.\ $\E[X^2]<\infty \Rightarrow \E|X|<\infty$.
+\end{lemma}
+
+\begin{dempack}{lem:pag33}
+Suppose $\E[X^2]<\infty$. Use the inequality $|x|\le 1+x^2$:
+\[
+  |x| = |x|\,\mathbf{1}_{\{|x|\le 1\}} + |x|\,\mathbf{1}_{\{|x|\ge 1\}}
+  \le 1\cdot\mathbf{1}_{\{|x|\le 1\}} + x^2\,\mathbf{1}_{\{|x|\ge 1\}}
+  \le 1 + x^2.
+\]
+By monotonicity and linearity of $\E$:
+\[
+  \E[|X|] \le \E[1+X^2] \overset{\text{lin.}}{=} \E[1] + \E[X^2] = 1 + \E[X^2] < \infty.
+\]
+\end{dempack}
+
+\begin{rempack}
+\textbf{Constant r.v.:} $X=c\in\R$, $X(\omega)=c$ for all $\omega$. Then $\E[X]=c$, i.e.\ $\E[c]=c$.
+
+In fact for $X$ discrete: $P(X=c)=1$, so $\E[X]=c\cdot P(X=c)=c$.
+\end{rempack}
+
+\begin{expack}
+\textbf{Example of $X\in L^1(\Omega)\setminus L^2(\Omega)$} (integrable but not square-integrable).
+
+Let $X:\Omega\to\R$ absolutely continuous with density
+\[
+  f_X(x) = \frac{K}{x^3}\,\mathbf{1}_{\{x\ge 1\}}
+  = \begin{cases} K/x^3 & x\ge 1 \\ 0 & x<1 \end{cases},
+\]
+where $K$ is a constant. We determine $K$ so that $\int_{-\infty}^{+\infty} f_X(x)\,dx=1$:
+\[
+  \int_{-\infty}^{+\infty} f_X(x)\,dx = \int_1^{+\infty}\frac{K}{x^3}\,dx
+  = K\left[-\frac{1}{2x^2}\right]_{x=1}^{x\to+\infty}
+  = K\!\left(-\frac{1}{+\infty}+\frac{1}{2}\right) = \frac{K}{2} = 1
+  \;\Rightarrow\; K=2.
+\]
+\[
+  f_X(x) = \frac{2}{x^3}\,\mathbf{1}_{\{x\ge 1\}}.
+\]
+\begin{itemize}
+  \item Compute $\E|X|$:
+  \[
+    \E|X| = \int_{-\infty}^{+\infty}|x|\,f_X(x)\,dx
+    = \int_1^{+\infty} x\cdot\frac{2}{x^3}\,dx
+    = \int_1^{+\infty}\frac{2}{x^2}\,dx
+    = \left[-\frac{2}{x}\right]_{x=1}^{x\to+\infty}
+    = 0 + 2 = 2 < \infty.
+  \]
+  \item Compute $\E[X^2]$:
+  \begin{align*}
+    \E[X^2] 
+    &= \int_{-\infty}^{+\infty} x^2\,f_X(x)\,dx
+    = \int_1^{+\infty} x^2\cdot\frac{2}{x^3}\,dx
+    = 2\int_1^{+\infty}\frac{1}{x}\,dx =
+    \\
+    &= 2\left[\ln x\right]_{x=1}^{x\to+\infty}
+    = 2(\lim_{x\to+\infty}\ln x - \ln 1) = +\infty.
+  \end{align*}
+\end{itemize}
+So $X\in L^1(\Omega)\setminus L^2(\Omega)$.
+\end{expack}
+
+Given $p\ge 1$:
+\[
+  L^p(\Omega) = \{X:\Omega\to\R \mid \E[|X|^p] < \infty\}.
+\]
+Given $p,q\ge 1$, $p<q$: $L^q(\Omega)\subseteq L^p(\Omega)$ and $\bigl(\E[|X|^p]\bigr)^{1/p} \le \bigl(\E[|X|^q]\bigr)^{1/q}$.
+
+\subsection{Variance}
+
+Let $X:\Omega\to\R$ r.v., $X\in L^2(\Omega)$.
+
+\begin{definition}
+\[
+  \Var[X] = \E\bigl[(X-\E[X])^2\bigr] \qquad \textbf{variance of } X.
+\]
+\end{definition}
+It measures how far $X$ is (in $L^2$) from $\E[X]$.
+
+Note $\Var(X)\ge 0$. Expanding:
+\[
+  \Var[X]
+  = \E\bigl[X^2 + (\E[X])^2 - 2X\,\E[X]\bigr]
+  = \E[X^2] + (\E[X])^2 - 2\,\E[X]\cdot\E[X]
+  = \E[X^2] + (\E[X])^2 - 2(\E[X])^2,
+\]
+\[
+  \boxed{\Var[X] = \E[X^2] - (\E[X])^2.}
+\]
+(Note: $\E[X^2]<\infty$ if $X\in L^2(\Omega)$.)
+
+\textbf{Discrete case:}
+\[
+  \E[X^2] = \sum_{x\in\R} x^2\,\mu_X(x), \qquad
+  \Var(X) = \sum_{x\in\R} x^2\,\mu_X(x) - \left(\sum_{x\in\R} x\,\mu_X(x)\right)^2.
+\]
+
+\subsection{Covariance}
+
+\begin{definition}
+Let $X,Y\in L^2$. The \textbf{covariance} of $X$ and $Y$ is
+\[
+  \Cov(X,Y) = \E\bigl[(X-\E[X])(Y-\E[Y])\bigr].
+\]
+\end{definition}
+Expanding:
+\[
+  \Cov(X,Y)
+  = \E\bigl[XY - X\,\E[Y] - Y\,\E[X] + \E[X]\E[Y]\bigr]
+  = \E[XY] - \E[X]\E[Y] - \E[X]\E[Y] + \E[X]\E[Y],
+\]
+\[
+  \boxed{\Cov(X,Y) = \E[XY] - \E[X]\E[Y].}
+\]
+
+\begin{lemma}\label{lem:pag34}
+If $X,Y\in L^2(\Omega)$, then $X\cdot Y \in L^1(\Omega)$.
+\end{lemma}
+
+\begin{dempack}{lem:pag34}
+Use the inequality $xy \le \frac{x^2+y^2}{2}$ for all $x,y\in\R$. \\
+Indeed $(x-y)^2\ge 0 \Rightarrow x^2+y^2-2xy\ge 0 \Rightarrow 2xy\le x^2+y^2$.
+
+Thus $|XY|\le\frac{X^2+Y^2}{2}$ for all $\omega$. By monotonicity:
+\[
+  \E\bigl[|XY|\bigr] \le \E\!\left[\frac{X^2+Y^2}{2}\right] = \frac{1}{2}\E[X^2]+\frac{1}{2}\E[Y^2] < \infty.
+\]
+Hence $XY\in L^1$.
+\end{dempack}
+
+\begin{expack}
+\textbf{$X\sim\mathrm{Exp}(\lambda)$, $\lambda>0$.}
+
+$X$ absolutely continuous with density $f_X(x) = \lambda e^{-\lambda x}\,\mathbf{1}_{\{x\ge 0\}}$.
+Since $f_X(x)\ne 0$ only for $x\ge 0$, we have $P(X\le 0)=0$, so $X\ge 0$.
+
+\textit{Compute $\E[X]$} \\ (integration by parts, $\int_a^b f'g = [fg]_a^b - \int_a^b fg'$, using $\frac{d}{dx}x=1$ and $\int e^{-\lambda x}dx = -\frac{1}{\lambda}e^{-\lambda x}$):
+\begin{align*}
+  \E[X] &= \int_{-\infty}^{+\infty} x\,f_X(x)\,dx = \int_0^{+\infty} x\,\lambda e^{-\lambda x}\,dx \\
+  &= \left[\lambda\!\left(-\frac{1}{\lambda}\right)e^{-\lambda x}\cdot x\right]_{x=0}^{x\to+\infty}
+    - \int_0^{+\infty} \lambda\cdot 1\cdot\left(-\frac{1}{\lambda}\right)e^{-\lambda x}\,dx \\
+  &= -\lim_{x\to+\infty}\frac{x}{e^{\lambda x}} + \int_0^{+\infty} e^{-\lambda x}\,dx \\
+  &= 0 + \left[-\frac{1}{\lambda}e^{-\lambda x}\right]_{x=0}^{x\to+\infty}
+  = -\frac{1}{\lambda}\lim_{x\to\infty}e^{-\lambda x} + \frac{1}{\lambda}e^0
+  = \frac{1}{\lambda}.
+\end{align*}
+\[
+  \E[X] = \frac{1}{\lambda}.
+\]
+
+\textit{Compute $\E[X^2]$} (integration by parts twice):
+\[
+  \E[X^2] = \int_0^{+\infty} x^2\,\lambda e^{-\lambda x}\,dx = \cdots = \frac{2}{\lambda^2}.
+\]
+
+\textit{Variance:}
+\[
+  \Var(X) = \E[X^2] - (\E[X])^2 = \frac{2}{\lambda^2} - \frac{1}{\lambda^2} = \frac{1}{\lambda^2}.
+\]
+\end{expack}
+
+\begin{expack}
+\textbf{Exercise.} $X\sim\mathrm{Exp}(\lambda)$. Let $Y = \min(X,1)$ (i.e.\ $Y(\omega)=\min(X(\omega),1)$).
+Note $X\ge 0 \Rightarrow Y\ge 0$.
+
+\textbf{(a) Distribution function of $Y$:}
+
+$F_Y(y) = P(Y\le y)$ for all $y\in\R$.
+
+Recall $F_X(x)=1-e^{-\lambda x}$ if $x\ge 0$, $F_X(x)=0$ if $x<0$.
+
+\begin{itemize}
+  \item If $y < 0$: $F_Y(y)=0$.
+  \item If $0\le y < 1$: $\{\omega:\min(X(\omega),1)\le y\} = \{\omega:X(\omega)\le y\}$, so
+  $F_Y(y)=P(X\le y)=1-e^{-\lambda y}$.
+  \item If $y\ge 1$: $\{\omega:\min(X(\omega),1)\le y\}=\{\omega:1\le y\}=\Omega$, so $P(\min(X,1)\le y)=1$.
+\end{itemize}
+\[
+  F_Y(y) =
+  \begin{cases}
+    0 & y < 0, \\
+    1 - e^{-\lambda y} & 0\le y < 1, \\
+    1 & y\ge 1.
+  \end{cases}
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=1.1]
+  \draw[->] (-0.5,0) -- (2.5,0) node[right] {$y$};
+  \draw[->] (0,-0.2) -- (0,1.5) node[above] {};
+  \node[left] at (0,1.2) {$1$};
+  \node[below] at (1,0) {$1$};
+  \draw[blue, thick] (-0.5,0) -- (0,0);
+  \draw[blue, thick, domain=0:1, samples=40] plot (\x, {1.2*(1-exp(-1.6*\x))});
+  \draw[blue, thick] (1,1.2) -- (2.5,1.2);
+  \pgfmathsetmacro{\yval}{1.2*(1-exp(-1.6))}
+  \draw[blue, fill=white] (1,\yval) circle (1.5pt);
+  \filldraw[blue] (1,1.2) circle (1.5pt);
+  \node[left] at (0,\yval) {$1-e^{-\lambda}$};
+  \draw[dashed, gray] (0,\yval) -- (1,\yval);
+  \node[below] at (0,0) {$0$};
+\end{tikzpicture}
+\end{center}
+
+$F_Y$ has a jump at $y=1$, so $Y$ is \textbf{NOT} absolutely continuous and \textbf{NOT} discrete.
+
+$\Rightarrow$ We need another method to compute the expectation.
+
+\textbf{(b) Expectation using the distribution function.}
+\end{expack}
+
+\section{Expectation of positive random variables}
+\begin{proposition}
+Let $X:\Omega\to\R$ r.v.\ (general).
+\begin{enumerate}
+  \item If $X\ge 0$:
+  \[
+    \E[X] = \int_0^{+\infty}(1-F_X(x))\,dx = \int_0^{+\infty} P(X>x)\,dx.
+  \]
+  \item If $X\in L^1(\Omega)$:
+  \[
+    \E[X] = -\int_{-\infty}^0 F_X(x)\,dx + \int_0^{+\infty}(1-F_X(x))\,dx.
+  \]
+\end{enumerate}
+Hence $\E[X]$ can be computed via $F_X$.
+\end{proposition}
+
+\begin{dembar}
+\begin{proof}[Proof of (1) for $X$ absolutely continuous]
+$X\ge 0 \Rightarrow \E[X]=\int_0^{+\infty} x\,f_X(x)\,dx$.
+
+Write $x = \int_0^x 1\,dy$, so
+\[
+  \E[X] = \int_0^{+\infty}\!\left(\int_0^x 1\,dy\right)f_X(x)\,dx
+  = \iint_D f_X(x)\,dx\,dy,
+\]
+where $D = \{(x,y): x\ge 0,\,0\le y\le x\}$.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=0.9]
+  \draw[->] (-0.3,0) -- (3,0) node[right] {$x$};
+  \draw[->] (0,-0.3) -- (0,2.5) node[above] {$y$};
+  \fill[green!30] (0,0) -- (2.5,2.5) -- (2.5,0) -- cycle;
+  \draw[thick] (0,0) -- (2.5,2.5) node[above right] {$y=x$};
+  \node at (1.5,0.5) {$D$};
+  % for fixed y: x from y to +infty
+  \draw[red, dashed] (0,1.2) node[left] {$y$} -- (1.2,1.2) -- (1.2,0) node[below] {$x$};
+  \draw[red, thick, ->] (1.2,1.2) -- (2.8,1.2);
+  \node[right, red] at (2.8,1.2) {\small $y\le x<+\infty$};
+\end{tikzpicture}
+\end{center}
+
+The projection of $D$ on $y$ is $[0,+\infty[$; for $y$ fixed, $y\le x<+\infty$. Using the iteration formula:
+\[
+  \iint_D f_X(x)\,dx\,dy
+  = \int_0^{+\infty}\!\left(\int_y^{+\infty}f_X(x)\,dx\right)dy
+  = \int_0^{+\infty} P(X>y)\,dy.
+\]
+\end{proof}
+\end{dembar}
+
+\begin{exbar}
+\textbf{Back to the exercise.} Compute $\E[Y]$ for $Y\ge 0$:
+\begin{align*}
+  \E[Y] &= \int_0^{+\infty}(1-F_Y(y))\,dy \\
+  &= \int_0^1\bigl(1-(1-e^{-\lambda y})\bigr)\,dy + \int_1^{+\infty}(1-1)\,dy \\
+  &= \int_0^1 e^{-\lambda y}\,dy
+  = \left[-\frac{1}{\lambda}e^{-\lambda y}\right]_{y=0}^{y=1}
+  = -\frac{1}{\lambda}\left(e^{-\lambda}-e^0\right)
+  = \frac{1-e^{-\lambda}}{\lambda}.
+\end{align*}
+\end{exbar}

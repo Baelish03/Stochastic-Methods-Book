@@ -1,0 +1,38 @@
+\subsection{The professor with \texorpdfstring{$M$}{M} umbrellas}
+
+\begin{expack}
+A professor has $M$ umbrellas. The professor moves from home to university (and back), and carries an umbrella when it rains. At each journey, it rains with probability $p$. What is the long-run proportion of journeys on which the professor gets wet?
+\end{expack}
+
+Let $X_n$ be the number of umbrellas at the professor's current location, so that $S=\{0,1,\dots,M\}$.
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small}]
+	\node[draw, minimum width=1.6cm, minimum height=0.9cm] (U) at (0,0) {Univ.};
+	\node[draw, minimum width=1.6cm, minimum height=0.9cm] (H) at (4,0) {Home};
+	\node[blue] at (0,0.9) {$i$};
+	\node[blue] at (4,0.9) {$M-i$};
+	\draw[->, >=stealth] (U.20) to[bend left=35] (H.160);
+	\draw[->, >=stealth] (H.200) to[bend left=35] (U.340);
+\end{tikzpicture}
+\end{center}
+
+\medskip
+\textbf{a)} Transition matrix. For $i=1,\dots,M$:
+\begin{align*}
+	\P(X_{n+1}=M-i\mid X_n=i)&=1-p &&\text{(it does not rain)},\\
+	\P(X_{n+1}=M-i+1\mid X_n=i)&=p &&\text{(it rains)},
+\end{align*}
+while for $i=0$
+\[
+\P(X_{n+1}=M\mid X_n=0)=1.
+\]
+
+\begin{expack}
+Case $M=4$: write the transition matrix and draw the graph of the MC. Is it irreducible? Aperiodic? What is the invariant distribution?
+\end{expack}
+
+By the ergodic theorem, the long-term proportion of journeys on which the professor gets wet is
+\[
+\pi_0\cdot p.
+\]

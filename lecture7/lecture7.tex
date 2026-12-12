@@ -1,0 +1,271 @@
+% Lecture 7 — lunedì 26 ottobre 2026
+
+%\subsection{Expectation of Random Variables}
+
+\subsection{Discrete case}
+
+If $X$ is discrete we could define
+\[
+  \E[X] = \sum_{x \in N} x\, P(X=x), \qquad N \text{ countable},
+\]
+but this is a sum of a series, which can be finite or infinite, absolutely convergent or not.
+
+It is better to consider the case when $\sum_{x\in N}|x|\,P(X=x)$ is finite and define expectation in that case.
+
+Let $X$ be discrete, $N\subseteq\R$ countable, $P(X\in N)=1$. Define:
+\[
+  S_+ = \sum_{\substack{x\in N\\ x\ge 0}} x\,\mu_X(x), \qquad
+  S_- = \sum_{\substack{x\in N\\ x\le 0}} (-x)\,\mu_X(x).
+\]
+$S_+$ and $S_-$ are always defined (series of positive numbers), and may be infinite: $S_+,S_- \in [0,+\infty]$.
+
+\begin{definition}
+If at least one of $S_+$ and $S_-$ is finite, we define
+\[
+  \E[X] = S_+ - S_-.
+\]
+\end{definition}
+
+\begin{attpack}
+$\E[X] =
+\begin{cases}
+  < \infty & \text{if } S_+ < \infty,\ S_- < \infty, \\
+  +\infty  & \text{if } S_+ = +\infty,\ S_- < \infty, \\
+  -\infty  & \text{if } S_+ < \infty,\ S_- = +\infty.
+\end{cases}$
+\end{attpack}
+
+If both $S_+$ and $S_-$ are finite, we say that the r.v.\ $X$ is \textbf{integrable}, and $\E[X] = S_+ - S_-$ is finite.
+
+\begin{rempack}
+With this definition, $X$ is integrable $\Leftrightarrow$ $|X|$ is integrable, and
+\[
+  \E[|X|] = S_+ + S_-.
+\]
+\begin{proof}
+If $S_+$ and $S_-$ are both finite, then $S_+ + S_-$ is finite.
+\[
+  \E[|X|] = \sum_{x\in\R} |x|\,\mu_X(x)
+  = \sum_{\substack{x\in\R\\ x\ge 0}} x\,\mu_X(x)
+  + \sum_{\substack{x\in\R\\ x\le 0}} (-x)\,\mu_X(x) = S_+ + S_-.
+\]
+Instead, $\E[X] = \sum_{x\in\R} x\,\mu_X(x)$ (only if the series is absolutely convergent)
+$= S_+ - S_-$.
+\end{proof}
+\[
+  L^1(\Omega) = \text{space of integrable r.v.\ on } \Omega.
+  \qquad X \text{ discrete} \in L^1(\Omega) \Leftrightarrow \sum_{x\in\R}|x|\,\mu_X(x) = \E[|X|] < \infty.
+\]
+\end{rempack}
+
+\begin{attpack}
+If $Y\ge 0$ discrete, $\E[Y]$ is always defined and $\E[Y]\in[0,+\infty]$.
+\end{attpack}
+
+\begin{expack}
+$X \sim \mathrm{Geo}(p)$, $X$ \textbf{geometric} r.v.\ with parameter $p\in(0,1)$.
+
+$X:\Omega\to\N$, support $= \{1,2,\ldots,n,\ldots\}$.
+In a sequence of infinite independent trials each having probability of success $p$, $X$ is the index of the first successful trial. E.g.\ $(0,0,0,1,\ldots) \Rightarrow X=4$.
+
+Density: $P(X=k) = \mu_X(k) = (1-p)^{k-1}p$, for $k\ge 1$.
+
+\textit{Compute $\E[X]$} (note $X>0$ so $\E[X]$ exists):
+\[
+  \E[X] = \sum_{k=1}^\infty k\,\mu_X(k) = \sum_{k=1}^\infty k(1-p)^{k-1}p.
+\]
+
+\textbf{Trick:} $\frac{d}{dp}(1-p)^k = k(1-p)^{k-1}(-1)$, so
+$\frac{d}{dp}\bigl[(1-p)^k p\bigr] = -k(1-p)^{k-1}p + (1-p)^k$.
+
+Hence:
+\[
+  \E[X] = \sum_{k=1}^\infty \left\{(1-p)^k - \frac{d}{dp}\bigl[(1-p)^k p\bigr]\right\}.
+\]
+
+Using the geometric series $\sum_{n=0}^\infty q^n = \frac{1}{1-q}$ for $0<q<1$,
+so $\sum_{n=1}^\infty q^n = \frac{1}{1-q}-1$:
+\begin{align*}
+  \E[X]
+  &= \sum_{k=1}^\infty (1-p)^k - \frac{d}{dp}\!\left\{\sum_{k=1}^\infty (1-p)^k p\right\}
+  = \frac{1}{1-(1-p)} - 1 - \frac{d}{dp}\!\left\{p\!\left(\frac{1}{p}-1\right)\right\} =
+  \\
+  &= \frac{1}{p} - 1 - \frac{d}{dp}\{1-p\}
+  = \frac{1}{p} - 1 - (-1) = \frac{1}{p}.
+\end{align*}
+\[
+  \boxed{\E[X] = \frac{1}{p}.}
+\]
+\end{expack}
+
+\subsection{Indicator function}
+
+For $A\in\mathcal{A}$, the \textbf{indicator function} of $A$ is
+\[
+  \mathbf{1}_A(\omega) =
+  \begin{cases}
+    1 & \text{if } \omega \in A, \\
+    0 & \text{if } \omega \notin A.
+  \end{cases}
+\]
+On $(\Omega,\mathcal{A},P)$, $\mathbf{1}_A$ is a r.v.\ $\mathbf{1}_A:\Omega\to\{0,1\}$ (finite, takes values $0$ and $1$). Its expectation:
+\[
+  \E[\mathbf{1}_A] = 0\cdot P(\mathbf{1}_A=0) + 1\cdot P(\mathbf{1}_A=1) = P(\mathbf{1}_A=1) = P(A),
+\]
+since $\{\mathbf{1}_A=1\}=\{\omega:\mathbf{1}_A(\omega)=1\}=A$.
+\[
+  \boxed{\E[\mathbf{1}_A] = P(A).}
+\]
+
+\subsection{Expectation of a General Random Variable}
+
+Let $(\Omega,\mathcal{A},P)$ be a probability space and $X:\Omega\to\R$ a r.v.\ Consider first $X\ge 0$.
+
+We approximate $X$ from below by a sequence of \textbf{positive discrete increasing} r.v.:
+$(X_n)_n$, $X_n$ discrete, $X_n(\omega)\le X_{n+1}(\omega)$ for all $\omega$.
+We want to define $\E[X] = \lim_n \E[X_n]$.
+
+Define, for all $n\in\N$:
+\[
+  X_n(\omega) = \frac{k}{2^n} \quad \text{if } \frac{k}{2^n} \le X(\omega) < \frac{k+1}{2^n},
+\]
+i.e.\ $X_n$ is the floor of $X$ at scale $2^{-n}$.
+
+$X_n$ is discrete: $X_n \in \left\{\frac{0}{2^n},\frac{1}{2^n},\frac{2}{2^n},\ldots,\frac{k\cdot2^n}{2^n},\ldots\right\}$, $k\in\N$ countable.
+
+We approximate $X$ with \textbf{stepwise functions}. Compute $\E[X_n]$:
+\[
+  X_n(\omega) = \sum_{k=0}^\infty \frac{k}{2^n}\,\mathbf{1}_{\left[\frac{k}{2^n},\frac{k+1}{2^n}\right)}(X(\omega)),
+\]
+\[
+  \E[X_n] = \sum_{k=0}^\infty \frac{k}{2^n}\,P\!\left(X_n = \frac{k}{2^n}\right)
+  = \sum_{k=0}^\infty \frac{k}{2^n}\,P\!\left(\frac{k}{2^n}\le X < \frac{k+1}{2^n}\right).
+\]
+
+Since $X_n\nearrow X$ (increasing), $X_n\le X_{n+1}\le\ldots\le X$, we have $\E[X_n]\le\E[X_{n+1}]$, so $(\E[X_n])_n$ is increasing in $\R^+$ and admits a limit (possibly $+\infty$). We define, for $X\ge 0$:
+\[
+  \boxed{\E[X] = \lim_{n\to\infty}\E[X_n] = \sup_{n\in\N}\E[X_n].}
+\]
+
+For $X:\Omega\to\R$ not necessarily positive, define:
+\[
+  X^+(\omega) = \max\{X(\omega),0\} \quad \text{(positive part)}, \qquad
+  X^-(\omega) = -\min\{X(\omega),0\} \quad \text{(negative part)}.
+\]
+Explicitly:
+\[
+  x^+ = \begin{cases} x & x\ge 0 \\ 0 & x<0 \end{cases}, \qquad
+  x^- = \begin{cases} 0 & x\ge 0 \\ -x & x\le 0 \end{cases}.
+\]
+So $X^+,X^-\ge 0$ are positive r.v., $X=X^+-X^-$, $|X|=X^++X^-$.
+Then $\E[X^+]$ and $\E[X^-]$ exist in $[0,+\infty]$.
+
+\begin{definition}
+We say that $X:\Omega\to\R$ r.v.\ \textbf{admits expectation} if at least one of $\E[X^+]$ and $\E[X^-]$ is finite, and we define
+\[
+  \E[X] = \E[X^+] - \E[X^-].
+\]
+If $\E[X^+]$ and $\E[X^-]$ are both finite, we say that $X$ is \textbf{integrable}, $X\in L^1(\Omega)$, and $\E[X]$ is finite.
+\end{definition}
+
+\begin{attpack}
+$X$ is integrable $\Leftrightarrow$ $|X|$ is integrable:
+\[
+  L^1(\Omega) = \{X:\Omega\to\R \mid \E|X| = \E[X^+]+\E[X^-] < \infty\}.
+\]
+\end{attpack}
+
+\subsection{Absolutely continuous random variables}
+
+For $X\ge 0$ with density $f_X$, by definition $\E[X]=\lim_n\E[X_n]$:
+\begin{align*}
+  \E[X_n] &= \sum_{k=0}^\infty \frac{k}{2^n} P\!\left(\frac{k}{2^n}\le X < \frac{k+1}{2^n}\right) =
+  \\
+  &= \sum_{k=0}^\infty \frac{k}{2^n} \int_{\frac{k}{2^n}}^{\frac{k+1}{2^n}} f_X(t)\,dt
+  \simeq \sum_{k=0}^\infty \frac{k}{2^n}\cdot f_X\!\left(\frac{k}{2^n}\right)\cdot\frac{1}{2^n}
+  \quad \text{(Riemann sums)}.
+\end{align*}
+Taking the limit:
+\[
+  \boxed{\E[X] = \int_0^{+\infty} t\,f_X(t)\,dt \qquad \text{if } X\ge 0.}
+\]
+For a general absolutely continuous r.v.\ $X:\Omega\to\R$, $\E[X]=\E[X^+]-\E[X^-]$; when both are finite:
+\[
+  \E[X] = \int_{-\infty}^{+\infty} t\,f_X(t)\,dt, \qquad
+  \E[|X|] = \int_{-\infty}^{+\infty} |t|\,f_X(t)\,dt.
+\]
+
+\begin{attpack}
+The chain $\Omega \xrightarrow{X} E \xrightarrow{g} \R$, with $(E,\mathcal{E})$ a general measurable space:
+\begin{itemize}
+  \item if $X$ is discrete: $\E[g(X)] = \sum_{x\in E} g(x)\,\mu_X(x)$
+  (only if $|g|\,\mu_X$ is summable);
+  \item if $X$ is absolutely continuous: $\E[g(X)] = \int_\R g(x)\,f_X(x)\,dx$
+  (only when $|g|\,f_X$ is integrable).
+\end{itemize}
+\end{attpack}
+
+\subsection{Properties of expectation}
+
+\begin{enumerate}
+  \item \textbf{Monotonicity.} $X,Y:\Omega\to\R$. If $X\le Y$ (i.e.\ $X(\omega)\le Y(\omega)$ for all $\omega$), then $\E[X]\le\E[Y]$.
+
+  \item \textbf{Linearity.} $X,Y:\Omega\to\R$, $a,b\in\R$:
+  \[
+    \E[aX+bY] = a\,\E[X] + b\,\E[Y].
+  \]
+
+  \item \textbf{Fundamental inequality.}
+  \[
+    |\E[X]| \le \E[|X|].
+  \]
+
+  \item \textbf{Lebesgue integral.} In measure theory, what we have defined is called the \textbf{Lebesgue integral}. For $X:\Omega\to E$, $(\Omega,\mathcal{A},P)$, $g:E\to\R$:
+  \[
+    \E[g(X)] = \int_\Omega g(X)\,dP = \int_E g(x)\,d\mu_X.
+  \]
+  For $X:\Omega\to\R$: $\E[X] = \int_\R x\,dF_X(x)$ (Lebesgue--Stieltjes integral).
+\end{enumerate}
+
+\begin{attpack}
+$\E[X]$ depends only on the distribution $\mu_X$, not on the function $X:\Omega\to\R$ itself\\
+(only $P\!\left(\frac{k}{2^n}\le X\le\frac{k+1}{2^n}\right)$ matters). Therefore $\E[X]$ depends only on:
+\begin{itemize}
+  \item $\mu_X$ for $X$ discrete,
+  \item $f_X$ for $X$ absolutely continuous.
+\end{itemize}
+\end{attpack}
+
+\begin{expack}
+\textbf{Example of a non-integrable r.v.}
+
+Discrete r.v.\ $X:\Omega\to\{1,2,\ldots\}$,
+\[
+  P(X=k) = \mu_X(k) = \frac{6}{\pi^2}\cdot\frac{1}{k^2}, \quad k\in\N,\ k\ne 0.
+\]
+\begin{itemize}
+  \item $\mu_X$ is a density: $\sum_{k=1}^\infty \mu_X(k) = \frac{6}{\pi^2}\sum_{k=1}^\infty\frac{1}{k^2} = \frac{6}{\pi^2}\cdot\frac{\pi^2}{6} = 1$.
+  \item $X\ge 0$, so $\E[X]$ exists; but $X$ is NOT integrable:
+  \[
+    \E[X] = \sum_{k=1}^\infty k\,\mu_X(k) = \sum_{k=1}^\infty k\cdot\frac{1}{k^2}\cdot\frac{6}{\pi^2}
+    = \frac{6}{\pi^2}\sum_{k=1}^\infty \frac{1}{k} = +\infty
+    \quad \text{(harmonic series)}.
+  \]
+\end{itemize}
+
+Now consider the r.v.\ $Y$ such that $P(Y=k(-1)^{k+1}) = \frac{6}{\pi^2 k^2}$ for $k=1,2,\ldots$
+
+Then $\sum_{k=1}^\infty k(-1)^{k+1}\frac{6}{\pi^2 k^2} = \frac{6}{\pi^2}\sum_{k=1}^\infty\frac{(-1)^{k+1}}{k} = \frac{6}{\pi^2}\ln 2$ is finite. But
+\[
+  \E[|Y|] = \sum_{k=1}^\infty |k(-1)^{k+1}|\cdot\frac{6}{\pi^2 k^2}
+  = \frac{6}{\pi^2}\sum_{k=1}^\infty\frac{1}{k} = +\infty.
+\]
+Thus $Y$ is \textbf{NOT integrable} and $\E[Y]$ is \textbf{NOT defined}: both $\E[Y^+]$ and $\E[Y^-]$ equal $+\infty$.
+\begin{itemize}
+  \item $Y$ is positive iff $k$ is even (so $(-1)^{k+1}=(-1)^{\text{even}+1}=1$): $k=2n$,
+  \[
+    \E[Y^+] = \sum_{\substack{k\text{ even}}} k\cdot(-1)^{k+1}\cdot\frac{6}{\pi^2 k^2}
+    = \frac{6}{\pi^2}\sum_{n=1}^\infty\frac{1}{2n} = +\infty.
+  \]
+\end{itemize}
+\end{expack}

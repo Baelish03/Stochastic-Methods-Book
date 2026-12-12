@@ -1,0 +1,311 @@
+\section{Stationary distribution}
+
+\textbf{Invariant} (or \textbf{stationary}) distribution $\pi$: it does not change in time, i.e.
+\[
+X_0 \sim \pi \;\Rightarrow\; X_1 \sim \pi .
+\]
+
+Questions:
+\begin{itemize}
+	\item existence/uniqueness of the stationary distribution?
+	\item properties of $\pi$? How to compute it?
+	\item convergence to the stationary distribution?
+\end{itemize}
+
+Take $\nu^{(0)} = \pi$; we look for $\pi$ such that $\nu^{(1)} = \pi$:
+\[
+\pi = \nu^{(1)} = \nu^{(0)} P = \pi P .
+\]
+
+\begin{itemize}
+	\item An invariant distribution is a solution of the equation
+	\[
+	\pi = \pi P \qquad \text{and} \qquad \pi_x \ge 0 \;\; \forall x \in S \qquad \text{and} \qquad \sum_{x \in S} \pi_x = 1 .
+	\]
+	Since $\pi (P - I) = 0$, where $I$ is the identity matrix, $\pi$ is a \textbf{left eigenvector} of $P$ of eigenvalue $1$ (if $|S| < \infty$).
+\end{itemize}
+
+\subsection{Classify the states}
+
+\begin{attbar}
+	A Markov chain can be represented as a \textbf{directed graph}, $\text{graph} = \{\text{vertices}, \text{edges}\}$, where
+	\begin{itemize}
+		\item vertices $=$ states $= S$;
+		\item there is an edge from state $x$ to $y$ if $p_{xy} > 0$.
+	\end{itemize}
+\end{attbar}
+
+\paragraph{Communication.} We say that $j \in S$ is \textbf{accessible} from $i \in S$ if $\exists\, n \ge 0$ such that $p^n_{ij} > 0$ \quad [$p^0_{ii} = 1$].
+
+\begin{expack}
+	\begin{center}
+		\begin{tikzpicture}[->, node distance=1.4cm, every node/.style={circle, fill, inner sep=1.2pt}]
+			\node[label=below:{$1$}] (1) {};
+			\node[right of=1, label=below:{$2$}] (2) {};
+			\node[right of=2, label=below:{$3$}] (3) {};
+			\node[right of=3, label=below:{$4$}] (4) {};
+			\node[right of=4, label=below:{$5$}] (5) {};
+			\node[below of=1, xshift=-0.7cm, label=right:{$6$}] (6) {};
+			\node[below of=4, xshift=0.7cm, label=left:{$7$}] (7) {};
+			\draw (1) to[bend left] (2);
+			\draw (2) to[bend left] (3);
+			\draw (3) to[bend left] (4);
+			\draw (4) to[bend left] (5);
+			\draw (5) to[loop right] (5);
+			\draw (6) to[bend left] (1);
+			\draw (7) to[bend right] (5);
+		\end{tikzpicture}
+	\end{center}
+	\begin{itemize}
+		\item $5$ is accessible from $1$ (in $4$ steps);
+		\item $1$ is \textbf{not} accessible from $3$.
+	\end{itemize}
+\end{expack}
+
+\begin{definition}
+	We say that $i$ and $j$ \textbf{communicate} if $i$ is accessible from $j$ AND $j$ is accessible from $i$; we write $i \leftrightarrow j$.
+\end{definition}
+
+\begin{itemize}
+	\item Communication is an \textbf{equivalence relation} $\to$ we can divide the state space into equivalence classes, called \textbf{communication classes}.
+	\item $i$ and $j$ belong to the same communication class iff $i \leftrightarrow j$.
+	\item Elements in the same communication class share the same properties (periodicity, recurrence, \dots).
+\end{itemize}
+
+\begin{expack}
+	$|S| = 3$,
+	\[
+	P = \begin{pmatrix}
+		\frac12 & \frac12 & 0 \\
+		0 & \frac13 & \frac23 \\
+		\frac13 & \frac12 & \frac16
+	\end{pmatrix}
+	\]
+	\begin{center}
+		\begin{tikzpicture}[->, >=stealth, every node/.style={draw, circle, inner sep=2pt}]
+			\node (1) at (0,0) {$1$};
+			\node (2) at (3,0) {$2$};
+			\node (3) at (1.5,-2.2) {$3$};
+			\draw (1) to[loop above] node[draw=none, above] {$\frac12$} (1);
+			\draw (2) to[loop above] node[draw=none, above] {$\frac13$} (2);
+			\draw (3) to[loop below] node[draw=none, below] {$\frac16$} (3);
+			\draw (1) to node[draw=none, above] {$\frac12$} (2);
+			\draw (2) to[bend left] node[draw=none, right] {$\frac23$} (3);
+			\draw (3) to[bend left] node[draw=none, left] {$\frac13$} (1);
+			\draw (3) to[bend left=15] node[draw=none, pos=0.3, right, xshift=2pt] {$\frac12$} (2);
+		\end{tikzpicture}
+	\end{center}
+	Just one communication class.
+\end{expack}
+
+\begin{definition}
+	We say that the Markov chain is \textbf{irreducible} if all states communicate with each other; equivalently
+	\begin{itemize}
+		\item there is just one communication class;
+		\item there is a path to go from $i$ to $j$ in $n$ steps ($\exists\, n$) with positive probability, for any $i$ and $j \in S$;
+		\item the graph is connected.
+	\end{itemize}
+\end{definition}
+
+\begin{expack}
+	The MC sentinel is also irreducible.
+\end{expack}
+
+\begin{expack}(Gambler's ruin model)
+	$S = \{0, 1, \dots, 5\}$, $n = 5$.
+	\begin{center}
+		\begin{tikzpicture}[->, >=stealth, every node/.style={circle, fill, inner sep=1.2pt}]
+			\foreach \i in {0,...,5} \node[label=below:{$\i$}] (\i) at (1.6*\i,0) {};
+			\draw (0) to[loop left] node[draw=none, fill=none, left] {$1$} (0);
+			\draw (5) to[loop right] node[draw=none, fill=none, right] {$1$} (5);
+			\foreach \i/\j in {0/1,1/2,2/3,3/4}
+				\draw (\i) to[bend left] node[draw=none, fill=none, above] {\scriptsize $p$} (\j);
+			\foreach \i/\j in {1/0,2/1,3/2,4/3}
+				\draw (\i) to[bend left] node[draw=none, fill=none, below] {\scriptsize $1-p$} (\j);
+			\draw (4) to[bend left] node[draw=none, fill=none, above] {\scriptsize $p$} (5);
+		\end{tikzpicture}
+	\end{center}
+	Communication classes? $3$:
+	\[
+	C_1 = \{0\}, \qquad C_2 = \{5\}, \qquad C_3 = \{1, 2, 3, 4\}.
+	\]
+\end{expack}
+
+When $C = \{i\}$, $i$ is called an \textbf{absorbing state}.
+
+\subsection{Existence of the invariant distribution}
+
+Consider an MC with $S$ \textbf{finite}.
+
+\begin{theorem}\label{th:pag47}
+	If $S$ is finite and $P$ is irreducible, then there exists a unique invariant distribution $\pi$, and $\pi$ is such that $\pi_x > 0$ $\forall x$.
+\end{theorem}
+
+\begin{dempack}{th:pag47}
+	Consequence of the Perron--Frobenius theorem.
+\end{dempack}
+
+\begin{expack}
+	$|S| = 3$,
+	\[
+	P = \begin{pmatrix}
+		\frac12 & \frac12 & 0 \\
+		0 & \frac13 & \frac23 \\
+		\frac13 & \frac12 & \frac16
+	\end{pmatrix}
+	\]
+	is irreducible. Compute the invariant distribution $\pi = (\pi_1, \pi_2, \pi_3)$:
+	\[
+	\begin{cases}
+		\pi = \pi P \\
+		\pi_1 + \pi_2 + \pi_3 = 1
+	\end{cases}
+	\]
+	\[
+	(\pi_1, \pi_2, \pi_3) = (\pi_1, \pi_2, \pi_3)
+	\begin{pmatrix}
+		\frac12 & \frac12 & 0 \\
+		0 & \frac13 & \frac23 \\
+		\frac13 & \frac12 & \frac16
+	\end{pmatrix}
+	\]
+	\[
+	\begin{cases}
+		\pi_1 = \frac12 \pi_1 + \frac13 \pi_3 \\[2pt]
+		\pi_2 = \frac{\pi_1}{2} + \frac{\pi_2}{3} + \frac{\pi_3}{2} \\[2pt]
+		\pi_3 = \frac23 \pi_2 + \frac16 \pi_3 \\[2pt]
+		\pi_1 + \pi_2 + \pi_3 = 1
+	\end{cases}
+	\quad \Longrightarrow \quad
+	\pi = \left( \frac{8}{35}, \frac{15}{35}, \frac{12}{35} \right).
+	\]
+\end{expack}
+
+\subsection{Convergence}
+
+Given $\nu^{(0)}$, is it true that $\lim_{n \to \infty} \nu^{(n)} = \pi$? This is the \textbf{ergodic theorem}: true if the MC is \textbf{aperiodic} (and $|S| < \infty$).
+
+\subsection{Periodicity of the states}
+
+\begin{itemize}
+	\item If $\{n \ge 1 : p^n_{ii} > 0\}$ has no common divisor other than $1$, then we say that $i$ is \textbf{aperiodic}.
+	\item If $\{n \ge 1 : p^n_{ii} > 0\}$ has common divisor $d(i) \ge 2$, then we say that state $i$ is \textbf{periodic} with period $d(i)$.
+\end{itemize}
+
+\begin{rempack}(1)
+	If $p_{ii} > 0$, then $i$ is aperiodic.
+\end{rempack}
+
+\begin{rempack}(2)
+	If $i, j$ belong to the same communication class and $i$ is aperiodic (or has period $d$), then the same holds for state $j$.
+\end{rempack}
+
+We say that an MC is \textbf{aperiodic} if all states are aperiodic (in particular if the MC is irreducible and one state is aperiodic).
+
+\begin{expack}(1)
+	$S = \{1, 2, 3\}$,
+	\[
+	P = \begin{pmatrix}
+		0 & 1 & 0 \\
+		\frac12 & 0 & \frac12 \\
+		1 & 0 & 0
+	\end{pmatrix}
+	\]
+	\begin{center}
+		\begin{tikzpicture}[->, >=stealth, every node/.style={draw, circle, inner sep=2pt}]
+			\node (1) at (0,0) {$1$};
+			\node (2) at (3,0) {$2$};
+			\node (3) at (1.5,-2) {$3$};
+			\draw (1) to[bend left] node[draw=none, above] {$1$} (2);
+			\draw (2) to[bend left] node[draw=none, below] {$\frac12$} (1);
+			\draw (2) to node[draw=none, right] {$\frac12$} (3);
+			\draw (3) to node[draw=none, left] {$1$} (1);
+		\end{tikzpicture}
+	\end{center}
+	State $1$: $p^1_{11} = 0$, $\; p^2_{11} = p_{12} \cdot p_{21} = 1 \cdot \frac12 > 0$, $\; p^3_{11} = p_{12} \cdot p_{23} \cdot p_{31} = \frac12 > 0$.
+	\[
+	\{n \ge 1 : p^n_{11} > 0\} \supseteq \{2, 3\} \;\Longrightarrow\; 1 \text{ is aperiodic.}
+	\]
+	Hence $2$ and $3$ are also aperiodic because the MC is irreducible (Remark 2).
+\end{expack}
+
+\begin{expack}(2)
+	$S = \{1, 2, 3, 4\}$, $p = \frac12$,
+	\[
+	P = \begin{pmatrix}
+		0 & \frac12 & 0 & \frac12 \\
+		\frac12 & 0 & \frac12 & 0 \\
+		0 & \frac12 & 0 & \frac12 \\
+		\frac12 & 0 & \frac12 & 0
+	\end{pmatrix}
+	\]
+	\begin{center}
+		\begin{tikzpicture}[->, >=stealth, every node/.style={draw, circle, inner sep=2pt}]
+			\node (1) at (0,1.8) {$1$};
+			\node (2) at (3,1.8) {$2$};
+			\node (3) at (3,0) {$3$};
+			\node (4) at (0,0) {$4$};
+			\foreach \i/\j in {1/2,2/3,3/4,4/1}{
+				\draw (\i) to[bend left=15] node[draw=none, fill=none, font=\scriptsize, midway, auto] {$\frac12$} (\j);
+				\draw (\j) to[bend left=15] node[draw=none, fill=none, font=\scriptsize, midway, auto] {$\frac12$} (\i);
+			}
+		\end{tikzpicture}
+	\end{center}
+	The MC is irreducible. $p_{ii} = 0$ $\forall i$, and $p^n_{11} > 0$ only for $n \in \{2, 4, 6, \dots\}$ (no odd numbers) $\Rightarrow$ state $1$ is periodic with period $2$. Since the MC is irreducible, states $2, 3, 4$ have period $2$.
+	\[
+	P^2 = P \cdot P = \begin{pmatrix}
+		\frac12 & 0 & \frac12 & 0 \\
+		0 & \frac12 & 0 & \frac12 \\
+		\frac12 & 0 & \frac12 & 0 \\
+		0 & \frac12 & 0 & \frac12
+	\end{pmatrix}
+	\]
+	$P^3 = P$, $P^4 = P^2$, $P^0 = I$, hence
+	\[
+	\begin{cases}
+		P^{2n} = P^2 & \forall n \\
+		P^{2n+1} = P
+	\end{cases}
+	\]
+	There is no limit of $P^n$. Since $\nu^{(n)} = \nu^{(0)} P^n$, the limit of $\nu^{(n)}$ does \textbf{not} exist.
+\end{expack}
+
+\subsection{Ergodic theorems}
+
+\begin{theorem}[Ergodic theorem I]
+	If $S$ is finite and $P$ is a stochastic matrix, irreducible and aperiodic, then $\exists$ a unique invariant distribution $\pi$ and
+	\[
+	\lim_{n \to \infty} p^n_{ij} = \pi_j \qquad \forall\, i, j \in S .
+	\]
+	In particular,
+	\[
+	\lim_{n \to \infty} \nu^{(n)} = \lim_{n \to \infty} \nu^{(0)} P^n = \pi \qquad \text{for any } \nu^{(0)} .
+	\]
+\end{theorem}
+
+\begin{expack}(PageRank algorithm (Google))
+	\begin{itemize}
+		\item Rank web pages: give higher rank to pages with more links to the page.
+		\item $p_{ij} > 0$ if there exists a link from $i$ to $j$; some probability for any $i$ going to $j$.
+		\item The chain converges to the invariant distribution $\pi = (\pi_1, \dots, \pi_n)$; page $i$ has higher rank if it has higher mass $\pi_i$.
+	\end{itemize}
+\end{expack}
+
+\begin{rempack}
+	If $P$ is \textbf{not} aperiodic, then we can always modify $P$ to make it aperiodic. Given $P$ and $\lambda > 0$ small, the matrix
+	\[
+	P_\lambda = (1 - \lambda) P + \lambda I, \qquad I = \begin{pmatrix} 1 & & 0 \\ & \ddots & \\ 0 & & 1 \end{pmatrix} \text{ identity},
+	\]
+	is the transition matrix of an aperiodic MC. The invariant distribution of $P_\lambda$ and $P$ is the same:
+	\[
+	\pi P_\lambda = \pi P - \lambda \pi P + \lambda \pi = \pi - \lambda \pi + \lambda \pi = \pi \qquad \text{if } \pi P = \pi .
+	\]
+	Moreover $(P_\lambda)_{ii} \ge \lambda > 0$ $\forall i$ $\Rightarrow$ $P_\lambda$ is aperiodic.
+\end{rempack}
+
+\begin{theorem}[Ergodic theorem II]
+	If $S$ is finite and $P$ is irreducible, then $\exists!$ invariant $\pi$ and
+	\[
+	\lim_{n \to \infty} \frac1n \sum_{k=1}^n \nu^{(k)} = \lim_{n \to \infty} \frac1n \sum_{k=1}^n \nu^{(0)} P^k = \pi \qquad \text{for any } \nu^{(0)} .
+	\]
+\end{theorem}

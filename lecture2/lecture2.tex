@@ -1,0 +1,388 @@
+\section{Probability spaces}
+
+\subsection{Finite probability spaces}
+
+Consider a finite set $\Omega$ with $|\Omega| = n$.
+\begin{enumerate}
+	\item $\Omega = \{\omega_1, \omega_2, \dots, \omega_n\}$;
+	\item the set of events is $2^\Omega$;
+	\item how do we define a probability?
+\end{enumerate}
+
+Let
+\[
+P(\{\omega_1\}) = p_1 \in [0,1], \qquad P(\{\omega_2\}) = p_2, \qquad \dots, \qquad P(\{\omega_n\}) = p_n .
+\]
+So we are given numbers $p_1, \dots, p_n \in [0,1]$.
+
+\begin{recpack}
+	A probability $P$ satisfies:
+	\begin{enumerate}
+		\item[(i)] $P(\Omega) = 1$;
+		\item[(ii)] if $(A_n)_n$ are pairwise disjoint events, then $P\left(\bigcup_n A_n\right) = \sum_n P(A_n)$.
+	\end{enumerate}
+\end{recpack}
+
+Property (i), i.e.\ $P(\Omega) = 1$, implies
+\begin{align*}
+	1 = P(\Omega) &= P(\{\omega_1, \dots, \omega_n\}) = P(\{\omega_1\} \cup \{\omega_2\} \cup \dots \cup \{\omega_n\}) \\
+	&\overset{\text{(ii)}}{=} P(\{\omega_1\}) + P(\{\omega_2\}) + \dots + P(\{\omega_n\}) = \sum_{i=1}^n p_i ,
+\end{align*}
+where we used property (ii) because the union is a disjoint union.
+
+Therefore, to define a probability on a finite set with $n$ elements we have to assign to each element a value
+\[
+P(\{\omega_i\}) = p_i \in [0,1] \qquad \text{such that} \qquad \boxed{\sum_{i=1}^n p_i = 1} .
+\]
+
+In fact there are only $n-1$ free parameters $p_1, \dots, p_{n-1}$, since
+\[
+p_n = 1 - \sum_{i=1}^{n-1} p_i .
+\]
+
+For a set $A \subseteq \Omega$ (an event), $A = \{\omega_{A_1}, \dots, \omega_{A_k}\}$, we have
+\[
+P(A) = \sum_{i=1}^k P(\{\omega_{A_i}\}) = \sum_{i=1}^k p_{A_i} = \sum_{\omega \in A} P(\{\omega\}) .
+\]
+
+\subsubsection{Uniform probability}
+
+\begin{definition}[Uniform probability]
+	Let $\Omega$ be finite, $|\Omega| = n$. The case where all the elements of $\Omega$ have the same probability is called \emph{uniform}:
+	\[
+	P(\{\omega\}) = \frac{1}{n} = \frac{1}{|\Omega|} \qquad \forall \omega \in \Omega .
+	\]
+\end{definition}
+
+\begin{proposition}\label{prop:uniform}
+	In the uniform case, for every event $A \subseteq \Omega$,
+	\[
+	\boxed{P(A) = \frac{|A|}{|\Omega|}} .
+	\]
+\end{proposition}
+
+\begin{dempack}{prop:uniform}
+	\[
+	P(A) = \sum_{\omega \in A} P(\{\omega\}) = \sum_{\omega \in A} \frac{1}{n} = \frac{|A|}{n} = \frac{|A|}{|\Omega|} . \qedhere
+	\]
+\end{dempack}
+
+\subsection{The case of infinite \texorpdfstring{$\Omega$}{Omega}}
+
+
+
+\begin{expack}
+	$\Omega = [0,1]$ is not a finite set (it is uncountable). $\Omega$ could be the set of outcomes of a measurement, or the price of a stock in the market.
+\end{expack}
+
+What set of events and what probability should we consider? We want a probability $P$ to have the following property: given $A_1, A_2, \dots, A_n, \dots$, i.e.\ $(A_n)_{n \in \N}$, a pairwise disjoint family of events ($A_i \cap A_j = \emptyset$ for all $i \neq j$), then
+\[
+\boxed{P\left( \bigcup_{n \in \N} A_n \right) = \sum_{n \in \N} P(A_n)}
+\]
+This is called the \emph{$\sigma$-additivity property}.
+
+Back to the example, $\Omega = [0,1]$. We want to define a probability $P$ such that
+\[
+[a,b] \subseteq [0,1] \quad \longmapsto \quad P([a,b]) = b - a \qquad \text{(the \emph{length} of an interval)}.
+\]
+This is a natural definition: is it a probability? It has to satisfy the two properties:
+\begin{enumerate}
+	\item[(i)] $P([0,1]) = 1 - 0 = 1$ \checkmark
+	\item[(ii)] we want, for $0 \le a < b < c < d \le 1$,
+	\[
+	P([a,b] \cup [c,d]) = P([a,b]) + P([c,d]) .
+	\]
+\end{enumerate}
+Is it possible to define a probability with these properties?
+
+\begin{attpack}
+	\textbf{Fact.} A function $P \colon 2^{[0,1]} \to [0,1]$ with the $\sigma$-additivity property which gives to every interval its length \textbf{does not exist}!
+\end{attpack}
+
+Hence $P$ cannot be defined on all of $2^{[0,1]}$: $P$ has to be defined on a \emph{smaller} set $\mathcal{A} \subseteq 2^{[0,1]}$. This $\mathcal{A}$ is a $\sigma$-algebra.
+
+\section{\texorpdfstring{$\sigma$-}{Sigma }algebras}
+
+Back to step 2 (the set of events of a random experiment). When $\Omega$ is finite, the set of events is $\mathcal{A} = 2^\Omega$.
+
+\begin{definition}[$\sigma$-algebra]
+	A set of events $\mathcal{A} \subseteq 2^\Omega$ is a \emph{$\sigma$-algebra} (or \emph{$\sigma$-field}) if it has the following 3 properties:
+	\begin{enumerate}
+		\item[(i)] $\Omega \in \mathcal{A}$;
+		\item[(ii)] $A \in \mathcal{A} \Rightarrow A^c \in \mathcal{A}$;
+		\item[(iii)] if $(A_n)_{n \in \N}$ is an infinite sequence of events ($A_n \in \mathcal{A}$ for all $n$), then $\bigcup_{n=1}^\infty A_n \in \mathcal{A}$.
+	\end{enumerate}
+\end{definition}
+
+In general $\mathcal{A} \subseteq 2^\Omega$, and it might be $\mathcal{A} \subsetneq 2^\Omega$.
+
+\begin{expack}
+	Let $\Omega = \{H, T\}$, so that $2^\Omega = \{\emptyset, \{H\}, \{T\}, \{H,T\}\}$.
+	\begin{itemize}
+		\item Consider $\mathcal{A} \subseteq 2^\Omega$, $\mathcal{A} = \{\emptyset, \{H\}\}$. Is $\mathcal{A}$ a $\sigma$-algebra? No, because $\Omega = \{H,T\} \notin \mathcal{A}$: property (i) is not satisfied.
+		\item Consider $\mathcal{A}_0 = \{\emptyset, \Omega\}$. Is it a $\sigma$-algebra? Yes, it is the \emph{trivial} $\sigma$-algebra.
+		\begin{enumerate}
+			\item[(i)] $\Omega \in \mathcal{A}_0$: yes.
+			\item[(ii)] $A \in \mathcal{A}_0 \Rightarrow A^c \in \mathcal{A}_0$? If $A = \emptyset$, then $\emptyset^c = \Omega \in \mathcal{A}_0$; if $A = \Omega$, then $\Omega^c = \emptyset \in \mathcal{A}_0$. Yes.
+			\item[(iii)] $(A_n)_{n \in \N} \subseteq \mathcal{A}_0 \Rightarrow \bigcup_{n \in \N} A_n \in \mathcal{A}_0$? If $\Omega$ is one of the $A_n$, then $\bigcup_n A_n = \Omega \in \mathcal{A}_0$; if $\Omega$ is not one of the $A_n$, then $A_n = \emptyset$ for all $n$, so $\bigcup_n \emptyset = \emptyset \in \mathcal{A}_0$. Yes.
+		\end{enumerate}
+	\end{itemize}
+\end{expack}
+
+\subsection{Generated \texorpdfstring{$\sigma$-}{sigma }algebra and Borel \texorpdfstring{$\sigma$-}{sigma }algebra}
+
+What $\sigma$-algebra should we consider for, e.g., $\Omega = [0,1]$? What is a natural choice for $\mathcal{A}$? $\mathcal{A}$ has to contain the intervals.
+
+\begin{definition}[Generated $\sigma$-algebra]
+	Given $\Omega$ and a collection $\mathcal{C} \subseteq 2^\Omega$, define $\sigma(\mathcal{C})$, the \emph{$\sigma$-algebra generated by $\mathcal{C}$}, as
+	\[
+	\sigma(\mathcal{C}) = \bigcap \left\{ \mathcal{A} \subseteq 2^\Omega : \mathcal{A} \supseteq \mathcal{C}, \ \mathcal{A} \text{ is a } \sigma\text{-algebra} \right\} .
+	\]
+	It is the smallest $\sigma$-algebra containing $\mathcal{C}$.
+\end{definition}
+
+In the case $\Omega = [0,1]$, $\mathcal{C} = \{[a,b] : 0 \le a < b \le 1\}$:
+\begin{itemize}
+	\item $\mathcal{C}$ is \textbf{not} a $\sigma$-algebra: $[a,b]^c = [0,a[ \, \cup \, ]b,1]$ is not an interval (property (ii) is not satisfied).
+	\item Consider the $\sigma$-algebra \emph{generated} by the intervals,
+	\[
+	\mathcal{B}([0,1]) = \sigma(\text{intervals}) ,
+	\]
+	called the \emph{Borel $\sigma$-algebra}.
+\end{itemize}
+
+What sets are contained in $\mathcal{B} = \mathcal{B}([0,1])$? Intervals, complements of intervals, countable unions of intervals, complements of unions, unions of complements, \dots
+
+\begin{theorem}[Lebesgue measure]
+	There exists a function $P \colon \mathcal{B}([0,1]) \to [0,1]$ with the $\sigma$-additivity property, which is the length when restricted to intervals. It is called the \emph{Lebesgue measure}.
+\end{theorem}
+
+\subsection{Probabilistic model}
+
+We can now define a \emph{probabilistic model} in general:
+\begin{enumerate}
+	\item $\Omega$ = sample space (outcomes);
+	\item $\mathcal{A} \subseteq 2^\Omega$ a $\sigma$-algebra (set of events);
+	\item a function $P$ called \emph{probability},
+	\[
+	P \colon \mathcal{A} \to [0,1], \qquad A \mapsto P(A),
+	\]
+	with 2 properties:
+	\begin{enumerate}
+		\item[(i)] $P(\Omega) = 1$;
+		\item[(ii)] if $(A_n)_{n \in \N}$ is a family of pairwise disjoint events (i.e.\ $A_i \cap A_j = \emptyset$ for all $i \neq j$), then
+		\[
+		P\left( \bigcup_{n \in \N} A_n \right) = \sum_{n \in \N} P(A_n) .
+		\]
+	\end{enumerate}
+\end{enumerate}
+
+\begin{definition}[Probability space]
+	The triple $(\Omega, \mathcal{A}, P)$ is called a \emph{probability space}.
+\end{definition}
+
+\subsection{Properties of probability}
+
+\begin{recpack}
+	De Morgan's laws:
+	\[
+	(A \cup B)^c = A^c \cap B^c , \qquad (A \cap B)^c = A^c \cup B^c .
+	\]
+\end{recpack}
+
+\begin{proposition}\label{prop:complement}
+	For every $A \in \mathcal{A}$,
+	\[
+	P(A^c) = 1 - P(A) .
+	\]
+	In particular $P(\emptyset) = 0 = 1 - P(\Omega)$.
+\end{proposition}
+
+\begin{dempack}{prop:complement}
+	We have $\Omega = A \cup A^c$ and $A \cap A^c = \emptyset$, hence
+	\[
+	1 \overset{\text{(i)}}{=} P(\Omega) = P(A \cup A^c) \overset{\text{(ii)}}{=} P(A) + P(A^c) . \qedhere
+	\]
+\end{dempack}
+
+\begin{proposition}\label{prop:union_complement}
+	For every $A, B \in \mathcal{A}$,
+	\[
+	P(A \cup B) = 1 - P(A^c \cap B^c) .
+	\]
+\end{proposition}
+
+\begin{dempack}{prop:union_complement}
+	By De Morgan, $(A \cup B)^c = A^c \cap B^c$, so by \Cref{prop:complement}
+	\[
+	P(A \cup B) = 1 - P\big((A \cup B)^c\big) = 1 - P(A^c \cap B^c) . \qedhere
+	\]
+\end{dempack}
+
+\begin{proposition}\label{prop:partition}
+	For every $A, B \in \mathcal{A}$,
+	\[
+	P(B) = P(A \cap B) + P(A^c \cap B) .
+	\]
+\end{proposition}
+
+\begin{dempack}{prop:partition}
+	Indeed $B = (A \cap B) \cup (A^c \cap B)$, and the two sets are disjoint (Venn diagram below: $A \cap B$ in orange, $A^c \cap B$ in violet). The claim follows from property (ii). \qedhere
+
+	\begin{center}
+		\begin{tikzpicture}
+			\fill[violet!30] (1.3,0) circle (1);
+			\begin{scope}
+				\clip (0,0) circle (1);
+				\fill[orange!60] (1.3,0) circle (1);
+			\end{scope}
+			\draw (0,0) circle (1);
+			\draw (1.3,0) circle (1);
+			\node at (-0.8,1.0) {$A$};
+			\node at (2.1,1.0) {$B$};
+		\end{tikzpicture}
+	\end{center}
+\end{dempack}
+
+\begin{proposition}[Monotonicity of $P$]\label{prop:monotone}
+	If $A, B \in \mathcal{A}$ and $A \subseteq B$, then $P(A) \le P(B)$.
+\end{proposition}
+
+\begin{dempack}{prop:monotone}
+	By \Cref{prop:partition},
+	\[
+	P(B) = \underbrace{P(A \cap B)}_{= P(A)} + \underbrace{P(A^c \cap B)}_{\ge 0} \ge P(A) ,
+	\]
+	since $A \cap B = A$ when $A \subseteq B$. \qedhere
+
+	\begin{center}
+		\begin{tikzpicture}
+			\draw (0,0) circle (1.2);
+			\fill[green!50!black!40] (0.2,0) circle (0.5);
+			\draw (0.2,0) circle (0.5);
+			\node at (0.2,0) {$A$};
+			\node at (1.4,0.9) {$B$};
+		\end{tikzpicture}
+	\end{center}
+\end{dempack}
+
+\begin{proposition}\label{prop:inclusion_exclusion_2}
+	For every $A, B \in \mathcal{A}$ (also not disjoint),
+	\[
+	P(A \cup B) = P(A) + P(B) - P(A \cap B) .
+	\]
+	In particular $P(A \cup B) \le P(A) + P(B)$.
+\end{proposition}
+
+\begin{dempack}{prop:inclusion_exclusion_2}
+	We have $A \cup B = A \cup (A^c \cap B)$, and the union is disjoint, so by property (ii)
+	\[
+	P(A \cup B) = P(A) + P(A^c \cap B) .
+	\]
+	On the other hand $B = (A \cap B) \cup (A^c \cap B)$ is a disjoint union as well, so $P(B) = P(A \cap B) + P(A^c \cap B)$, which gives
+	\[
+	P(A^c \cap B) = P(B) - P(A \cap B) = P(A \cup B) - P(A) .
+	\]
+	Hence $P(A \cup B) = P(A) + P(B) - P(A \cap B)$. \qedhere
+
+	\begin{center}
+		\begin{tikzpicture}
+			\fill[orange!50] (1.3,0) circle (1);
+			\begin{scope}
+				\clip (0,0) circle (1);
+				\fill[magenta!50] (1.3,0) circle (1);
+			\end{scope}
+			\draw (0,0) circle (1);
+			\draw (1.3,0) circle (1);
+			\node at (-0.8,1.0) {$A$};
+			\node at (2.1,1.0) {$B$};
+			\node at (0.65,-1.3) {$A \cap B$ (magenta), $A^c \cap B$ (orange)};
+		\end{tikzpicture}
+	\end{center}
+\end{dempack}
+
+\begin{proposition}[Three events]\label{prop:inclusion_exclusion_3}
+	For every $A, B, C \in \mathcal{A}$,
+	\begin{align*}
+		P(A \cup B \cup C) &= P(A) + P(B) + P(C) + P(A \cap B \cap C) \\
+		&\quad - P(A \cap B) - P(A \cap C) - P(B \cap C) .
+	\end{align*}
+\end{proposition}
+
+\begin{proposition}[Inclusion--exclusion and union bound]\label{prop:inclusion_exclusion_n}
+	For every $A_1, A_2, \dots, A_n \in \mathcal{A}$,
+	\begin{align*}
+		P\left( \bigcup_{k=1}^n A_k \right) &= \sum_{k=1}^n P(A_k) - \sum_{1 \le j < k \le n} P(A_j \cap A_k) \\
+		&\quad + \sum_{1 \le i < j < k \le n} P(A_i \cap A_j \cap A_k) - \dots + (-1)^{n+1} P(A_1 \cap \dots \cap A_n) .
+	\end{align*}
+	In particular
+	\[
+	P\left( \bigcup_{k=1}^n A_k \right) \le \sum_{k=1}^n P(A_k) .
+	\]
+\end{proposition}
+
+\subsection{Example: balls in boxes}
+
+\begin{expack}
+	We throw $n$ balls randomly into $3$ boxes, initially empty. Compute
+	\[
+	P(\text{at least one box remains empty}) .
+	\]
+\end{expack}
+
+\textbf{Solution.} First of all, what is $\Omega$? Let
+\[
+\Omega = \{(\omega_1, \dots, \omega_n) : \omega_i \in \{1,2,3\}\} ,
+\]
+where $\omega_i = m$ means that ball $i$ falls in box $m \in \{1,2,3\}$. We use the uniform probability. So
+\[
+\Omega = \{(1,\dots,1), (2,1,\dots,1), (3,1,\dots,1), (1,2,1,\dots), \dots\} , \qquad |\Omega| = \underbrace{3 \cdot 3 \cdots 3}_{n \text{ times}} = 3^n .
+\]
+
+Let $A = \{\text{at least one box remains empty}\}$ and, for $m = 1,2,3$, $A_m = \{\text{box } m \text{ remains empty}\}$. For example
+\[
+A_1 = \{\text{all balls fall in box 2 or 3}\} = \{(\omega_1, \dots, \omega_n) : \omega_i \in \{2,3\}\} ,
+\]
+so that
+\[
+|A_1| = \underbrace{2 \cdots 2}_{n \text{ times}} = 2^n , \qquad |A_2| = |A_3| = 2^n .
+\]
+Then $A = A_1 \cup A_2 \cup A_3$, i.e.\ ``the event when one of the events $A_1, A_2, A_3$ occurs''. By \Cref{prop:inclusion_exclusion_3},
+\begin{align*}
+	P(A) &= P(A_1) + P(A_2) + P(A_3) + P(A_1 \cap A_2 \cap A_3) \\
+	&\quad - P(A_1 \cap A_2) - P(A_1 \cap A_3) - P(A_2 \cap A_3) .
+\end{align*}
+Since the probability is uniform,
+\[
+P(A_1) = P(A_2) = P(A_3) = \frac{|A_1|}{|\Omega|} = \frac{2^n}{3^n} .
+\]
+Moreover
+\[
+A_1 \cap A_2 = \{\text{box 1 and box 2 remain empty}\} = \{\text{all balls fall in box 3}\} = \{(3, \dots, 3)\} ,
+\]
+so $|A_1 \cap A_2| = 1$ and $P(A_1 \cap A_2) = \frac{1}{|\Omega|} = \frac{1}{3^n}$. Similarly $P(A_1 \cap A_3) = P(A_2 \cap A_3) = \frac{1}{3^n}$. Finally $A_1 \cap A_2 \cap A_3 = \{\text{all boxes remain empty}\} = \emptyset$ (for $n \ge 1$), hence $P(A_1 \cap A_2 \cap A_3) = 0$. Therefore
+\[
+P(A) = 3 \cdot \frac{2^n}{3^n} - 3 \cdot \frac{1}{3^n} = \frac{3}{3^n} (2^n - 1) = \boxed{\frac{2^n - 1}{3^{n-1}}} .
+\]
+
+\begin{rempack}
+	\textbf{Alternative solution (counting the complement).} The total number of outcomes is $3^n$. Let $N(n)$ be the number of ways of placing $n$ balls in $3$ boxes so that all boxes are non-empty. By inclusion--exclusion (with $A_1, A_2, A_3$ the events that a given box is empty),
+	\[
+	N(n) = 3^n - 3 \cdot 2^n + 3 \cdot 1^n ,
+	\]
+	where $3 \cdot 2^n$ removes the cases in which one box is empty (the $n$ balls fall in the other 2 boxes), and $3 \cdot 1^n$ adds back the cases in which two boxes are empty, which were subtracted twice. The number of outcomes with at least one empty box is then
+	\[
+	3^n - N(n) = 3 \cdot 2^n - 3 ,
+	\]
+	and
+	\[
+	P(\text{at least one empty box}) = \frac{3 \cdot 2^n - 3}{3^n} = \frac{2^n - 1}{3^{n-1}} ,
+	\]
+	in agreement with the previous computation. For a few values of $n$:
+	\begin{itemize}
+		\item $n = 1$: $\dfrac{3 \cdot 2 - 3}{3} = 1$;
+		\item $n = 2$: $\dfrac{3 \cdot 4 - 3}{9} = \dfrac{9}{9} = 1$;
+		\item $n = 3$: $\dfrac{3 \cdot 8 - 3}{27} = \dfrac{21}{27} = \dfrac{7}{9} \approx 0.7778$;
+		\item $n = 4$: $\dfrac{3 \cdot 16 - 3}{81} = \dfrac{45}{81} = \dfrac{5}{9} \approx 0.5556$.
+	\end{itemize}
+\end{rempack}

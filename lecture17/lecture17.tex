@@ -1,0 +1,172 @@
+%\chapter*{Lecture 17 -- 26 November 2026}
+
+\section{Central Limit Theorem}
+
+Let $(X_n)_n$ be a sequence of i.i.d.\ r.v.\ in $L^2$, with
+$\E[X_1]=\mu$ and $\Var(X_1)=\sigma^2$. By the Law of Large Numbers,
+$\overline{X}_n = \frac{1}{n}\sum_{i=1}^n X_i \to \mu$.
+
+The quantity $\overline{X}_n - \mu$ is a random variable; with a proper
+scaling it converges in distribution to a r.v. Consider
+\[
+  Z_n = \frac{\overline{X}_n - \mu}{\sigma}\,\sqrt{n}
+  \qquad \text{(fluctuations).}
+\]
+
+\begin{theorem}[Central Limit Theorem]\label{th:clt}
+  Let $(X_n)_n$ be a sequence of i.i.d.\ r.v.\ in $L^2$ with
+  $\E[X_1]=\mu$ and $\Var(X_1)=\sigma^2$. Then
+  \[
+    Z_n \xrightarrow{\;D\;} Z \qquad \text{as } n\to\infty,
+    \qquad Z\sim\cN(0,1).
+  \]
+\end{theorem}
+
+\begin{attpack}
+  The convergence is \emph{in distribution only}: $Z_n \xrightarrow{P} Z$
+  is false.
+\end{attpack}
+
+\begin{expack}
+  Rolling a fair die gives a uniform discrete distribution on
+  $\{1,2,3,4,5,6\}$. The empirical mean $\overline{X}_n$ concentrates
+  around $\mu=3.5$ (LLN), while the standardised mean $Z_n$ converges
+  to $\cN(0,1)$ (CLT).
+\end{expack}
+
+\begin{dempack}{th:clt}
+  We prove that $\varphi_{Z_n}(u)\xrightarrow{n\to\infty}\varphi_Z(u)$
+  for all $u\in\R$, where $\varphi_Z(u)=e^{-u^2/2}$.
+
+  Set $Y_i = \dfrac{X_i-\mu}{\sigma}$, so that
+  $Z_n = \dfrac{1}{\sqrt{n}}\sum_{i=1}^n Y_i$.
+  \[
+    \varphi_{Z_n}(u)
+    = \E\!\left[e^{iu Z_n}\right]
+    = \E\!\left[e^{i\frac{u}{\sqrt{n}}\sum_{i=1}^n Y_i}\right]
+    \overset{\text{ind.}}{=}
+    \prod_{i=1}^n \E\!\left[e^{i\frac{u}{\sqrt{n}}Y_i}\right]
+    = \left(\varphi_{Y_1}\!\left(\tfrac{u}{\sqrt{n}}\right)\right)^{\!n}.
+  \]
+  The $Y_i$ are i.i.d.\ with $\E[Y_i]=0$ and
+  $\Var(Y_i)=\E[Y_i^2]=\dfrac{\Var(X_i)}{\sigma^2}=1$.
+
+  Using the Taylor expansion of the characteristic function,
+  $\varphi_{Y_1}(x)=\E[e^{ixY_1}]$:
+  \begin{align*}
+    \varphi_{Y_1}(x)
+    &= \varphi_{Y_1}(0)
+       + \varphi_{Y_1}'(0)\,x
+       + \varphi_{Y_1}''(0)\,\frac{x^2}{2}
+       + o(x^2), \\
+    \varphi_{Y_1}(0)&=1,\quad
+    \varphi_{Y_1}'(0)=i\,\E[Y_1]=0,\quad
+    \varphi_{Y_1}''(0)=i^2\,\E[Y_1^2]=-1.
+  \end{align*}
+  Hence $\varphi_{Y_1}(x)=1-\dfrac{x^2}{2}+o(x^2)$ as $x\to 0$.
+
+  For fixed $u\in\R$:
+  \[
+    \varphi_{Y_1}\!\left(\tfrac{u}{\sqrt{n}}\right)
+    = 1 - \frac{1}{2}\frac{u^2}{n} + o\!\left(\tfrac{1}{n}\right),
+  \]
+  so
+  \[
+    \varphi_{Z_n}(u)
+    = \left(1 - \frac{u^2}{2}\cdot\frac{1}{n}
+        + o\!\left(\tfrac{1}{n}\right)\right)^{\!n}
+    \xrightarrow{n\to\infty} e^{-u^2/2}
+    = \varphi_Z(u). \qedhere
+  \]
+\end{dempack}
+
+  \begin{recpack}
+	$e^v = \lim_{n\to\infty}\!\left(1+\dfrac{v}{n}\right)^n$.
+\end{recpack}
+
+\begin{attpack}
+  $Z_n\xrightarrow{D}Z$ is equivalent to
+  $F_{Z_n}(x)\to F_Z(x)$ for all $x\in\R$
+  (since $F_Z$ is continuous), i.e.\
+  $\P(Z_n\le x)\to\P(Z\le x)$.
+\end{attpack}
+
+\chapter{Stochastic Processes}
+
+A \textbf{stochastic process} is a collection of random variables
+evolving in time.  Recall that a r.v.\ is a map
+$X:\Omega\to\R,\;\omega\mapsto X(\omega)$.  A stochastic process is a map
+\[
+  T\times\Omega \to \R, \qquad (t,\omega)\mapsto X(t,\omega)=X_t(\omega),
+\]
+where $T$ is the \emph{set of times}.
+
+\begin{itemize}
+  \item $T=\N$: \textbf{discrete-time} stochastic process;
+    $(X_0,X_1,X_2,\ldots)$ is a collection of r.v., with
+    $(X_n)_{n\in\N}$.
+  \item $T=[0,+\infty)$: \textbf{continuous-time} stochastic process;
+    $(X_t)_{t\in[0,+\infty)}$ is a collection of r.v.
+\end{itemize}
+
+\begin{expack}
+  Examples: price of a stock, portfolio value, weather conditions,
+  quantum mechanics.
+\end{expack}
+
+\paragraph{Trajectory (path).}
+For fixed $\omega\in\Omega$, the map $t\mapsto X(t,\omega)$ is called a
+\emph{trajectory} or \emph{path} of the process.
+\begin{itemize}
+  \item Discrete time: each path is a sequence (function $\N\to\R$).
+  \item Continuous time: each path is a function $[0,+\infty)\to\R$.
+\end{itemize}
+
+\paragraph{Dependence structure.}
+In a discrete-time process, $X_1$ may depend on $X_0$; $X_2$ may depend
+on $X_0,X_1$; etc.\ A stochastic process \emph{does not depend on the
+future}: the value of $X_n$ does not depend on $X_{n+1},X_{n+2},\ldots$
+
+We will study two types of discrete-time stochastic processes:
+\textbf{Markov chains} and \textbf{martingales}.
+
+\section{Discrete-Time Markov Chains}
+
+$T=\N$ (discrete time).
+
+\textbf{Markov property}: the r.v.\ $X_{n+1}$ depends \emph{only} on
+$X_n$, not on the past $(X_0,X_1,\ldots,X_{n-1})$.
+
+\textbf{Chain}: the state space $S$ is \emph{discrete} (finite or
+countable).  The process is
+\[
+  X:\N\times\Omega\to S\subseteq\R,\qquad (n,\omega)\mapsto X_n(\omega),
+\]
+so $(X_n)_n$ is a collection of discrete r.v., and $S$ is the support
+of each $X_n$.
+
+\paragraph{Markov property (formal).}
+Knowing the value of $X_n$, we know the distribution of $X_{n+1}$
+independently of $X_0,\ldots,X_{n-1}$:
+\[
+  \P\!\left(X_{n+1}=x_{n+1}\mid X_n=x_n\right)
+  = \P\!\left(X_{n+1}=x_{n+1}\mid X_n=x_n,\,X_{n-1}=x_{n-1},\,
+      \ldots,\,X_0=x_0\right).
+\]
+
+\begin{definition}[Markov Chain]
+  A \emph{Markov chain} is a sequence $(X_n)_{n\in\N}$ of random variables
+  taking values in a discrete space $S$ (the \emph{state space}) such
+  that for every $x_0^{n+1}=(x_0,x_1,\ldots,x_n,x_{n+1})\in S^{n+2}$
+  and every $n\ge 1$:
+  \[
+    \P\!\left(X_{n+1}=x_{n+1}\mid X_0^n=x_0\right)
+    = \P\!\left(X_{n+1}=x_{n+1}\mid X_n=x_n\right).
+  \]
+  (Markov property.)
+\end{definition}
+
+\paragraph{Transition probabilities.}
+The key quantities are the \emph{transition probabilities}
+$\P(X_{n+1}=x_{n+1}\mid X_n=x_n)$, which define the
+\textbf{transition matrix}.

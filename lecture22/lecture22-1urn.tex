@@ -1,0 +1,126 @@
+\section{Exercise on Markov chains}
+\subsection{The urn}
+
+\begin{expack}
+An urn contains $3$ balls, each ball can be either white or black. At each step:
+\begin{itemize}
+	\item one ball is chosen uniformly at random;
+	\item if the ball is white, then that ball is coloured black;
+	\item if the ball is black, then all balls become white.
+\end{itemize}
+Let $X_n$ denote the number of black balls in the urn after $n$ steps. This defines a Markov chain with state space $S=\{0,1,2,3\}$.
+
+\begin{enumerate}
+	\renewcommand{\labelenumi}{\alph{enumi})}
+	\item Determine the transition probabilities and draw the graph of the MC.
+	\item Is the chain irreducible?
+	\item Is the chain aperiodic?
+	\item If all the balls are initially white, what is the probability that they will be all white after $3$ steps?
+	\item Find the invariant distribution $\pi=(\pi_0,\pi_1,\pi_2,\pi_3)$.
+	\item What is the long-term proportion of time in which all balls are white? If initially all balls are white, how many steps will it take on average to get again all balls white?
+\end{enumerate}
+\end{expack}
+
+\textbf{a)} We go through the states one by one.
+\begin{itemize}
+	\item If all balls are white ($X_n=0$): we pick a white ball with probability $1$, and the ball becomes black, so $X_{n+1}=1$. Hence $p_{01}=1$.
+	\item If $1$ ball is black ($X_n=1$):
+	\begin{itemize}
+		\item the black ball is chosen with probability $\frac13$; it becomes white and all balls are white: $p_{10}=\frac13$;
+		\item a white ball is chosen with probability $\frac23$; the ball becomes black and we get $2$ black balls: $p_{12}=\frac23$.
+	\end{itemize}
+	\item If $2$ balls are black and $1$ is white ($X_n=2$):
+	\begin{itemize}
+		\item we pick a black ball with probability $\frac23$; all balls become white: $p_{20}=\frac23$;
+		\item we pick the white ball with probability $\frac13$; it becomes black and all balls are black: $p_{23}=\frac13$.
+	\end{itemize}
+	\item If $3$ balls are black ($X_n=3$): we choose a black ball with probability $1$ and all balls become white: $p_{30}=1$.
+\end{itemize}
+
+The transition matrix is
+\[
+P=\begin{pmatrix}
+	0 & 1 & 0 & 0\\[10pt]
+	\frac13 & 0 & \frac23 & 0\\[10pt]
+	\frac23 & 0 & 0 & \frac13\\[10pt]
+	1 & 0 & 0 & 0
+\end{pmatrix}
+\]
+where rows and columns are indexed by $0,1,2,3$. The graph of the chain is
+
+\begin{center}
+\begin{tikzpicture}[->, >=stealth, node distance=4cm, every node/.style={font=\small}, state/.style={circle, draw, minimum size=8mm}]
+	\node[state] (0) at (0,3) {$0$};
+	\node[state] (1) at (4,3) {$1$};
+	\node[state] (2) at (4,0) {$2$};
+	\node[state] (3) at (0,0) {$3$};
+	\draw (0) to[bend left=20] node[above]{$1$} (1);
+	\draw (1) to[bend left=20] node[below]{$\frac13$} (0);
+	\draw (1) -- node[right]{$\frac23$} (2);
+	\draw (2) -- node[pos=0.3, below left]{$\frac23$} (0);
+	\draw (2) -- node[below]{$\frac13$} (3);
+	\draw (3) -- node[left]{$1$} (0);
+\end{tikzpicture}
+\end{center}
+
+\medskip
+\textbf{b)} Yes, the chain is irreducible: the graph is connected, and the path $0\to1\to2\to3\to0$ is a cycle which visits all states with positive probability.
+
+\medskip
+\textbf{c)} From state $0$, the loops
+\begin{itemize}
+	\item $0\to1\to0$ has positive probability and length $2$;
+	\item $0\to1\to2\to0$ has positive probability and length $3$.
+\end{itemize}
+Since $\gcd(2,3)=1$, state $0$ is aperiodic, and then all states are aperiodic since the MC is irreducible.
+
+\medskip
+\textbf{d)} We want
+\[
+\P(X_3=0\mid X_0=0)=p^3_{00}=(P^3)_{00}.
+\]
+The only loop starting in $0$ of length $3$ is $0\to1\to2\to0$, which has probability
+\[
+p^3_{00}=p_{01}\cdot p_{12}\cdot p_{20}=1\cdot\frac23\cdot\frac23=\frac49.
+\]
+
+\medskip
+\textbf{e)} It is not possible to use the detailed balance condition $\pi_i\,p_{ij}=\pi_j\,p_{ji}$: note that $p_{12}=\frac23$ while $p_{21}=0$, so
+\[
+\pi_1\cdot\frac23\neq\pi_2\cdot0=0 \qquad\text{since } \pi_1\neq0.
+\]
+Hence the invariant distribution is not reversible.
+
+The invariant distribution solves $\pi P=\pi$, together with the normalization:
+\[
+\begin{cases}
+	\pi_0=\dfrac{\pi_1}{3}+\dfrac23\pi_2+\pi_3\\[6pt]
+	\pi_1=\pi_0\\[10pt]
+	\pi_2=\dfrac23\pi_1\\[6pt]
+	\pi_3=\dfrac13\pi_2\\[6pt]
+	\pi_0+\pi_1+\pi_2+\pi_3=1
+\end{cases}
+\]
+From the second, third and fourth equations we get
+\[
+\pi_1=\pi_0,\qquad \pi_2=\frac23\pi_0,\qquad \pi_3=\frac13\cdot\frac23\,\pi_0=\frac29\pi_0,
+\]
+and the normalization gives
+\[
+\pi_0+\pi_0+\frac23\pi_0+\frac29\pi_0=\left(2+\frac23+\frac29\right)\pi_0=\frac{26}{9}\,\pi_0=1
+\;\Longrightarrow\;\pi_0=\frac{9}{26}.
+\]
+Therefore $\pi_1=\frac9{26}$, $\pi_2=\frac23\cdot\frac9{26}=\frac6{26}$, $\pi_3=\frac29\cdot\frac9{26}=\frac2{26}$, that is
+\[
+\pi=\frac1{26}\,(9,9,6,2).
+\]
+
+\medskip
+\textbf{f)} All balls are white if and only if $X_n=0$. Since the MC is irreducible and aperiodic and the state space is finite, the ergodic theorem ensures that the long-term proportion of time spent in state $0$ is
+\[
+\pi_0=\frac9{26}.
+\]
+If initially all balls are white, the average number of steps needed to get again all balls white is, by the ergodic theorem,
+\[
+m_0=\frac1{\pi_0}=\frac{26}{9}.
+\]

@@ -1,0 +1,168 @@
+%\chapter*{Lecture 10 -- 6 novembre 2026}
+
+
+\subsection{Expectation of functions of random vectors}
+
+Let $X:\Omega\to\R^d$ be a random vector, $g:\R^d\to\R$ measurable, $Y=g(X)$.
+\begin{itemize}
+  \item If $X$ is discrete: $\E[g(X)] = \sum_{x\in\R^d} g(x)\,p_X(x)$.
+  \item If $X$ is absolutely continuous: $\E[g(X)] = \int_{\R^d} g(x)\,f_X(x)\,dx_1\cdots dx_d$.
+\end{itemize}
+
+In particular, for $g(x,y)=xy$:
+\[
+  \E[XY] = \sum_{(x,y)\in\R^2} xy\, p_{X,Y}(x,y) \quad\text{(discrete case)}.
+\]
+
+\begin{proposition}
+Let $X,Y\in L^2(\Omega)$. If $X$ and $Y$ are \textbf{independent} then $XY\in L^1(\Omega)$ and
+\[
+  \E[XY] = \E[X]\,\E[Y].
+\]
+In this case $X$ and $Y$ are called \textbf{uncorrelated}.
+\end{proposition}
+
+\begin{attpack}
+The converse is \emph{not} true: $\E[XY]=\E[X]\E[Y]$ does \emph{not} imply that $X$ and $Y$ are independent (cf.\ Example~1 from Lecture~9).
+\end{attpack}
+
+\subsubsection{Covariance and variance of sums}
+
+\[
+  \operatorname{Cov}(X,Y) = \E[(X-\E[X])(Y-\E[Y])].
+\]
+$X\perp\!\!\!\perp Y \Rightarrow \operatorname{Cov}(X,Y)=0$.
+
+\[
+  \Var(X+Y) = \E[(X+Y-\E[X+Y])^2] = \Var(X)+\Var(Y)+2\operatorname{Cov}(X,Y).
+\]
+If $X$ and $Y$ are uncorrelated: $\Var(X+Y)=\Var(X)+\Var(Y)$.
+
+Additional properties:
+\begin{itemize}
+  \item $\Var(cX)=c^2\Var(X)$, $\Var(-X)=\Var(X)$.
+  \item $\Var(X+Y)=\Var(X-Y)$ if $X\perp\!\!\!\perp Y$.
+\end{itemize}
+
+\begin{expack}
+\textbf{Exercise.} ``A machine breaks down during a given period with probability $p$. If it breaks down, the repair time follows an exponential distribution.''
+
+Let $Z=XY$ where $X\sim\operatorname{Ber}(p)$, $Y\sim\operatorname{Exp}(\lambda)$, $X\perp\!\!\!\perp Y$.
+
+\textbf{Expectation:}
+\[
+  \E[Z]=\E[XY]\stackrel{X\perp\!\!\!\perp Y}{=}\E[X]\,\E[Y]=p\cdot\frac{1}{\lambda}=\frac{p}{\lambda}.
+\]
+
+\textbf{Variance:}
+\[
+  \Var(Z)=\E[X^2Y^2]-(\E[XY])^2 \stackrel{X^2\perp\!\!\!\perp Y^2}{=}\E[X^2]\E[Y^2]-(\E[X]\E[Y])^2.
+\]
+Using $\E[X^2]=\Var(X)+(\E[X])^2=p(1-p)+p^2=p$ and $\E[Y^2]=\frac{2}{\lambda^2}$:
+\[
+  \Var(Z)=p\cdot\frac{2}{\lambda^2}-\frac{p^2}{\lambda^2}=\frac{p(2-p)}{\lambda^2}.
+\]
+
+\textbf{Distribution function $F_Z$:} Since $XY\ge 0$, $F_Z(z)=0$ for $z<0$.
+
+For $z=0$: using total probability on events $\{X=0\}$ and $\{X=1\}$,
+\[
+  F_Z(0)=\P(Z\le 0)=\P(X=0)=1-p.
+\]
+
+For $z>0$:
+\begin{align*}
+  F_Z(z)
+  &=\P(XY\le z)=\P(X=0)+\P(Y\le z)\P(X=1)=
+  \\
+  &=1-p+F_Y(z)\cdot p
+  =1-p+p(1-e^{-\lambda z})=1-pe^{-\lambda z}.
+\end{align*}
+
+\[
+  F_Z(z)=\begin{cases}0 & z<0 \\ 1-pe^{-\lambda z} & z\ge 0\end{cases}.
+\]
+\end{expack}
+
+\begin{recpack}
+$X\perp\!\!\!\perp Y \Rightarrow g_1(X)\perp\!\!\!\perp g_2(Y)$ for any (measurable) $g_1,g_2:\R\to\R$.
+\end{recpack}
+
+
+\section{Discrete Random Distributions}
+
+\subsection{Binomial distribution \texorpdfstring{$\operatorname{Bin}(n,p)$}{}}
+
+$n$ independent trials, each with probability $p$ of success. $X_i=\mathbf{1}_{\{\text{$i$-th trial is success}\}}$, so $X_i\sim\operatorname{Ber}(p)$ and $X_1,\ldots,X_n$ are independent.
+\[
+  X = X_1+\cdots+X_n \sim \operatorname{Bin}(n,p).
+\]
+\[
+  p_X(k) = \binom{n}{k}p^k(1-p)^{n-k}, \quad
+  \E[X]=np, \quad
+  \Var(X)=np(1-p).
+\]
+\[
+  \E[X^2]=\Var(X)+(\E[X])^2=np(1-p)+(np)^2=np-np^2+n^2p^2.
+\]
+
+\subsection{Hypergeometric distribution \texorpdfstring{$\operatorname{Hp}(n,N,D)$}{}}
+
+Urn with $N$ balls: $D$ red, $N-D$ green. Draw $n$ balls.
+
+\textbf{With replacement:} $X_i\sim\operatorname{Ber}(p)$ with $p=D/N$, $X_i\perp\!\!\!\perp X_j$ for $i\neq j$. $X=X_1+\cdots+X_n\sim\operatorname{Bin}(n,p)$.
+
+\textbf{Without replacement:} $Y=\#$ red balls in $n$ draws. $Y\sim\operatorname{Hp}(n,N,D)$ with
+\[
+  p_Y(k)=\P(Y=k)=\frac{\binom{D}{k}\binom{N-D}{n-k}}{\binom{N}{n}}, \quad k=0,\ldots,n.
+\]
+Write $Y=Y_1+\cdots+Y_n$ where $Y_i=\mathbf{1}_{\{\text{$i$-th ball is red}\}}$. Each $Y_i\sim\operatorname{Ber}(D/N)$ (can be proved), but $Y_i\not\perp\!\!\!\perp Y_j$ for $i\neq j$.
+\[
+  \E[Y]=n\frac{D}{N}.
+\]
+\[
+  \Var(Y)=n\frac{D(N-D)}{N^2}\cdot\frac{N-n}{N-1}=\Var(X)\cdot\frac{N-n}{N-1}.
+\]
+Since $\frac{N-n}{N-1}<1$, $\Var(Y)<\Var(X)$ (drawing without replacement reduces variance).
+
+\subsection{Poisson distribution \texorpdfstring{$\operatorname{Poi}(\lambda)$}{}}
+
+$X:\Omega\to\N=\{0,1,2,\ldots\}$. Models the number of times an event occurs in a fixed interval when events occur independently at a constant average rate.
+
+\[
+  X\sim\operatorname{Poi}(\lambda), \quad \lambda>0.
+\]
+\[
+  p_X(n)=\P(X=n)=e^{-\lambda}\frac{\lambda^n}{n!}, \quad \forall n\in\N.
+\]
+(Recall $e^\lambda=\sum_{n=0}^\infty\frac{\lambda^n}{n!}$, so $\sum_n p_X(n)=1$.)
+
+\textbf{Expectation:}
+\[
+  \E[X]=\sum_{n=0}^\infty n\,e^{-\lambda}\frac{\lambda^n}{n!}
+  =\lambda e^{-\lambda}\sum_{n=1}^\infty\frac{\lambda^{n-1}}{(n-1)!}
+  =\lambda e^{-\lambda}\cdot e^\lambda=\lambda.
+\]
+
+\[
+  \E[X]=\lambda, \quad \Var(X)=\lambda, \quad \E[X^2]=\lambda^2+\lambda.
+\]
+
+\subsection{Law of small numbers}
+
+\begin{theorem}[Law of small numbers]
+Let $X_1,\ldots,X_n$ be independent with $X_i\sim\operatorname{Ber}(p_i)$.\\
+Set $S_n=X_1+\cdots+X_n$ and let $W_n\sim\operatorname{Poi}(p_1+\cdots+p_n)$. Then for any $A\subseteq\N$:
+\[
+  \left|\P(S_n\in A)-\P(W_n\in A)\right|\le\sum_{i=1}^n p_i^2.
+\]
+\end{theorem}
+
+\begin{corollary}
+If $p_i=\frac{\lambda}{n}$ for all $i=1,\ldots,n$, then $S_n\sim\operatorname{Bin}(n,\frac{\lambda}{n})$, $W_n\sim\operatorname{Poi}(\lambda)$, and
+\[
+  \left|\P(S_n\in A)-\P(W_n\in A)\right|\le n\cdot\frac{\lambda^2}{n^2}=\frac{\lambda^2}{n}\to 0.
+\]
+\end{corollary}
+
+$\Rightarrow \operatorname{Poi}(\lambda)$ approximates $\operatorname{Bin}(n,p)$ when $n$ is large and $np=\lambda$ is bounded.

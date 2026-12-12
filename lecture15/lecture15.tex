@@ -1,0 +1,175 @@
+\chapter{Law of Large Numbers and Convergence of Random Variables}
+
+%\chapter{Law of Large Numbers}
+
+Suppose we have $X_1, X_2, \ldots, X_n, \ldots$ random variables with $X_i \sim \operatorname{Ber}(p)$. $p$ is \emph{not} known; how to determine $p$?
+
+If we know the results of $X_1, X_2, \ldots, X_n$, when $n$ is large, one expects:
+\begin{itemize}
+    \item a proportion of $1$'s close to $p$,
+    \item a proportion of $0$'s close to $1-p$.
+\end{itemize}
+So $p \approx$ percentage of $1$'s in $n$ trials, for large $n$:
+\[
+    \frac{X_1 + X_2 + \cdots + X_n}{n} \approx p.
+\]
+
+In general, if $X_1, \ldots, X_n, \ldots$ are independent r.v., one approximates the expectation $\E[X_1]$ through the \emph{empirical mean}
+\[
+    \frac{1}{n}\sum_{i=1}^n X_i \longrightarrow \text{empirical mean}.
+\]
+
+The \textbf{Law of Large Numbers} tells us that the empirical mean $\dfrac{X_1 + \cdots + X_n}{n}$ \emph{converges} as $n\to\infty$ to $\E[X_1]$ (the theoretical expectation).
+
+Note: $\dfrac{X_1(\omega)+\cdots+X_n(\omega)}{n}$ is a \emph{random variable}, while $\E[X_1]\in\R$ is deterministic (not random). In what sense do random variables (functions) converge?
+
+\section{Convergence of Random Variables}
+
+$X_n \to X$, i.e.\ $\lim_n X_n = X$, where $X:\Omega\to\R$ and $X_n:\Omega\to\R$ for $n=1,2,\ldots$ In what sense does $X_n \xrightarrow{n\to\infty} X$?
+
+$X_n, X$ are functions on the probability space $(\Omega,\mathcal{A},\P)$. We ask: $(f_n)_n$ sequence of functions, $f_n \to f$??
+
+\begin{rempack}(Pointwise convergence)
+$f_n \to f$ pointwise if
+\[
+    \lim_{n\to\infty} f_n(x) = f(x) \qquad \forall x \in D \text{ (domain of functions)}.
+\]
+For random variables: $X_n \to X$ pointwise if $X_n(\omega) \xrightarrow{n\to\infty} X(\omega)$ $\forall \omega \in \Omega$.
+\end{rempack}
+
+\begin{attpack}
+$X \overset{\mathrm{a.s.}}{=} Y$ (almost everywhere / almost surely) if $\P(X=Y)=1$, i.e.\
+\[
+    \P\bigl(\{\omega\in\Omega : X(\omega)=Y(\omega)\}\bigr) = 1.
+\]
+\end{attpack}
+
+\subsection{Definitions of convergence}
+
+\begin{definition}[Almost sure convergence]\label{def:as}
+$(X_n)_n$ sequence of r.v., $X_n:\Omega\to\R$. We say that $X_n$ \emph{converges almost surely} to $X$ and write $X_n \xrightarrow{\mathrm{a.s.}} X$ if
+\[
+    \P\!\left(\left\{\omega\in\Omega : \lim_{n\to\infty} X_n(\omega) = X(\omega)\right\}\right) = 1.
+\]
+\end{definition}
+
+\begin{definition}[Convergence in probability]\label{def:prob}
+$X_n, X:\Omega\to\R$. We say $X_n \xrightarrow{\P} X$ if
+\[
+    \lim_{n\to\infty} \P\!\left(|X_n - X|>\epsilon\right) = 0 \qquad \forall\,\epsilon > 0.
+\]
+\end{definition}
+
+\begin{rempack}
+$\omega \in \{|X_n - X|>\epsilon\}$ means $|X_n(\omega)-X(\omega)|>\epsilon$, i.e.\ $X_n(\omega)>X(\omega)+\epsilon$ or $X_n(\omega)<X(\omega)-\epsilon$. The probability of such $\omega$ goes to $0$ as $n\to\infty$, $\forall\,\epsilon$.
+
+Note: $X_n(\omega)\to X(\omega)$ iff $\forall\,\epsilon\;\exists\, N(\omega,\epsilon)$ n.c.\ $|X_n(\omega)-X(\omega)|<\epsilon$ $\forall n\geq N(\omega,\epsilon)$ (pointwise convergence).
+
+Convergence in probability: $\forall\,\epsilon\;\exists\, N(\epsilon)$ n.c.\ $\{\omega\in\Omega:|X_n(\omega)-X(\omega)|>\epsilon\}$ is a set whose probability goes to zero.
+\end{rempack}
+
+\begin{definition}[$L^p$ convergence]\label{def:lp}
+Recall $X\in L^p(\Omega)$ if $\E[|X|^p]<\infty$, $p\geq 1$.
+\[
+    X_n \xrightarrow{L^p} X \quad\text{if}\quad X_n\in L^p\;\forall n,\; X\in L^p,\;\text{and}\;\lim_n \E\!\left[|X_n-X|^p\right]=0.
+\]
+In particular, $X_n \xrightarrow{L^1} X$ if $\displaystyle\lim_{n\to\infty}\E|X_n-X|=0$.
+\end{definition}
+
+\begin{definition}[Convergence in distribution]\label{def:dist}
+\[
+    X_n \xrightarrow{D} X \quad\text{if}\quad \lim_{n\to\infty}\E[f(X_n)] = \E[f(X)]
+\]
+for any $f:\R\to\R$ bounded and continuous.
+\end{definition}
+
+\begin{theorem}\label{thm:impl}
+The following implications hold:
+\begin{itemize}
+    \item $X_n \xrightarrow{\mathrm{a.s.}} X \;\Rightarrow\; X_n \xrightarrow{\P} X \;\Rightarrow\; X_n \xrightarrow{D} X$ \quad (the converse implications are false in general).
+    \item $X_n \xrightarrow{L^1} X \;\Rightarrow\; X_n \xrightarrow{\P} X$.
+    \item $X_n \xrightarrow{\P} X$ and $\sup_{n\in\N}\E[|X_n|^2]<\infty$ $\;\Rightarrow\; X_n \xrightarrow{L^1} X$.\\
+    (In particular if $|X_n|\leq C$ a.s.\ $\forall n$, $C$ independent of $n$, i.e.\ uniformly bounded $\to$ dominated convergence.)
+    \item $X_n \xrightarrow{\P} X$ $\;\Rightarrow\;$ there exists a subsequence $(n_k)_k$ such that $X_{n_k}\xrightarrow{\mathrm{a.s.}} X$.
+\end{itemize}
+\end{theorem}
+
+\section{Markov Inequality}
+
+\begin{theorem}[Markov Inequality]\label{thm:markov}
+Let $Y:\Omega\to[0,+\infty)$ be a r.v.\ ($Y\geq 0$) and $\delta>0$. Then
+\[
+    \P(Y\geq\delta) \leq \frac{\E[Y]}{\delta}.
+\]
+\end{theorem}
+
+\begin{dempack}{thm:markov}
+$Y \geq Y\,\mathbf{1}_{\{Y\geq\delta\}} \geq \delta\,\mathbf{1}_{\{Y\geq\delta\}}$ $\forall\,\omega$, where
+\[
+    \mathbf{1}_A(\omega)=\begin{cases}1 & \omega\in A\\ 0 & \omega\notin A\end{cases}
+    = \begin{cases}Y(\omega) & Y(\omega)\geq\delta\\ 0 & Y(\omega)<\delta.\end{cases}
+\]
+Since $\E[\,\cdot\,]$ is monotone:
+\[
+    \E[Y]\geq \E\!\left[\delta\,\mathbf{1}_{\{Y\geq\delta\}}\right] = \delta\,\E\!\left[\mathbf{1}_{\{Y\geq\delta\}}\right] = \delta\,\P(Y\geq\delta)
+    \;\Rightarrow\; \P(Y\geq\delta)\leq\frac{\E[Y]}{\delta}. 
+\]
+\end{dempack}
+
+\begin{rempack}
+This implies $X_n\xrightarrow{L^1}X \;\Rightarrow\; X_n\xrightarrow{\P}X$. Indeed, $\forall\,\epsilon>0$:
+\[
+    \P\!\left(|X_n-X|>\epsilon\right) \leq \frac{\E|X_n-X|}{\epsilon} \xrightarrow{n\to\infty} 0 \quad \text{as } X_n\xrightarrow{L^1}X.
+\]
+\end{rempack}
+
+\section{Chebyshev Inequality}
+
+\begin{theorem}[Chebyshev Inequality]\label{thm:cheb}
+Let $X\in L^2(\Omega)$ (i.e.\ $\E[|X|^2]<\infty$, square integrable r.v.). Then
+\[
+    \P\!\left(|X-\E[X]|\geq\epsilon\right) \leq \frac{\Var(X)}{\epsilon^2} \qquad \forall\,\epsilon>0.
+\]
+\end{theorem}
+
+\begin{dempack}{thm:cheb}
+Apply the Markov inequality to $Y=(X-\E[X])^2$:
+\begin{align*}
+    \P\!\left(|X-\E[X]|\geq\epsilon\right) &= \P\!\left(|X-\E[X]|^2\geq\epsilon^2\right) \\
+    &\leq \frac{\E\!\left[|X-\E[X]|^2\right]}{\epsilon^2} = \frac{\Var(X)}{\epsilon^2}.
+\end{align*}
+\end{dempack}
+
+\section{Law of Large Numbers}
+
+$(X_i)_{i\in\N}$ sequence of random variables $X_i:\Omega\to\R$. We say $(X_i)_i$ are \textbf{IID} (independent and identically distributed) if the r.v.\ are all independent and all have the same distribution ($\mu_{X_i}=\mu_{X_1}$ $\forall i\in\N$).
+
+Define the \textbf{empirical mean}:
+\[
+    \overline{X}_n = \frac{1}{n}\sum_{i=1}^n X_i.
+\]
+
+The LLN states $\overline{X}_n \to \mu$, $\mu = \E[X_1]$:
+\begin{itemize}
+    \item \textbf{Weak LLN}: $\overline{X}_n \xrightarrow{\P} \mu$.
+    \item \textbf{Strong LLN}: $\overline{X}_n \xrightarrow{\mathrm{a.s.}} \mu$.
+\end{itemize}
+
+\begin{theorem}[Weak LLN]\label{thm:wlln}
+Assume $(X_i)_i$ IID sequence of square integrable r.v. Let $\mu=\E[X_i]$, $\sigma^2=\Var(X_i)<\infty$. Then $\forall\,\epsilon>0$ and $\forall\, n$:
+\[
+    \P\!\left(|\overline{X}_n-\mu|\geq\epsilon\right) \leq \frac{\sigma^2}{n\epsilon^2}.
+\]
+In particular $\overline{X}_n \xrightarrow{\P} \mu$ (Weak LLN).
+\end{theorem}
+
+\begin{theorem}[Strong LLN]\label{thm:slln}
+$(X_n)_{n\in\N}$ IID sequence of r.v.\ in $L^1$ ($\E|X_n|<\infty$ $\forall n$). Let $\mu=\E[X_n]$ $\forall n$. Then
+\[
+    \overline{X}_n \xrightarrow{\mathrm{a.s.}} \mu.
+\]
+\end{theorem}
+
+\begin{rempack}
+Strong LLN $\Rightarrow$ Weak LLN (since a.s.\ convergence always implies convergence in probability).
+\end{rempack}

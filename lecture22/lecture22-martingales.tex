@@ -1,0 +1,90 @@
+\chapter{Martingales and Conditional Expectation}
+
+\section{Martingales: the idea}
+
+\begin{recpack}
+\textbf{Markov property} for $(X_n)_{n\ge0}$:
+\[
+\P(X_{n+1}=y\mid X_n=x,\,X_{n-1}=i_{n-1},\dots,X_1=i_1,X_0=i_0)=\P(X_{n+1}=y\mid X_n=x).
+\]
+Recall that $\P(A\mid B)=\dfrac{\P(A\cap B)}{\P(B)}$ if $\P(B)>0$.
+\end{recpack}
+
+The Markov property means that we condition on the exact position at time $n$, i.e.\ on $\{X_n=x\}$.
+
+\begin{attpack}
+In general, for a MC
+\[
+\P(X_{n+1}=y\mid X_n\ge0,\,X_{n-1}=i_{n-1},\dots,X_0=i_0)\neq\P(X_{n+1}=y\mid X_n\ge0).
+\]
+The event $\{X_n\ge0\}$ carries less information than $\{X_n=x\}$.
+\end{attpack}
+
+Informally, a \textbf{martingale} is a stochastic process $(X_n)_{n\ge0}$ (in discrete time) such that the expectation of $X_{n+1}$, knowing ``the information'' of $X_n$, is equal to $X_n$.
+
+\section{Conditional expectation}
+
+Let $X:\Omega\to\R$ be a r.v.\ on $(\Omega,\mathcal A,\P)$.
+\begin{itemize}
+	\item $\E[X]$ is the best approximation of the r.v.\ $X$ with a constant.
+\end{itemize}
+Given a r.v.\ $Y:\Omega\to\R$, we want to define $\E[X\mid Y]$, the \textbf{conditional expectation} of $X$ given $Y$.
+\begin{itemize}
+	\item $\E[X\mid Y]$ is the best approximation of $X$ as a random variable which looks like $Y$, i.e.\ the best approximation of $X$ as a function of $Y$.
+	\item If $Y$ takes $2$ values, then $\E[X\mid Y]$ is the best approximation of $X$ as a r.v.\ taking $2$ values.
+\end{itemize}
+
+\begin{expack}
+\textbf{Random image.}
+Let $X:\Omega\to\{\text{pixels}\}$, $X(\omega)=$ colour, with $10^8$ pixels. We can approximate it with a random image with fewer pixels, say $\sim100$: the conditional expectation is
+\[
+\E[X\mid Y]:\Omega\to\{100\text{ pixels}\}.
+\]
+\end{expack}
+
+\subsection{Discrete random variables}
+
+Let $X,Y:\Omega\to\R$ be discrete, i.e.\ with finite or countable state space. What is $\E[X\mid Y]$? We look for a function $h$ such that
+\[
+\E[X\mid Y]=h(Y).
+\]
+Consider the r.v.\ $X\mid Y=y$ (for $y$ with $p_Y(y)>0$). Its density is
+\[
+p_{X\mid Y=y}(x)=\P(X=x\mid Y=y)=\frac{\P(X=x,Y=y)}{\P(Y=y)}=\frac{p_{X,Y}(x,y)}{p_Y(y)}.
+\]
+
+\begin{definition}
+The \textbf{conditional density} of $X$ given $Y$ is
+\[
+p_{X\mid Y}(x\mid y)=\frac{p_{X,Y}(x,y)}{p_Y(y)}.
+\]
+\end{definition}
+
+Note that
+\[
+\sum_x p_{X\mid Y}(x\mid y)=\sum_x\frac{p_{X,Y}(x,y)}{p_Y(y)}=\frac{p_Y(y)}{p_Y(y)}=1.
+\]
+We compute the expectation of the r.v.\ $X\mid Y=y$:
+\begin{definition}
+\[
+\E[X\mid Y=y]=\sum_x x\,p_{X\mid Y}(x\mid y)=:h(y),
+\]
+which is a function of $y$. Then $\E[X\mid Y]=h(Y)$.
+\end{definition}
+
+To summarize:
+\begin{itemize}
+	\item $X\mid Y=y$ is a random variable with density
+	\[
+	p_{X\mid Y=y}(x)=p_{X\mid Y}(x\mid y)=\frac{p_{X,Y}(x,y)}{p_Y(y)}.
+	\]
+	\item $\E[X\mid Y=y]$ is a number, the expectation of the r.v.\ $X\mid Y=y$:
+	\[
+	\E[X\mid Y=y]=h(y)=\sum_x x\,p_{X\mid Y}(x\mid y),
+	\]
+	where $h:\R\to\R$ is a function (defined on the discrete set of values of $Y$).
+	\item $\E[X\mid Y]$ is a random variable, a function of $Y$:
+	\[
+	\E[X\mid Y]:\Omega\to\R,\qquad \omega\mapsto\E[X\mid Y](\omega)=h(Y(\omega)).
+	\]
+\end{itemize}

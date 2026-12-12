@@ -1,0 +1,277 @@
+\section{Markov Chain Monte Carlo algorithm}
+
+Let $S$ be a finite set, $\pi$ a distribution on $S$ and $f : S \to \R$.
+
+\begin{itemize}
+	\item How to generate a r.v.\ which approximates the distribution $\pi$?
+	\item How to generate a sequence of r.v.\ $(X_n)_{n \geq 1}$ such that the following weak LLN holds?
+\end{itemize}
+\begin{equation}\label{eq:mcmc-lln}
+	\lim_{n \to \infty} \P\left( \left| \frac{1}{n} \sum_{i=1}^{n} f(X_i) - \pi(f) \right| > \epsilon \right) = 0 \qquad \forall \epsilon > 0
+\end{equation}
+where
+\[
+	\pi(f) = \sum_{x \in S} f(x) \pi_x \qquad \left( = \E[f(X)] \text{ if } X \sim \pi \right).
+\]
+
+\begin{itemize}
+	\item \eqref{eq:mcmc-lln} holds true (by the weak LLN) if $(X_n)_n$ are \textbf{independent and identically distributed} with law $\pi$. \\
+	However, it can be costly to generate independent samplings.
+	\item Instead, we can construct a MC with transition matrix $P$ for which $\pi$ is the invariant distribution. Then \eqref{eq:mcmc-lln} holds by a refinement of Ergodic Theorem II. \\
+	This is less costly than generating independent samplings: $X_{n+1}$ depends on $X_n$ only.
+\end{itemize}
+
+\subsection{Application to ``hard'' optimization problems}
+
+Let $S$ be a finite set and $F : S \to \R$. Suppose we want to find the minimum value $m = \min F$ of $F$ and a point $x$ such that $F(x) = \min F$.
+
+Consider the distribution $\pi_\beta$, for $\beta > 0$,
+\[
+	\pi_\beta(x) = \frac{e^{-\beta F(x)}}{Z_\beta}, \qquad Z_\beta = \sum_{x \in S} e^{-\beta F(x)}.
+\]
+If $\beta$ is large, a large value of $\pi_\beta(x)$ corresponds to a lower value of $F(x)$.
+
+More precisely, for $\epsilon > 0$ let
+\[
+	A_\epsilon = \left\{ x \in S \mid F(x) \leq \min F + \epsilon \right\}.
+\]
+One can compute
+\[
+	\pi_\beta(A_\epsilon^c) \leq |S| e^{-\beta \epsilon},
+\]
+which is arbitrarily small for $\beta$ large enough. If we can generate a r.v.\ $X$ with distribution close to $\pi_\beta$, then with high probability
+\[
+	F(X) \leq m + \epsilon,
+\]
+so that $X$ is an approximate minimum of $F$ ($\epsilon$-minimizer) and gives an approximate solution to the minimization problem.
+
+\subsection{Reversible distributions and detailed balance}
+
+How to compute an invariant distribution? Solving $\pi P = \pi$ can be difficult if $|S|$ is large. We have a sufficient condition to determine whether a distribution $\pi$ is invariant.
+
+\begin{definition}
+	Let $P$ be a stochastic matrix. A distribution $\pi$ is called \textbf{reversible} for $P$ if
+	\[
+		\pi_x P_{xy} = \pi_y P_{yx} \qquad \forall x, y \in S.
+	\]
+	This is called the \textbf{detailed balance condition}: $\pi$ and $P$ are in detailed balance.
+\end{definition}
+
+\begin{proposition}\label{prop:reversible-invariant}
+	If $\pi$ is reversible for $P$, then $\pi$ is invariant for $P$, i.e.\ $\pi P = \pi$.
+\end{proposition}
+
+\begin{note}
+	The condition is trivial if $x = y$. If it is possible to find $\pi$ solving the detailed balance condition, then $\pi$ is invariant.
+\end{note}
+
+\begin{dempack}{prop:reversible-invariant}
+	\[
+		(\pi P)_x = \sum_{y \in S} \pi_y P_{yx} = \sum_{y \in S} \pi_x P_{xy} = \pi_x \underbrace{\sum_{y \in S} P_{xy}}_{=1} = \pi_x.
+	\]
+\end{dempack}
+
+\begin{expack}
+	Let $|S| = 2$, $S = \{0, 1\}$ and
+	\[
+		P = \begin{pmatrix} 1-p & p \\ q & 1-q \end{pmatrix}, \qquad p, q \in [0,1].
+	\]
+
+	\begin{center}
+		\begin{tikzpicture}[>=stealth, node distance=3cm]
+			\node[circle, fill, inner sep=1.5pt, label=below:$0$] (0) at (0,0) {};
+			\node[circle, fill, inner sep=1.5pt, label=below:$1$] (1) at (3,0) {};
+			\draw[->, green!60!black] (0) to[bend left=35] node[above] {$p$} (1);
+			\draw[->, green!60!black] (1) to[bend left=35] node[below] {$q$} (0);
+			\draw[->, green!60!black] (0) to[out=150, in=210, looseness=8] node[left] {$1-p$} (0);
+			\draw[->, green!60!black] (1) to[out=30, in=330, looseness=8] node[right] {$1-q$} (1);
+		\end{tikzpicture}
+	\end{center}
+
+	$P$ is irreducible $\iff$ $p \neq 0$ and $q \neq 0$. In fact, if $p = 0$, $0$ does not communicate with $1$. If $p = q = 0$, $P = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$ and $0$ and $1$ are absorbing states.
+
+	Invariant distribution $\pi$? Solve $\pi P = \pi$.
+	\begin{itemize}
+		\item $p = q = 0$: $\pi \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = \pi$ holds for every $\pi$, so any distribution is invariant.
+		\item $p \neq 0$ or $q \neq 0$ (at least one of $p$ and $q$ is not $0$): look for a distribution solving the detailed balance equation. For $x = 0$, $y = 1$:
+		\[
+			\pi_0 P_{01} = \pi_1 P_{10} \iff \pi_0 p = \pi_1 q.
+		\]
+		\[
+			\begin{cases}
+				\pi_1 = \frac{p}{q} \pi_0 \\
+				\pi_0 + \pi_1 = 1
+			\end{cases}
+			\implies \pi_0 + \frac{p}{q}\pi_0 = 1 = \pi_0 \left( 1 + \frac{p}{q} \right)
+			\implies \pi_0 = \frac{1}{1 + \frac{p}{q}} = \frac{q}{q+p}.
+		\]
+		Hence
+		\[
+			(\pi_0, \pi_1) = \left( \frac{q}{p+q}, \frac{p}{p+q} \right)
+		\]
+		is an invariant distribution. It is unique and $\pi_0, \pi_1 > 0$ if $p, q > 0$, that is, if the MC is irreducible.
+	\end{itemize}
+\end{expack}
+
+\begin{expack}
+	\textbf{Sentinel.} 	Let $p = \frac{1}{2}$, $|S| = 4$. The MC is irreducible $\implies$ there exists a unique invariant distribution. Detailed balance equation: $\pi_x P_{xy} = \pi_y P_{yx}$ for all $x \neq y$, with
+	\[
+		P = \begin{pmatrix}
+			0 & \frac12 & 0 & \frac12 \\
+			\frac12 & 0 & \frac12 & 0 \\
+			0 & \frac12 & 0 & \frac12 \\
+			\frac12 & 0 & \frac12 & 0
+		\end{pmatrix}.
+	\]
+	For $x = 1, y = 2$: $\pi_1 \frac12 = \pi_2 \frac12$; for $x = 1, y = 4$: $\pi_1 \frac12 = \pi_4 \frac12$; and so on. Therefore
+	\[
+		\pi_1 = \pi_2 = \pi_3 = \pi_4 \quad \text{and} \quad \pi_1 + \pi_2 + \pi_3 + \pi_4 = 1
+		\implies \pi = \left( \tfrac14, \tfrac14, \tfrac14, \tfrac14 \right)
+	\]
+	is the invariant distribution: the uniform distribution on $S$.
+\end{expack}
+
+\begin{definition}
+	A \textbf{doubly stochastic matrix} is a matrix $P$ such that
+	\[
+		\sum_{x \in S} P_{xy} = 1 \quad \forall y \in S \qquad \text{and} \qquad \sum_{y \in S} P_{xy} = 1 \quad \forall x \in S.
+	\]
+	A particular case is when $P$ is symmetric.
+\end{definition}
+
+\begin{proposition}\label{prop:doubly-stochastic}
+	If $S$ is finite and $P$ is doubly stochastic, then the \textbf{uniform distribution}\\
+	$\pi = \left( \frac{1}{|S|}, \dots, \frac{1}{|S|} \right)$ is invariant for $P$.
+\end{proposition}
+
+\begin{dempack}{prop:doubly-stochastic}
+	We check $\pi P = \pi$:
+	\[
+		(\pi P)_x = \sum_{y \in S} \underbrace{\pi_y}_{= \frac{1}{|S|}} P_{yx} = \frac{1}{|S|} \underbrace{\sum_{y \in S} P_{yx}}_{=1} = \frac{1}{|S|} = \pi_x.
+	\]
+\end{dempack}
+
+\subsection{The Metropolis algorithm}
+
+Given a distribution $\pi$ on a finite $S$, with $\pi_x > 0$, how to construct an irreducible $P$ for which $\pi$ is the unique invariant distribution?
+
+Begin by assigning a reference transition matrix $\Psi$, which is irreducible and symmetric: $\Psi_{xy} = \Psi_{yx}$ for all $x, y$. In general one chooses $\Psi$ to be sparse (many $0$ entries). Perturb $\Psi$ to get $P$. Let
+\[
+	P_{xy} = \begin{cases}
+		\Psi_{xy} A_{xy} & \text{for } x \neq y \\
+		1 - \sum_{z \neq x} \Psi_{xz} A_{xz} & \text{for } x = y.
+	\end{cases}
+\]
+Then $P$ is a stochastic matrix. How to find $A_{xy}$? Impose the detailed balance equation, so that $\pi$ is invariant:
+\[
+	\pi_x P_{xy} = \pi_y P_{yx} \iff \pi_x \cancel{\Psi_{xy}} A_{xy} = \pi_y \cancel{\Psi_{yx}} A_{yx},
+\]
+since $\Psi$ is symmetric. So choose $A$ such that
+\[
+	\pi_x A_{xy} = \pi_y A_{yx}.
+\]
+There are many choices for $A$; in general one takes
+\[
+	A_{xy} = \min\left( 1, \frac{\pi_y}{\pi_x} \right).
+\]
+Indeed,
+\[
+	\pi_x A_{xy} = \pi_x \min\left( 1, \frac{\pi_y}{\pi_x} \right) = \min(\pi_x, \pi_y)
+\]
+is symmetric in $x, y$, hence equal to $\pi_y A_{yx}$.
+
+\begin{expack}
+	\textbf{Ehrenfest urn model.} 	Two urns with $M$ balls in total: urn~1 contains $i$ balls, urn~2 contains $M - i$ balls. At every step:
+	\begin{itemize}
+		\item choose randomly one ball (all with the same probability), i.e.\ every ball with probability $\frac1M$;
+		\item the chosen ball is moved to the other urn.
+	\end{itemize}
+	Let $X_n = \#\{\text{balls in urn 1}\}$, so $S = \{0, 1, \dots, M\}$.
+
+	Transition probabilities: suppose $X_n = i$. There are two cases.
+	\begin{enumerate}
+		\item The ball is chosen in urn 1, with probability $\frac{i}{M}$. Then $X_{n+1} = i - 1$ and $p_{i,i-1} = \frac{i}{M}$.
+		\item The ball is chosen in urn 2, with probability $\frac{M-i}{M}$. Then $X_{n+1} = i + 1$ and $p_{i,i+1} = 1 - \frac{i}{M}$.
+	\end{enumerate}
+	\begin{itemize}
+		\item $X_n = 0$: all balls are in the 2nd urn, so $X_{n+1} = 1$ and $p_{0,1} = 1$.
+		\item $X_n = M$: all balls are in the 1st urn, so $X_{n+1} = M - 1$ and $p_{M,M-1} = 1$.
+	\end{itemize}
+	\[
+		P = \begin{pmatrix}
+			0 & 1 & 0 & \cdots & & & 0 \\
+			\frac1M & 0 & \frac{M-1}{M} & 0 & \cdots & & 0 \\
+			0 & \frac2M & 0 & \frac{M-2}{M} & 0 & \cdots & 0 \\
+			& & \ddots & \ddots & \ddots & & \\
+			& & & & \frac{M-1}{M} & 0 & \frac1M \\
+			0 & \cdots & & & 0 & 1 & 0
+		\end{pmatrix}
+	\]
+	The MC is irreducible, so $P$ has a unique invariant distribution.
+
+	\textbf{Exercise:} find $\pi$ using the detailed balance equation. Result: $\pi \sim \mathrm{Bin}\left(M, \frac12\right)$, i.e.
+	\[
+		\pi_i = \binom{M}{i} \frac{1}{2^M}.
+	\]
+	We verify that $\pi$ is invariant by the detailed balance equations
+	\[
+		\pi_i p_{i,i+1} = \pi_{i+1} p_{i+1,i}, \qquad \pi_i p_{i,i-1} = \pi_{i-1} p_{i-1,i}.
+	\]
+	For the first one we need
+	\[
+		\binom{M}{i} \frac{1}{2^M} \left( 1 - \frac{i}{M} \right) \overset{?}{=} \binom{M}{i+1} \frac{1}{2^M} \frac{i+1}{M},
+	\]
+	that is
+	\[
+		\frac{M!}{(M-i)!\, i!} \frac{M-i}{M} \overset{?}{=} \frac{M!}{(M-i-1)!\,(i+1)!} \frac{i+1}{M}.
+	\]
+	Noting that $(M-i)! = (M-i)(M-i-1)!$ and $(i+1)! = (i+1)\, i!$, both sides equal
+	\[
+		\frac{M!}{(M-i-1)!\, i!} \frac{1}{M}. \qquad \checkmark
+	\]
+\end{expack}
+
+\begin{expack}
+	\textbf{Random walk on an undirected connected graph.} 	By definition, if $j$ is connected to $i$,
+	\[
+		p_{ij} = \frac{1}{\#\text{ nodes connected to } i} = \frac{1}{x_i},
+	\]
+	where $x_i = \#$ neighbours of vertex $i$.
+
+	\begin{center}
+		\begin{tikzpicture}[scale=1.2]
+			\coordinate (1) at (0,2);
+			\coordinate (2) at (2,2);
+			\coordinate (3) at (2,0);
+			\coordinate (4) at (0,0);
+			\coordinate (5) at (1,1);
+			\draw[green!50!black] (1)--(2)--(3)--(4)--(1);
+			\draw[green!50!black] (5)--(1);
+			\draw[green!50!black] (5)--(2);
+			\draw[green!50!black] (5)--(3);
+			\draw[green!50!black] (5)--(4);
+			\foreach \i/\pos in {1/above left,2/above right,3/below right,4/below left,5/below}
+			\fill (\i) circle (1.5pt) node[\pos] {$\i$};
+		\end{tikzpicture}
+	\end{center}
+
+	Here $x_1 = x_2 = x_3 = x_4 = 3$, $x_5 = 4$ and $x = \sum_{i=1}^{5} x_i = 4 \cdot 3 + 4 = 16$.
+	\[
+		P = \begin{pmatrix}
+			0 & \frac13 & 0 & \frac13 & \frac13 \\
+			\frac13 & 0 & \frac13 & 0 & \frac13 \\
+			0 & \frac13 & 0 & \frac13 & \frac13 \\
+			\frac13 & 0 & \frac13 & 0 & \frac13 \\
+			\frac14 & \frac14 & \frac14 & \frac14 & 0
+		\end{pmatrix}
+	\]
+	$P$ is irreducible as the graph is connected. Invariant distribution?
+
+	\textbf{Claim:} $\pi_i = \dfrac{x_i}{x}$.
+
+	We prove that $\pi = (\pi_1, \pi_2, \pi_3, \pi_4, \pi_5)$ is invariant by the detailed balance equation $\pi_i p_{ij} = \pi_j p_{ji}$. Indeed
+	\[
+		\pi_i p_{ij} = \frac{x_i}{x} \cdot \frac{1}{x_i} = \frac1x = \frac{x_j}{x} \cdot \frac{1}{x_j} = \pi_j p_{ji}. \qquad \checkmark
+	\]
+	Note that $p_{15} \neq p_{51}$: $P$ is not symmetric nor doubly stochastic.
+\end{expack}
